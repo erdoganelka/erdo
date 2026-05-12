@@ -10,14 +10,14 @@
 /* ─── HERO ─── */
 #hero {
   padding:140px 2.5rem 100px;
-  max-width:960px; margin:0 auto;
+  max-width:860px; margin:0 auto;
   border-bottom:1px solid var(--border);
   position:relative; z-index:1;
 }
-.hero-inner { display:flex; align-items:center; gap:4rem; }
-.hero-text { flex:1; min-width:0; }
-.hero-globe { flex-shrink:0; width:320px; height:320px; }
-#globe-canvas { display:block; }
+#bg-canvas {
+  position:fixed; top:0; left:0; width:100%; height:100%;
+  z-index:0; pointer-events:none;
+}
 .hero-eyebrow {
   font-family:'Space Mono',monospace;
   font-size:.65rem; letter-spacing:3px;
@@ -179,12 +179,12 @@
   #hero,#featured,#blog { padding-left:1.2rem; padding-right:1.2rem; }
   .featured-card { grid-template-columns:1fr; }
   .featured-visual { display:none; }
-  .hero-inner { flex-direction:column-reverse; gap:2rem; }
-  .hero-globe { width:220px; height:220px; }
 }
 </style>
 </head>
 <body>
+
+<canvas id="bg-canvas"></canvas>
 
 <nav>
   <a href="index.html" class="nav-logo">
@@ -204,21 +204,14 @@
 </nav>
 
 <section id="hero">
-  <div class="hero-inner">
-    <div class="hero-text">
-      <div class="hero-eyebrow" data-en="IT Infrastructure & Cyber Security" data-tr="IT Altyapısı & Siber Güvenlik">IT Infrastructure & Cyber Security</div>
-      <h1 class="hero-title">
-        <span class="accent2">Securing</span> systems.<br>
-        <span class="accent">Sharing</span> knowledge.
-      </h1>
-<div class="hero-actions">
-        <a href="#blog" class="btn-main" data-en="Read the Blog →" data-tr="Blogu Oku →">Read the Blog →</a>
-        <a href="about.html" class="btn-ghost" data-en="About me ↗" data-tr="Hakkımda ↗">About me ↗</a>
-      </div>
-    </div>
-    <div class="hero-globe">
-      <canvas id="globe-canvas" width="320" height="320"></canvas>
-    </div>
+  <div class="hero-eyebrow" data-en="IT Infrastructure & Cyber Security" data-tr="IT Altyapısı & Siber Güvenlik">IT Infrastructure & Cyber Security</div>
+  <h1 class="hero-title">
+    <span class="accent2">Securing</span> systems.<br>
+    <span class="accent">Sharing</span> knowledge.
+  </h1>
+  <div class="hero-actions">
+    <a href="#blog" class="btn-main" data-en="Read the Blog →" data-tr="Blogu Oku →">Read the Blog →</a>
+    <a href="about.html" class="btn-ghost" data-en="About me ↗" data-tr="Hakkımda ↗">About me ↗</a>
   </div>
 </section>
 
@@ -354,57 +347,182 @@ window.addEventListener('scroll',()=>{
 });
 </script>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
 <script>
-(function(){
-  const canvas = document.getElementById('globe-canvas');
-  const W = 320, H = 320;
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(45, W / H, 0.1, 100);
-  camera.position.z = 2.8;
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setSize(W, H);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+(function () {
+  const canvas = document.getElementById('bg-canvas');
+  const ctx    = canvas.getContext('2d');
 
-  const pivot = new THREE.Group();
-  scene.add(pivot);
+  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  resize();
+  let resizeTimer;
+  window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { resize(); init(); }, 150); });
 
-  const CYAN = 0x00d2ff;
-  const N = 100;
-  const pts = [];
-  const gr = (1 + Math.sqrt(5)) / 2;
-  for (let i = 0; i < N; i++) {
-    const phi = Math.acos(1 - 2 * (i + 0.5) / N);
-    const theta = 2 * Math.PI * i / gr;
-    pts.push(new THREE.Vector3(
-      Math.sin(phi) * Math.cos(theta),
-      Math.cos(phi),
-      Math.sin(phi) * Math.sin(theta)
-    ));
+  const CYAN    = '#00d2ff';
+  const GREEN   = '#00ff88';
+  const PALETTE = [CYAN, GREEN, '#00c4ef', '#00e87a', '#00b8e6', '#00cc6a'];
+  const SYMS    = ['⛨','⚿','◈','⬡','⚙','⌬','§','⊕','⊗','⬟','▣','⊞','◬','⏣','⊜','⊙'];
+
+  const N    = 180;
+  const T_EX = 950;   // explode
+  const T_FL = 480;   // float
+  const T_GA = 1550;  // gather
+  const T_LK = 750;   // lock
+
+  let P  = [];
+  let t0 = null;
+
+  const easeOut   = t => 1 - Math.pow(1 - t, 3);
+  const easeInOut = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3) / 2;
+
+  // Shield shape (normalised coords: nx/ny ∈ [-1,1], ny=-1=top, ny=+1=bottom)
+  function inShield(nx, ny) {
+    const ax = Math.abs(nx);
+    if (ny < 0.1) return ax * ax + ny * ny < 0.82 && ax < 0.87;
+    return ax < 0.87 * (1.05 - ny) / 0.95;
   }
 
-  const dg = new THREE.SphereGeometry(0.018, 6, 6);
-  const dm = new THREE.MeshBasicMaterial({ color: CYAN });
-  pts.forEach(p => { const m = new THREE.Mesh(dg, dm); m.position.copy(p); pivot.add(m); });
+  function genShieldPts(cx, cy, r) {
+    const pts = [];
+    while (pts.length < N) {
+      const nx = (Math.random() * 2 - 1) * 0.87;
+      const ny = (Math.random() * 2 - 1) * 0.93;
+      if (inShield(nx, ny)) pts.push({ x: cx + nx * r, y: cy + ny * r });
+    }
+    return pts;
+  }
 
-  const lm = new THREE.LineBasicMaterial({ color: CYAN, transparent: true, opacity: 0.25 });
-  for (let i = 0; i < N; i++) {
-    for (let j = i + 1; j < N; j++) {
-      if (pts[i].distanceTo(pts[j]) < 0.55) {
-        pivot.add(new THREE.Line(
-          new THREE.BufferGeometry().setFromPoints([pts[i], pts[j]]),
-          lm
-        ));
+  function init() {
+    const cx   = canvas.width  * 0.5;
+    const cy   = canvas.height * 0.48;
+    const r    = Math.min(canvas.width * 0.28, canvas.height * 0.37);
+    const tgts = genShieldPts(cx, cy, r);
+
+    P = tgts.map((tgt, i) => {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = Math.min(canvas.width, canvas.height) * (0.22 + Math.random() * 0.33);
+      return {
+        sym : SYMS[i % SYMS.length],
+        col : PALETTE[i % PALETTE.length],
+        sz  : 10 + Math.random() * 13,
+        dly : Math.random() * 0.28,
+        cx, cy,
+        ex  : cx + Math.cos(ang) * spd,
+        ey  : cy + Math.sin(ang) * spd,
+        fx  : cx + Math.cos(ang) * spd + (Math.random() - .5) * 95,
+        fy  : cy + Math.sin(ang) * spd + (Math.random() - .5) * 95,
+        tx  : tgt.x,
+        ty  : tgt.y,
+      };
+    });
+    t0 = null;
+  }
+
+  function drawShieldOutline(cx, cy, r, alpha) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    const s = r;
+    ctx.beginPath();
+    ctx.moveTo(cx - s * .87, cy + s * .06);
+    ctx.bezierCurveTo(cx - s * .87, cy - s * .58, cx - s * .44, cy - s * .9,  cx,          cy - s * .9);
+    ctx.bezierCurveTo(cx + s * .44, cy - s * .9,  cx + s * .87, cy - s * .58, cx + s * .87, cy + s * .06);
+    ctx.lineTo(cx + s * .38, cy + s * .73);
+    ctx.lineTo(cx,            cy + s * .97);
+    ctx.lineTo(cx - s * .38, cy + s * .73);
+    ctx.closePath();
+    ctx.strokeStyle = CYAN;
+    ctx.lineWidth   = 1.5;
+    ctx.shadowColor = CYAN;
+    ctx.shadowBlur  = 24;
+    ctx.stroke();
+    const g = ctx.createRadialGradient(cx, cy - s * .1, 0, cx, cy, s);
+    g.addColorStop(0, 'rgba(0,210,255,0.07)');
+    g.addColorStop(1, 'rgba(0,255,136,0)');
+    ctx.fillStyle  = g;
+    ctx.shadowBlur = 0;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function frame(ts) {
+    requestAnimationFrame(frame);
+    if (!t0) t0 = ts;
+    const e = ts - t0;
+
+    // Trail fade during explosion + float; clean clear once gathering
+    if (e < T_EX + T_FL) {
+      ctx.fillStyle = 'rgba(8,9,18,0.2)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    let phase, prog;
+    if      (e < T_EX)                        { phase = 0; prog = e / T_EX; }
+    else if (e < T_EX + T_FL)                 { phase = 1; prog = (e - T_EX) / T_FL; }
+    else if (e < T_EX + T_FL + T_GA)          { phase = 2; prog = (e - T_EX - T_FL) / T_GA; }
+    else if (e < T_EX + T_FL + T_GA + T_LK)  { phase = 3; prog = (e - T_EX - T_FL - T_GA) / T_LK; }
+    else                                      { phase = 4; prog = e - T_EX - T_FL - T_GA - T_LK; }
+
+    const cx = canvas.width  * 0.5;
+    const cy = canvas.height * 0.48;
+    const r  = Math.min(canvas.width * 0.28, canvas.height * 0.37);
+
+    ctx.textAlign    = 'center';
+    ctx.textBaseline = 'middle';
+
+    P.forEach((p, i) => {
+      let x, y, a, sz;
+
+      if (phase === 0) {
+        const lp = Math.max(0, Math.min(1, (prog - p.dly) / (1 - p.dly + 0.01)));
+        const ep = easeOut(lp);
+        x  = p.cx + (p.ex - p.cx) * ep;
+        y  = p.cy + (p.ey - p.cy) * ep;
+        a  = lp * 0.92;
+        sz = p.sz * (0.25 + lp * 0.75);
+      } else if (phase === 1) {
+        const fp = easeInOut(prog);
+        x  = p.ex + (p.fx - p.ex) * fp;
+        y  = p.ey + (p.fy - p.ey) * fp;
+        a  = 0.92; sz = p.sz;
+      } else if (phase === 2) {
+        const gp = easeInOut(prog);
+        x  = p.fx + (p.tx - p.fx) * gp;
+        y  = p.fy + (p.ty - p.fy) * gp;
+        a  = 0.92; sz = p.sz;
+      } else if (phase === 3) {
+        x  = p.tx; y = p.ty;
+        a  = 0.55 + 0.45 * easeOut(prog);
+        sz = p.sz * (0.82 + 0.18 * easeOut(prog));
+      } else {
+        const w = prog * 0.001;
+        x  = p.tx + Math.sin(w * 1.4 + i * 0.43) * 1.4;
+        y  = p.ty + Math.cos(w * 0.9 + i * 0.37) * 1.4;
+        a  = 0.65 + 0.35 * Math.sin(w * 2.1 + i * 0.56);
+        sz = p.sz * (0.93 + 0.07 * Math.sin(w * 1.7 + i * 0.29));
       }
+
+      ctx.globalAlpha = Math.max(0, Math.min(1, a));
+      ctx.fillStyle   = p.col;
+      ctx.shadowColor = p.col;
+      ctx.shadowBlur  = phase <= 1 ? 12 : 7;
+      ctx.font        = Math.round(sz) + 'px monospace';
+      ctx.fillText(p.sym, x, y);
+    });
+
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur  = 0;
+
+    if (phase >= 3) {
+      const sa = phase === 3
+        ? easeInOut(prog) * 0.78
+        : 0.42 + 0.33 * Math.sin(prog * 0.001);
+      drawShieldOutline(cx, cy, r, sa);
     }
   }
 
-  (function loop(){
-    requestAnimationFrame(loop);
-    pivot.rotation.y += 0.004;
-    pivot.rotation.x += 0.001;
-    renderer.render(scene, camera);
-  })();
+  init();
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>
