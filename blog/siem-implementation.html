@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIEM Implementation: Key Lessons from the Field — Erdoğan Özdemir</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+.post-wrap { max-width:680px; margin:0 auto; padding:100px 2.5rem 5rem; }
+.post-back { display:inline-flex; align-items:center; gap:.4rem; font-size:.82rem; color:var(--dim); text-decoration:none; margin-bottom:2.5rem; transition:color .2s; }
+.post-back:hover { color:var(--blue); }
+.post-tag-row { display:flex; align-items:center; gap:.8rem; margin-bottom:1.2rem; }
+.post-read-time { font-family:'JetBrains Mono',monospace; font-size:.68rem; color:var(--dim); }
+.post-title { font-family:'Lora',serif; font-size:clamp(2rem,4vw,2.8rem); font-weight:700; line-height:1.2; letter-spacing:-.5px; color:var(--text); margin-bottom:1rem; }
+.post-subtitle { font-size:1.05rem; color:var(--mid); line-height:1.7; margin-bottom:2rem; }
+.post-meta { display:flex; align-items:center; gap:1rem; padding:1.2rem 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border); margin-bottom:3rem; }
+.post-author-photo { width:40px; height:40px; border-radius:50%; object-fit:cover; }
+.post-author-info { }
+.post-author-name { font-size:.85rem; font-weight:600; color:var(--text); }
+.post-author-date { font-family:'JetBrains Mono',monospace; font-size:.68rem; color:var(--dim); }
+.post-body { font-family:'Lora',serif; }
+.post-body p { font-size:1.05rem; line-height:1.85; color:var(--mid); margin-bottom:1.5rem; }
+.post-body h2 { font-family:'Lora',serif; font-size:1.5rem; font-weight:700; color:var(--text); margin:2.5rem 0 1rem; }
+.post-body h3 { font-family:'Lora',serif; font-size:1.15rem; font-weight:600; color:var(--text); margin:2rem 0 .8rem; }
+.post-body ul, .post-body ol { margin:1rem 0 1.5rem 1.5rem; }
+.post-body li { font-size:1.05rem; line-height:1.8; color:var(--mid); margin-bottom:.4rem; }
+.post-body strong { color:var(--text); font-weight:600; }
+.post-body .highlight {
+  background:var(--bg2); border-left:3px solid var(--blue);
+  padding:1.2rem 1.5rem; border-radius:0 8px 8px 0;
+  margin:1.5rem 0; font-style:italic;
+}
+.post-body .highlight p { margin-bottom:0; color:var(--mid); }
+.post-body code {
+  font-family:'JetBrains Mono',monospace;
+  font-size:.85rem; background:var(--bg2);
+  padding:.1rem .4rem; border-radius:3px; color:var(--blue);
+}
+.post-footer { margin-top:4rem; padding-top:2rem; border-top:1px solid var(--border); }
+.post-footer-title { font-family:'Lora',serif; font-size:1.1rem; font-weight:600; color:var(--text); margin-bottom:1.5rem; }
+.post-nav { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.post-nav-item {
+  padding:1.2rem; background:var(--bg2); border:1px solid var(--border);
+  border-radius:10px; text-decoration:none; transition:all .2s;
+}
+.post-nav-item:hover { border-color:var(--blue); background:#eff6ff; }
+.post-nav-label { font-family:'JetBrains Mono',monospace; font-size:.62rem; color:var(--dim); letter-spacing:1px; text-transform:uppercase; margin-bottom:.4rem; }
+.post-nav-title { font-family:'Lora',serif; font-size:.9rem; font-weight:600; color:var(--text); line-height:1.3; }
+@media(max-width:768px){ .post-wrap { padding-left:1.2rem; padding-right:1.2rem; } .post-nav { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="nav-logo">erdoganozdemir<span>.</span>com</a>
+  <ul class="nav-center">
+    <li><a href="../index.html#blog">Blog</a></li>
+    <li><a href="../index.html#about">About</a></li>
+    <li><a href="../index.html#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-wrap">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('tr')">TR</button>
+    </div>
+  </div>
+</nav>
+
+<div class="post-wrap">
+  <a href="../index.html#blog" class="post-back">← Back to Blog</a>
+
+  <div class="post-tag-row">
+    <span class="tag t-cyber">Cyber Security</span>
+    <span class="post-read-time">5 min read</span>
+  </div>
+
+  <h1 class="post-title" data-en="SIEM Implementation: Key Lessons from the Field" data-tr="SIEM Kurulumu: Sahadan Temel Dersler">SIEM Implementation: Key Lessons from the Field</h1>
+  <p class="post-subtitle" data-en="Setting up a SIEM isn't just about installing software. Here's what really matters when centralizing log monitoring for a large organization." data-tr="SIEM kurmak sadece yazılım yüklemekten ibaret değil. Büyük bir organizasyonda log izlemeyi merkezileştirirken gerçekten önemli olan şeyler.">Setting up a SIEM isn't just about installing software. Here's what really matters when centralizing log monitoring for a large organization.</p>
+
+  <div class="post-meta">
+    <div class="post-author-photo" style="background:linear-gradient(135deg,#2563eb,#60a5fa);display:flex;align-items:center;justify-content:center;font-size:1rem;">🛡️</div>
+    <div class="post-author-info">
+      <div class="post-author-name">Erdoğan Özdemir</div>
+      <div class="post-author-date">May 2025 · IT Infrastructure & Cyber Security</div>
+    </div>
+  </div>
+
+  <div class="post-body">
+    <p data-en="In my role as a cybersecurity executive, I led the implementation of a centralized SIEM platform across multiple group companies. What I expected to be a technical challenge turned out to be mostly an organizational and process challenge. Here's what I learned." data-tr="Anadolu Group'taki görevim sırasında, birden fazla grup şirketinde merkezi bir SIEM platformunun kurulumunu yönettim. Teknik bir zorluk olmasını beklediğim şey, büyük ölçüde organizasyonel ve süreç zorluğuna dönüştü. İşte öğrendiklerim.">In my role as a cybersecurity executive, I led the implementation of a centralized SIEM platform across multiple group companies. What I expected to be a technical challenge turned out to be mostly an organizational and process challenge. Here's what I learned.</p>
+
+    <h2 data-en="1. Log Source Inventory First" data-tr="1. Önce Log Kaynağı Envanteri">1. Log Source Inventory First</h2>
+    <p data-en="Before touching any configuration, we spent three weeks mapping every log source across the organization. Servers, firewalls, applications, cloud services — everything. This inventory became the foundation of our entire SIEM architecture." data-tr="Herhangi bir konfigürasyona dokunmadan önce, organizasyon genelindeki her log kaynağını haritalandırmak için üç hafta harcadık. Sunucular, güvenlik duvarları, uygulamalar, bulut hizmetleri — her şey. Bu envanter, tüm SIEM mimarimizin temelini oluşturdu.">Before touching any configuration, we spent three weeks mapping every log source across the organization. Servers, firewalls, applications, cloud services — everything. This inventory became the foundation of our entire SIEM architecture.</p>
+
+    <div class="highlight">
+      <p data-en="A SIEM is only as good as the data it receives. Garbage in, garbage out — but in security, garbage in means missed threats." data-tr="Bir SIEM, aldığı veri kadar iyidir. Çöp girerse çöp çıkar — ancak güvenlikte çöp girmek, kaçırılan tehditler anlamına gelir.">"A SIEM is only as good as the data it receives. Garbage in, garbage out — but in security, garbage in means missed threats."</p>
+    </div>
+
+    <h2 data-en="2. Correlation Rules: Quality Over Quantity" data-tr="2. Korelasyon Kuralları: Nitelik Nicelikten Önemlidir">2. Correlation Rules: Quality Over Quantity</h2>
+    <p data-en="One of the biggest mistakes teams make is enabling every default rule that comes with the SIEM platform. This generates massive alert fatigue. We started with 12 high-confidence rules and expanded slowly based on real incidents." data-tr="Ekiplerin yaptığı en büyük hatalardan biri, SIEM platformuyla birlikte gelen her varsayılan kuralı etkinleştirmektir. Bu, büyük bir uyarı yorgunluğu yaratır. Gerçek olaylara dayalı olarak 12 yüksek güvenilirlikli kuralla başladık ve yavaş yavaş genişlettik.">One of the biggest mistakes teams make is enabling every default rule that comes with the SIEM platform. This generates massive alert fatigue. We started with 12 high-confidence rules and expanded slowly based on real incidents.</p>
+
+    <h3 data-en="Key rule categories we prioritized:" data-tr="Önceliklendirdiğimiz temel kural kategorileri:">Key rule categories we prioritized:</h3>
+    <ul>
+      <li data-en="Failed authentication attempts (brute force detection)" data-tr="Başarısız kimlik doğrulama girişimleri (kaba kuvvet tespiti)">Failed authentication attempts (brute force detection)</li>
+      <li data-en="Privileged account usage outside business hours" data-tr="Mesai saatleri dışında ayrıcalıklı hesap kullanımı">Privileged account usage outside business hours</li>
+      <li data-en="Lateral movement indicators" data-tr="Yanal hareket göstergeleri">Lateral movement indicators</li>
+      <li data-en="Data exfiltration patterns" data-tr="Veri sızdırma kalıpları">Data exfiltration patterns</li>
+      <li data-en="Critical system configuration changes" data-tr="Kritik sistem konfigürasyon değişiklikleri">Critical system configuration changes</li>
+    </ul>
+
+    <h2 data-en="3. Vendor Access is Your Biggest Blind Spot" data-tr="3. Tedarikçi Erişimi En Büyük Kör Noktanızdır">3. Vendor Access is Your Biggest Blind Spot</h2>
+    <p data-en="Most organizations focus SIEM monitoring on internal users but forget about third-party vendors accessing their systems. We integrated our Bastion Host logs directly into the SIEM to monitor every vendor session in real-time. This caught multiple policy violations within the first month." data-tr="Çoğu organizasyon, SIEM izlemeyi iç kullanıcılara odaklar ancak sistemlerine erişen üçüncü taraf satıcıları unutur. Bastion Host günlüklerimizi doğrudan SIEM'e entegre ettik ve her satıcı oturumunu gerçek zamanlı olarak izledik. Bu, ilk ay içinde birden fazla politika ihlalini yakaladı.">Most organizations focus SIEM monitoring on internal users but forget about third-party vendors accessing their systems. We integrated our Bastion Host logs directly into the SIEM to monitor every vendor session in real-time. This caught multiple policy violations within the first month.</p>
+
+    <h2 data-en="4. SOC Process Before Technology" data-tr="4. Teknolojiden Önce SOC Süreci">4. SOC Process Before Technology</h2>
+    <p data-en="The SIEM is a tool. Without a defined incident response process, it's just an expensive dashboard. Before go-live, we documented exactly what happens when an alert fires: who gets notified, what investigation steps are taken, and how escalation works. This documentation saved us countless hours." data-tr="SIEM bir araçtır. Tanımlanmış bir olay müdahale süreci olmadan, sadece pahalı bir gösterge paneli olur. Canlıya geçmeden önce, bir uyarı tetiklendiğinde tam olarak ne olacağını belgeledik: kimin bilgilendirileceği, hangi soruşturma adımlarının atılacağı ve eskalasyonun nasıl işleyeceği. Bu dokümantasyon sayısız saatimizi kurtardı.">The SIEM is a tool. Without a defined incident response process, it's just an expensive dashboard. Before go-live, we documented exactly what happens when an alert fires: who gets notified, what investigation steps are taken, and how escalation works. This documentation saved us countless hours.</p>
+
+    <h2 data-en="Key Takeaways" data-tr="Temel Çıkarımlar">Key Takeaways</h2>
+    <ul>
+      <li data-en="Inventory your log sources before any technical work" data-tr="Herhangi bir teknik çalışmadan önce log kaynaklarınızın envanterini çıkarın">Inventory your log sources before any technical work</li>
+      <li data-en="Start with few, high-quality correlation rules" data-tr="Az sayıda, yüksek kaliteli korelasyon kuralıyla başlayın">Start with few, high-quality correlation rules</li>
+      <li data-en="Don't forget vendor and third-party access monitoring" data-tr="Satıcı ve üçüncü taraf erişim izlemeyi unutmayın">Don't forget vendor and third-party access monitoring</li>
+      <li data-en="Define your SOC process before deploying the technology" data-tr="Teknolojiyi dağıtmadan önce SOC sürecinizi tanımlayın">Define your SOC process before deploying the technology</li>
+      <li data-en="Review and tune rules monthly" data-tr="Kuralları aylık olarak gözden geçirin ve ayarlayın">Review and tune rules monthly</li>
+    </ul>
+  </div>
+
+  <div class="post-footer">
+    <div class="post-footer-title" data-en="More Posts" data-tr="Diğer Yazılar">More Posts</div>
+    <div class="post-nav">
+      <a href="zero-trust.html" class="post-nav-item">
+        <div class="post-nav-label" data-en="Next Post →" data-tr="Sonraki Yazı →">Next Post →</div>
+        <div class="post-nav-title" data-en="Zero Trust Architecture: Where to Actually Start" data-tr="Zero Trust Mimarisi: Gerçekten Nereden Başlamalı?">Zero Trust Architecture: Where to Actually Start</div>
+      </a>
+      <a href="bastion-host.html" class="post-nav-item">
+        <div class="post-nav-label" data-en="Related →" data-tr="İlgili →">Related →</div>
+        <div class="post-nav-title" data-en="Privileged Access Control: Lessons from a Bastion Host Deployment" data-tr="Ayrıcalıklı Erişim Kontrolü: Bastion Host Kurulumundan Dersler">Privileged Access Control: Lessons from a Bastion Host Deployment</div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <a href="../index.html" class="footer-logo">erdoganozdemir<span>.</span>com</a>
+  <div class="footer-copy">© 2025 · Dubai 🇦🇪</div>
+  <div class="footer-links">
+    <a href="https://github.com/erdoganelka" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/in/erdogan-ozdemir-cyber-msc-b90668179" target="_blank">LinkedIn</a>
+    <a href="mailto:info@erdoganozdemir.com">Email</a>
+  </div>
+</footer>
+
+<script>
+let lang='en';
+function setLang(l){
+  lang=l;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector(`.lang-btn[onclick="setLang('${l}')"]`).classList.add('active');
+  document.querySelectorAll('[data-en][data-tr]').forEach(el=>{ el.textContent=el.getAttribute('data-'+l); });
+}
+</script>
+</body>
+</html>

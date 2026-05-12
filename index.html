@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Erdoğan Özdemir — IT & Cyber Security</title>
+<meta name="description" content="IT Infrastructure & Cyber Security professional based in Dubai.">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ─── HERO ─── */
+#hero {
+  padding:140px 2.5rem 100px;
+  max-width:860px; margin:0 auto;
+  border-bottom:1px solid var(--border);
+  position:relative; z-index:1;
+}
+.hero-eyebrow {
+  font-family:'Space Mono',monospace;
+  font-size:.65rem; letter-spacing:3px;
+  color:var(--cyan); text-transform:uppercase;
+  margin-bottom:1.2rem;
+  display:flex; align-items:center; gap:.6rem;
+}
+.hero-eyebrow::before { content:'['; }
+.hero-eyebrow::after { content:']'; }
+.hero-title {
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2.6rem,5.5vw,4.2rem);
+  font-weight:800; line-height:1.1;
+  letter-spacing:-1.5px; color:var(--text);
+  margin-bottom:1.4rem;
+}
+.hero-title .accent { color:var(--cyan); }
+.hero-title .accent2 { color:var(--green); }
+.hero-sub {
+  font-size:1rem; line-height:1.85;
+  color:var(--mid); max-width:560px;
+  margin-bottom:2.5rem;
+}
+.hero-chips { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:3rem; }
+.hero-chip {
+  font-family:'Space Mono',monospace;
+  font-size:.62rem; font-weight:400;
+  padding:.3rem .75rem;
+  background:var(--bg3); border:1px solid var(--border);
+  border-radius:2px; color:var(--mid);
+  letter-spacing:.5px;
+  transition:all .2s;
+}
+.hero-chip:hover { border-color:var(--cyan); color:var(--cyan); }
+.hero-actions { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; }
+
+/* ─── SCAN LINE EFFECT ─── */
+#hero::after {
+  content:'';
+  position:absolute;
+  top:0; left:0; right:0;
+  height:2px;
+  background:linear-gradient(90deg, transparent, var(--cyan), transparent);
+  animation:scan 3s ease-in-out infinite;
+  opacity:0.4;
+  pointer-events:none;
+}
+@keyframes scan {
+  0%{top:140px;opacity:0.4} 50%{opacity:0.8} 100%{top:calc(100% - 20px);opacity:0.4}
+}
+
+/* ─── FEATURED ─── */
+#featured {
+  max-width:860px; margin:0 auto;
+  padding:4rem 2.5rem;
+  border-bottom:1px solid var(--border);
+  position:relative; z-index:1;
+}
+.featured-card {
+  display:grid; grid-template-columns:1fr auto;
+  gap:3rem; align-items:center;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:2.5rem; text-decoration:none;
+  transition:all .3s;
+  position:relative; overflow:hidden;
+}
+.featured-card::before {
+  content:''; position:absolute;
+  top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+}
+.featured-card::after {
+  content:''; position:absolute;
+  top:0; left:0; width:3px; height:100%;
+  background:var(--cyan);
+}
+.featured-card:hover { border-color:rgba(0,210,255,0.3); box-shadow:var(--glow); transform:translateY(-3px); }
+.featured-tag {
+  display:inline-block;
+  font-family:'Space Mono',monospace;
+  font-size:.58rem; letter-spacing:2px; text-transform:uppercase;
+  padding:.2rem .6rem; border-radius:2px;
+  background:rgba(0,255,136,0.1); color:var(--green);
+  border:1px solid rgba(0,255,136,0.2);
+  margin-bottom:1.2rem;
+}
+.featured-title {
+  font-family:'Syne',sans-serif;
+  font-size:1.55rem; font-weight:700;
+  color:var(--text); line-height:1.3; margin-bottom:.9rem;
+}
+.featured-excerpt {
+  font-size:.88rem; line-height:1.8;
+  color:var(--mid); margin-bottom:1.5rem;
+}
+.featured-meta {
+  display:flex; align-items:center; gap:1rem;
+  font-size:.68rem; color:var(--dim);
+  font-family:'Space Mono',monospace;
+}
+.featured-read { color:var(--cyan); }
+.featured-visual {
+  width:130px; height:130px;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(0,210,255,0.05);
+  border:1px solid var(--border);
+  border-radius:4px; font-size:3.5rem;
+  flex-shrink:0;
+  position:relative;
+}
+.featured-visual::before {
+  content:'';
+  position:absolute; inset:0;
+  background:radial-gradient(circle at center, rgba(0,210,255,0.1), transparent 70%);
+}
+
+/* ─── BLOG LIST ─── */
+#blog {
+  max-width:860px; margin:0 auto;
+  padding:4rem 2.5rem;
+  border-bottom:1px solid var(--border);
+  position:relative; z-index:1;
+}
+.blog-list { display:flex; flex-direction:column; }
+.blog-item {
+  display:grid; grid-template-columns:70px 1fr;
+  gap:1.5rem; align-items:start;
+  padding:1.8rem 0;
+  border-bottom:1px solid var(--border2);
+  text-decoration:none; transition:all .2s;
+}
+.blog-item:last-child { border-bottom:none; }
+.blog-item:hover .blog-item-title-text { color:var(--cyan); }
+.blog-item:hover .blog-item-arrow { transform:translateX(5px); color:var(--cyan); }
+.blog-item:hover { padding-left:.5rem; }
+.blog-item-date {
+  font-family:'Space Mono',monospace;
+  font-size:.58rem; color:var(--dim);
+  line-height:1.6; padding-top:.3rem; text-align:right;
+  letter-spacing:.5px;
+}
+.blog-item-tags { display:flex; gap:.4rem; margin-bottom:.5rem; flex-wrap:wrap; align-items:center; }
+.blog-item-lang {
+  font-family:'Space Mono',monospace;
+  font-size:.55rem; color:var(--dim);
+  background:var(--bg3); border:1px solid var(--border);
+  padding:.1rem .4rem; border-radius:2px; letter-spacing:1px;
+}
+.blog-item-row {
+  display:flex; align-items:flex-start; justify-content:space-between; gap:1rem;
+  margin-bottom:.4rem;
+}
+.blog-item-title-text {
+  font-family:'Syne',sans-serif;
+  font-size:1rem; font-weight:600;
+  color:var(--text); line-height:1.4; transition:color .2s;
+}
+.blog-item-arrow { font-size:.9rem; color:var(--dim); transition:all .25s; flex-shrink:0; margin-top:.15rem; }
+.blog-item-excerpt { font-size:.83rem; color:var(--dim); line-height:1.7; }
+
+/* ─── STATS BAR ─── */
+#stats {
+  border-bottom:1px solid var(--border);
+  position:relative; z-index:1;
+}
+.stats-inner {
+  max-width:860px; margin:0 auto;
+  padding:3rem 2.5rem;
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:2rem;
+}
+.stat-item {
+  text-align:center;
+  padding:1.5rem;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:4px;
+  transition:all .25s;
+  cursor:default;
+}
+.stat-item:hover { border-color:rgba(0,210,255,0.3); box-shadow:var(--glow); }
+.stat-num {
+  font-family:'Syne',sans-serif;
+  font-size:2rem; font-weight:800;
+  color:var(--cyan); display:block;
+  line-height:1;
+  margin-bottom:.4rem;
+}
+.stat-lbl {
+  font-family:'Space Mono',monospace;
+  font-size:.6rem; color:var(--dim);
+  letter-spacing:1px; text-transform:uppercase;
+}
+
+@media(max-width:768px){
+  #hero,#featured,#blog { padding-left:1.2rem; padding-right:1.2rem; }
+  .featured-card { grid-template-columns:1fr; }
+  .featured-visual { display:none; }
+  .stats-inner { grid-template-columns:repeat(2,1fr); padding:2rem 1.2rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <span class="nav-logo-prefix">&gt; </span>erdoganozdemir.com<span class="nav-logo-cursor"></span>
+  </a>
+  <ul class="nav-center">
+    <li><a href="#blog" data-en="Blog" data-tr="Blog">Blog</a></li>
+    <li><a href="about.html" data-en="About" data-tr="Hakkımda">About</a></li>
+    <li><a href="about.html#contact" data-en="Contact" data-tr="İletişim">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-wrap">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('tr')">TR</button>
+    </div>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-eyebrow" data-en="IT Infrastructure & Cyber Security" data-tr="IT Altyapısı & Siber Güvenlik">IT Infrastructure & Cyber Security</div>
+  <h1 class="hero-title">
+    <span class="accent2">Securing</span> systems.<br>
+    <span class="accent">Sharing</span> knowledge.
+  </h1>
+  <p class="hero-sub" data-en="I'm Erdoğan — 10+ years in enterprise IT and cybersecurity. Based in Dubai, writing about what I see in the field." data-tr="Ben Erdoğan — kurumsal IT ve siber güvenlikte 10+ yıl. Dubai'deyim, sahada gördüklerimi yazıyorum.">
+    I'm Erdoğan — 10+ years in enterprise IT and cybersecurity. Based in Dubai, writing about what I see in the field.
+  </p>
+  <div class="hero-chips">
+    <span class="hero-chip">// SIEM</span>
+    <span class="hero-chip">// Zero Trust</span>
+    <span class="hero-chip">// Cloud</span>
+    <span class="hero-chip">// Infrastructure</span>
+    <span class="hero-chip">// VMware</span>
+    <span class="hero-chip">// Bastion Host</span>
+  </div>
+  <div class="hero-actions">
+    <a href="#blog" class="btn-main" data-en="Read the Blog →" data-tr="Blogu Oku →">Read the Blog →</a>
+    <a href="about.html" class="btn-ghost" data-en="About me ↗" data-tr="Hakkımda ↗">About me ↗</a>
+  </div>
+</section>
+
+<section id="stats">
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <span class="stat-num">10+</span>
+      <span class="stat-lbl" data-en="Years Experience" data-tr="Yıl Deneyim">Years Experience</span>
+    </div>
+    <div class="stat-item reveal">
+      <span class="stat-num">6+</span>
+      <span class="stat-lbl" data-en="Companies" data-tr="Firma">Companies</span>
+    </div>
+    <div class="stat-item reveal">
+      <span class="stat-num">MSc</span>
+      <span class="stat-lbl" data-en="Cyber Security" data-tr="Siber Güvenlik">Cyber Security</span>
+    </div>
+    <div class="stat-item reveal">
+      <span class="stat-num">5</span>
+      <span class="stat-lbl" data-en="Articles" data-tr="Makale">Articles</span>
+    </div>
+  </div>
+</section>
+
+<section id="featured">
+  <div class="section-eyebrow reveal" data-en="Featured Post" data-tr="Öne Çıkan Yazı">Featured Post</div>
+  <a class="featured-card reveal" href="blog/siem-implementation.html">
+    <div>
+      <span class="featured-tag" data-en="Cyber Security" data-tr="Siber Güvenlik">Cyber Security</span>
+      <div class="featured-title" data-en="SIEM Implementation: Key Lessons from the Field" data-tr="SIEM Kurulumu: Sahadan Temel Dersler">SIEM Implementation: Key Lessons from the Field</div>
+      <div class="featured-excerpt" data-en="Setting up a SIEM isn't just about installing software. After centralizing log monitoring for a major enterprise group, here are the key lessons learned." data-tr="SIEM kurmak sadece yazılım yüklemekten ibaret değil. Büyük bir kurumsal grupta merkezi log izleme sistemini kurduktan sonra öğrenilen temel dersler.">
+        Setting up a SIEM isn't just about installing software. After centralizing log monitoring for a major enterprise group, here are the key lessons learned.
+      </div>
+      <div class="featured-meta">
+        <span>EN</span><span>·</span>
+        <span>5 min read</span><span>·</span>
+        <span class="featured-read" data-en="Read →" data-tr="Oku →">Read →</span>
+      </div>
+    </div>
+    <div class="featured-visual">📡</div>
+  </a>
+</section>
+
+<section id="blog">
+  <div class="section-eyebrow reveal" data-en="All Posts" data-tr="Tüm Yazılar">All Posts</div>
+  <div class="blog-list">
+
+    <a class="blog-item reveal" href="blog/siem-implementation.html">
+      <div class="blog-item-date">2025<br>MAY</div>
+      <div>
+        <div class="blog-item-tags">
+          <span class="tag t-cyber" data-en="Cyber Security" data-tr="Siber Güvenlik">Cyber Security</span>
+          <span class="blog-item-lang">EN</span>
+        </div>
+        <div class="blog-item-row">
+          <span class="blog-item-title-text" data-en="SIEM Implementation: Key Lessons from the Field" data-tr="SIEM Kurulumu: Sahadan Temel Dersler">SIEM Implementation: Key Lessons from the Field</span>
+          <span class="blog-item-arrow">→</span>
+        </div>
+        <div class="blog-item-excerpt" data-en="Practical insights from implementing centralized log monitoring and incident visibility at enterprise scale." data-tr="Kurumsal ölçekte merkezi log izleme ve olay görünürlüğü kurulumundan pratik bilgiler.">Practical insights from implementing centralized log monitoring and incident visibility at enterprise scale.</div>
+      </div>
+    </a>
+
+    <a class="blog-item reveal" href="blog/data-center-migration.html">
+      <div class="blog-item-date">2025<br>MAY</div>
+      <div>
+        <div class="blog-item-tags">
+          <span class="tag t-infra" data-en="Infrastructure" data-tr="Altyapı">Infrastructure</span>
+          <span class="blog-item-lang">EN</span>
+        </div>
+        <div class="blog-item-row">
+          <span class="blog-item-title-text" data-en="Data Center Migration: A Step-by-Step Approach" data-tr="Veri Merkezi Taşıması: Adım Adım Yaklaşım">Data Center Migration: A Step-by-Step Approach</span>
+          <span class="blog-item-arrow">→</span>
+        </div>
+        <div class="blog-item-excerpt" data-en="Common mistakes in DC migration projects and how to avoid them. Based on real enterprise experience." data-tr="DC migration projelerinde en sık yapılan hatalar ve bunlardan nasıl kaçınılır. Gerçek kurumsal deneyime dayalı.">Common mistakes in DC migration projects and how to avoid them. Based on real enterprise experience.</div>
+      </div>
+    </a>
+
+    <a class="blog-item reveal" href="blog/zero-trust.html">
+      <div class="blog-item-date">2025<br>MAY</div>
+      <div>
+        <div class="blog-item-tags">
+          <span class="tag t-cyber" data-en="Cyber Security" data-tr="Siber Güvenlik">Cyber Security</span>
+          <span class="blog-item-lang">EN</span>
+        </div>
+        <div class="blog-item-row">
+          <span class="blog-item-title-text" data-en="Zero Trust Architecture: Where to Actually Start" data-tr="Zero Trust Mimarisi: Gerçekten Nereden Başlamalı?">Zero Trust Architecture: Where to Actually Start</span>
+          <span class="blog-item-arrow">→</span>
+        </div>
+        <div class="blog-item-excerpt" data-en="Most guides skip the messy reality of implementing Zero Trust in an existing enterprise environment." data-tr="Çoğu rehber mevcut kurumsal ortamda Zero Trust uygulamanın zorlu gerçeğini atlıyor.">Most guides skip the messy reality of implementing Zero Trust in an existing enterprise environment.</div>
+      </div>
+    </a>
+
+    <a class="blog-item reveal" href="blog/huawei-cloud-vs-aws.html">
+      <div class="blog-item-date">2025<br>MAY</div>
+      <div>
+        <div class="blog-item-tags">
+          <span class="tag t-cloud">Cloud</span>
+          <span class="blog-item-lang">EN</span>
+        </div>
+        <div class="blog-item-row">
+          <span class="blog-item-title-text" data-en="Huawei Cloud vs AWS: A Practical Infrastructure Perspective" data-tr="Huawei Cloud vs AWS: Pratik Bir Altyapı Perspektifi">Huawei Cloud vs AWS: A Practical Infrastructure Perspective</span>
+          <span class="blog-item-arrow">→</span>
+        </div>
+        <div class="blog-item-excerpt" data-en="Having migrated enterprise workloads to Huawei Cloud, here's my honest comparison with the AWS ecosystem." data-tr="Kurumsal iş yüklerini Huawei Cloud'a taşıdıktan sonra AWS ile dürüst karşılaştırmam.">Having migrated enterprise workloads to Huawei Cloud, here's my honest comparison with the AWS ecosystem.</div>
+      </div>
+    </a>
+
+    <a class="blog-item reveal" href="blog/bastion-host.html">
+      <div class="blog-item-date">2025<br>MAY</div>
+      <div>
+        <div class="blog-item-tags">
+          <span class="tag t-infra" data-en="Infrastructure" data-tr="Altyapı">Infrastructure</span>
+          <span class="blog-item-lang">EN</span>
+        </div>
+        <div class="blog-item-row">
+          <span class="blog-item-title-text" data-en="Privileged Access Control: Lessons from a Bastion Host Deployment" data-tr="Ayrıcalıklı Erişim Kontrolü: Bastion Host Kurulumundan Dersler">Privileged Access Control: Lessons from a Bastion Host Deployment</span>
+          <span class="blog-item-arrow">→</span>
+        </div>
+        <div class="blog-item-excerpt" data-en="How to design and implement a Bastion Host architecture for third-party and supplier access management." data-tr="Üçüncü taraf ve tedarikçi erişim yönetimi için Bastion Host mimarisi nasıl tasarlanır ve uygulanır.">How to design and implement a Bastion Host architecture for third-party and supplier access management.</div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<footer>
+  <a href="index.html" class="footer-logo">erdoganozdemir<span>.</span>com</a>
+  <div class="footer-copy">© 2025 · Dubai 🇦🇪</div>
+  <div class="footer-links">
+    <a href="https://github.com/erdoganelka" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/in/erdogan-ozdemir-cyber-msc-b90668179" target="_blank">LinkedIn</a>
+    <a href="about.html">About</a>
+  </div>
+</footer>
+
+<script>
+let lang = 'en';
+function setLang(l) {
+  lang = l;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.lang-btn[onclick="setLang('${l}')"]`).classList.add('active');
+  document.querySelectorAll('[data-en][data-tr]').forEach(el => {
+    el.textContent = el.getAttribute('data-' + l);
+  });
+}
+const obs = new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+const secs=document.querySelectorAll('section[id]');
+const navAs=document.querySelectorAll('.nav-center a');
+window.addEventListener('scroll',()=>{
+  let cur='';secs.forEach(s=>{if(window.scrollY>=s.offsetTop-80)cur=s.id;});
+  navAs.forEach(a=>{a.style.color=a.getAttribute('href')==='#'+cur?'var(--cyan)':'';});
+});
+</script>
+</body>
+</html>
