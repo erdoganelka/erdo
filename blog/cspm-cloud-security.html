@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud Security Posture Management: A Practitioner's Guide — Erdoğan Özdemir</title>
+<meta name="description" content="Misconfigured cloud resources remain the top cause of cloud breaches. CSPM is how you find them before attackers do — here's a practical guide.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="nav-logo">erdoganozdemir<span>.</span>com</a>
+  <ul class="nav-center">
+    <li><a href="index.html" data-en="Blog" data-tr="Blog">Blog</a></li>
+    <li><a href="../about.html" data-en="About" data-tr="Hakkımda">About</a></li>
+    <li><a href="../about.html#contact" data-en="Contact" data-tr="İletişim">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-wrap">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('tr')">TR</button>
+    </div>
+  </div>
+</nav>
+
+<div class="post-wrap">
+  <a href="index.html" class="post-back">← All Posts</a>
+
+  <div class="post-tag-row">
+    <span class="tag t-cloud">Cloud</span>
+    <span class="post-read-time">6 min read</span>
+  </div>
+
+  <h1 class="post-title">Cloud Security Posture Management: A Practitioner's Guide</h1>
+  <p class="post-subtitle">Verizon, IBM, and every major cloud provider's incident analysis consistently shows the same finding: misconfiguration is the leading cause of cloud breaches, not sophisticated exploits. CSPM is the systematic approach to finding and fixing these gaps before attackers do.</p>
+
+  <div class="post-meta">
+    <div class="post-author-avatar-fallback">☁️</div>
+    <div>
+      <div class="post-author-name">Erdoğan Özdemir</div>
+      <div class="post-author-date">May 2024 · Cloud Security</div>
+    </div>
+  </div>
+
+  <div class="post-body">
+    <p>Cloud environments have a misconfiguration problem that on-premises infrastructure largely doesn't. In a data center, provisioning a new server requires physical access, procurement, and deliberate configuration steps. In the cloud, spinning up a storage bucket or a virtual machine with an internet-accessible endpoint takes thirty seconds and a few clicks. The speed and self-service nature of cloud that makes it powerful is exactly what makes misconfigurations so common.</p>
+
+    <p>An S3 bucket configured for public access. An overly permissive IAM role assigned to a developer account. A security group rule that opens a management port to the internet. A key vault with no access logging. None of these require an attacker to exploit a vulnerability — they're invitations.</p>
+
+    <h2>What CSPM Actually Does</h2>
+    <p>Cloud Security Posture Management tools continuously scan your cloud environment against a set of security policies — some based on cloud provider best practices, some based on regulatory frameworks like CIS Benchmarks, ISO 27001, or NIST — and alert when resources deviate from those policies.</p>
+
+    <p>The key word is "continuously." A point-in-time audit of cloud security configurations has diminishing value in an environment where infrastructure is provisioned and modified dozens of times a day. CSPM provides near-real-time visibility into the security state of your cloud environment, not a quarterly snapshot.</p>
+
+    <h2>The Most Common Findings</h2>
+    <p>Based on cloud security assessments across enterprise environments, these are the misconfiguration categories that appear most frequently:</p>
+
+    <h3>Storage permissions</h3>
+    <p>Public-read or public-read-write permissions on object storage (S3, Azure Blob, GCS buckets) that contain sensitive data. Often caused by developers enabling public access during testing and failing to revert it before moving to production. Or legacy buckets configured before organizational policies were established.</p>
+
+    <h3>Excessive IAM permissions</h3>
+    <p>IAM roles and policies that grant broader permissions than necessary. <code>iam:*</code> assigned to a service that only needs to read a specific role. <code>s3:*</code> for an application that only needs to read one bucket. In cloud environments that have grown organically, permission sprawl is nearly universal.</p>
+
+    <h3>Exposed management interfaces</h3>
+    <p>Security groups, network ACLs, or firewall rules that allow SSH (port 22) or RDP (port 3389) from 0.0.0.0/0. Management access to cloud instances should always route through a bastion host or VPN — internet-accessible management ports are consistently exploited.</p>
+
+    <h3>Logging and monitoring gaps</h3>
+    <p>CloudTrail, Azure Activity Log, or GCP Cloud Audit Logs disabled or not forwarded to a centralized SIEM. Without logging, you have no visibility into what actions have been taken in your cloud environment — and no forensic trail if a breach occurs.</p>
+
+    <h3>Encryption gaps</h3>
+    <p>Storage volumes, database instances, or snapshots not encrypted at rest. Often a legacy issue from before encryption was the default, or from developer environments that were promoted to production without proper review.</p>
+
+    <div class="callout">
+      <p>"Most cloud breaches don't start with a zero-day exploit. They start with a public S3 bucket or an overly permissive IAM role that nobody noticed."</p>
+    </div>
+
+    <h2>Implementing CSPM</h2>
+
+    <h3>Start with native tools</h3>
+    <p>AWS Security Hub, Microsoft Defender for Cloud, and Google Security Command Center all provide CSPM capabilities at no additional cost within their respective clouds. For single-cloud environments, these are often sufficient to start with. They cover the cloud provider's own best practice recommendations and integrate natively with other cloud services.</p>
+
+    <h3>Consider third-party CSPM for multi-cloud</h3>
+    <p>Organizations running workloads across multiple cloud providers benefit from a single CSPM tool that provides unified visibility. Wiz, Orca Security, and Prisma Cloud (Palo Alto) are among the mature options here. The advantage is a single policy framework and alert queue that covers AWS, Azure, and GCP simultaneously.</p>
+
+    <h3>Define a remediation workflow before you have findings</h3>
+    <p>CSPM tools generate findings quickly. Without a process for triaging, assigning, and tracking remediation, you'll accumulate a backlog that becomes unmanageable. Define severity tiers, assign ownership (cloud security team handles P1/P2, owning team handles P3/P4), and set SLA targets for each tier before you deploy.</p>
+
+    <h3>Suppress wisely, not liberally</h3>
+    <p>Not every CSPM finding needs immediate remediation. Some represent accepted risk, architectural choices, or configurations that are intentionally different from the default recommendation. The right approach is to document the business justification for suppressing a finding and assign it a review date. Liberal suppression of findings "to reduce noise" undermines the program over time.</p>
+
+    <h2>Connecting CSPM to Other Security Programs</h2>
+    <p>CSPM findings should feed into your broader security program. Critical findings — publicly exposed storage with sensitive data, compromised credentials — should trigger SIEM alerts and potentially automated remediation via infrastructure-as-code pipelines. Patterns in CSPM findings (the same misconfiguration appearing repeatedly across new deployments) point to gaps in developer security training or missing guardrails in the provisioning process.</p>
+
+    <p>The organizations that get the most from CSPM are those that treat it as an input into their security posture improvement process, not just a compliance checkbox generator.</p>
+
+    <h2>Key Takeaways</h2>
+    <ul>
+      <li>Start with native cloud provider CSPM tools — they're included and cover the essentials</li>
+      <li>For multi-cloud, evaluate dedicated CSPM platforms for unified visibility</li>
+      <li>Define remediation ownership and SLA tiers before you have a findings backlog</li>
+      <li>Prioritize: public storage exposure and overly permissive IAM are highest-risk findings</li>
+      <li>Enable logging everywhere — you can't investigate what you didn't log</li>
+      <li>Suppress with documented justification and review dates, not to reduce noise</li>
+    </ul>
+  </div>
+
+  <div class="post-footer">
+    <div class="post-footer-title">More Posts</div>
+    <div class="post-nav">
+      <a href="huawei-cloud-vs-aws.html" class="post-nav-item">
+        <div class="post-nav-label">Related →</div>
+        <div class="post-nav-title">Huawei Cloud vs AWS: A Practical Infrastructure Perspective</div>
+      </a>
+      <a href="zero-trust.html" class="post-nav-item">
+        <div class="post-nav-label">Related →</div>
+        <div class="post-nav-title">Zero Trust Architecture: Where to Actually Start</div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <a href="../index.html" class="footer-logo">erdoganozdemir<span>.</span>com</a>
+  <div class="footer-copy">© 2025 · Dubai 🇦🇪</div>
+  <div class="footer-links">
+    <a href="https://github.com/erdoganelka" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/erdogan-ozdemir-cyber-msc-b90668179" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="../about.html">About</a>
+  </div>
+</footer>
+<script>
+let lang = 'en';
+function setLang(l) {
+  lang = l;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.lang-btn[onclick="setLang('${l}')"]`).classList.add('active');
+}
+</script>
+</body>
+</html>

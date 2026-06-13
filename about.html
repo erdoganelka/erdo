@@ -4,243 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>About — Erdoğan Özdemir</title>
-<meta name="description" content="IT Infrastructure & Cyber Security professional based in Dubai.">
+<meta name="description" content="IT Infrastructure & Cyber Security professional with 10+ years of experience. Based in Dubai, UAE.">
 <link rel="stylesheet" href="style.css">
-<style>
-/* ─── ABOUT PAGE ─── */
-.about-hero {
-  padding:140px 2.5rem 80px;
-  max-width:860px; margin:0 auto;
-  border-bottom:1px solid var(--border);
-  position:relative; z-index:1;
-}
-.about-hero-top {
-  display:grid; grid-template-columns:auto 1fr;
-  gap:3rem; align-items:center;
-  margin-bottom:3rem;
-}
-.about-photo-wrap {
-  position:relative;
-}
-.about-photo {
-  width:130px; height:130px; border-radius:4px;
-  object-fit:cover;
-  border:1px solid var(--border);
-  display:block;
-  filter:grayscale(20%);
-}
-.about-photo-wrap::before {
-  content:'';
-  position:absolute;
-  inset:-4px;
-  border:1px solid var(--cyan);
-  border-radius:5px;
-  opacity:0.4;
-}
-.about-photo-wrap::after {
-  content:'';
-  position:absolute;
-  inset:-8px;
-  border:1px solid var(--cyan);
-  border-radius:6px;
-  opacity:0.15;
-}
-.about-name {
-  font-family:'Syne',sans-serif;
-  font-size:2.8rem; font-weight:800;
-  color:var(--text); line-height:1.1;
-  letter-spacing:-1px;
-  margin-bottom:.4rem;
-}
-.about-role {
-  font-family:'Space Mono',monospace;
-  font-size:.75rem; color:var(--cyan);
-  letter-spacing:1px; text-transform:uppercase;
-  margin-bottom:1.2rem;
-}
-.about-badges {
-  display:flex; flex-wrap:wrap; gap:.5rem;
-}
-.about-badge {
-  font-family:'Space Mono',monospace;
-  font-size:.6rem; padding:.3rem .7rem;
-  background:var(--bg3); border:1px solid var(--border);
-  border-radius:2px; color:var(--mid);
-  letter-spacing:.5px;
-}
-
-/* ─── BIO SECTION ─── */
-.about-bio-section {
-  max-width:860px; margin:0 auto;
-  padding:4rem 2.5rem;
-  border-bottom:1px solid var(--border);
-  position:relative; z-index:1;
-}
-.about-bio-text {
-  font-size:1.05rem; line-height:1.95;
-  color:var(--mid);
-  max-width:680px;
-}
-.about-bio-text p { margin-bottom:1.4rem; }
-.about-bio-text p:last-child { margin-bottom:0; }
-.about-bio-text strong { color:var(--text); font-weight:600; }
-.about-bio-text .hl { color:var(--cyan); font-weight:600; }
-.about-bio-text .hl2 { color:var(--green); font-weight:600; }
-
-/* ─── SKILLS ─── */
-.skills-section {
-  max-width:860px; margin:0 auto;
-  padding:4rem 2.5rem;
-  border-bottom:1px solid var(--border);
-  position:relative; z-index:1;
-}
-.skills-groups { display:flex; flex-direction:column; gap:1.2rem; }
-.skills-row {
-  display:grid; grid-template-columns:140px 1fr;
-  gap:1.5rem; align-items:center;
-}
-.skills-row-label {
-  font-family:'Space Mono',monospace;
-  font-size:.62rem; color:var(--cyan);
-  letter-spacing:1.5px; text-transform:uppercase;
-}
-.skills-row-pills { display:flex; flex-wrap:wrap; gap:.4rem; }
-.skill-pill {
-  font-family:'Space Mono',monospace;
-  font-size:.65rem; font-weight:400;
-  padding:.28rem .7rem;
-  background:var(--bg3); border:1px solid var(--border);
-  border-radius:2px; color:var(--mid);
-  transition:all .2s; letter-spacing:.3px;
-}
-.skill-pill:hover { border-color:var(--cyan); color:var(--cyan); background:rgba(0,210,255,0.05); }
-
-/* ─── EXPERIENCE ─── */
-.exp-section {
-  max-width:860px; margin:0 auto;
-  padding:4rem 2.5rem;
-  border-bottom:1px solid var(--border);
-  position:relative; z-index:1;
-}
-.exp-list { display:flex; flex-direction:column; }
-.exp-row {
-  display:grid; grid-template-columns:170px 1fr;
-  gap:2rem; padding:2rem 0;
-  border-bottom:1px solid var(--border2);
-}
-.exp-row:last-child { border-bottom:none; }
-.exp-period {
-  font-family:'Space Mono',monospace;
-  font-size:.6rem; color:var(--dim);
-  margin-bottom:.4rem; letter-spacing:.5px;
-}
-.exp-co {
-  font-family:'Space Mono',monospace;
-  font-size:.75rem; font-weight:700;
-  color:var(--cyan); letter-spacing:.5px;
-}
-.exp-pos {
-  font-family:'Syne',sans-serif;
-  font-size:1rem; font-weight:600;
-  color:var(--text); margin-bottom:.7rem;
-}
-.exp-pts { list-style:none; }
-.exp-pts li {
-  font-size:.85rem; color:var(--mid);
-  padding-left:1.1rem; position:relative;
-  margin-bottom:.3rem; line-height:1.65;
-}
-.exp-pts li::before {
-  content:'>';
-  position:absolute; left:0;
-  color:var(--cyan); font-family:'Space Mono',monospace;
-  font-size:.65rem; top:.18rem;
-}
-
-/* ─── CONTACT ─── */
-#contact {
-  max-width:860px; margin:0 auto;
-  padding:5rem 2.5rem;
-  position:relative; z-index:1;
-}
-.contact-heading {
-  font-family:'Syne',sans-serif;
-  font-size:2.5rem; font-weight:800;
-  color:var(--text); line-height:1.15;
-  margin-bottom:.8rem; letter-spacing:-1px;
-}
-.contact-heading .accent { color:var(--cyan); }
-.contact-sub {
-  font-size:.95rem; color:var(--mid);
-  line-height:1.8; margin-bottom:3rem;
-  max-width:520px;
-}
-.contact-grid {
-  display:grid; grid-template-columns:1fr 1fr;
-  gap:3rem;
-}
-.contact-info { display:flex; flex-direction:column; gap:.6rem; }
-.contact-row {
-  display:flex; align-items:center; gap:.8rem;
-  padding:.85rem 1rem;
-  background:var(--panel); border:1px solid var(--border);
-  border-radius:3px; text-decoration:none;
-  color:var(--mid); font-size:.82rem;
-  font-family:'Space Mono',monospace;
-  transition:all .2s; letter-spacing:.3px;
-}
-.contact-row:hover { border-color:var(--cyan); color:var(--cyan); box-shadow:var(--glow); }
-.contact-row-icon { font-size:1rem; flex-shrink:0; }
-
-.form-wrap { display:flex; flex-direction:column; gap:.9rem; }
-.f-label {
-  font-family:'Space Mono',monospace;
-  font-size:.62rem; font-weight:700;
-  color:var(--dim); margin-bottom:.3rem;
-  display:block; letter-spacing:1px; text-transform:uppercase;
-}
-.f-inp, .f-txt {
-  width:100%;
-  background:var(--panel); border:1px solid var(--border);
-  border-radius:3px;
-  padding:.72rem 1rem;
-  font-family:'Space Mono',monospace;
-  font-size:.8rem; color:var(--text);
-  outline:none; transition:border-color .2s;
-}
-.f-inp::placeholder, .f-txt::placeholder { color:var(--dim); }
-.f-inp:focus, .f-txt:focus { border-color:var(--cyan); box-shadow:var(--glow); }
-.f-txt { min-height:110px; resize:vertical; }
-.f-submit {
-  font-family:'Space Mono',monospace; font-weight:700; font-size:.78rem;
-  padding:.82rem 1.8rem;
-  background:transparent; color:var(--cyan);
-  border:1px solid var(--cyan); border-radius:3px;
-  cursor:pointer; transition:all .25s; align-self:flex-start;
-  letter-spacing:.5px;
-}
-.f-submit:hover { background:rgba(0,210,255,0.1); box-shadow:var(--glow-strong); transform:translateY(-1px); }
-
-@media(max-width:768px){
-  .about-hero, .about-bio-section, .skills-section, .exp-section, #contact {
-    padding-left:1.2rem; padding-right:1.2rem;
-  }
-  .about-hero-top { grid-template-columns:1fr; gap:1.5rem; }
-  .skills-row { grid-template-columns:1fr; gap:.5rem; }
-  .exp-row { grid-template-columns:1fr; gap:.5rem; }
-  .contact-grid { grid-template-columns:1fr; gap:2rem; }
-}
-</style>
 </head>
 <body>
 
 <nav>
-  <a href="index.html" class="nav-logo">
-    <span class="nav-logo-prefix">&gt; </span>erdoganozdemir.com<span class="nav-logo-cursor"></span>
-  </a>
+  <a href="index.html" class="nav-logo">erdoganozdemir<span>.</span>com</a>
   <ul class="nav-center">
-    <li><a href="index.html#blog" data-en="Blog" data-tr="Blog">Blog</a></li>
-    <li><a href="about.html" data-en="About" data-tr="Hakkımda" style="color:var(--cyan)">About</a></li>
+    <li><a href="blog/index.html" data-en="Blog" data-tr="Blog">Blog</a></li>
+    <li><a href="about.html" class="active" data-en="About" data-tr="Hakkımda">About</a></li>
     <li><a href="#contact" data-en="Contact" data-tr="İletişim">Contact</a></li>
   </ul>
   <div class="nav-right">
@@ -258,12 +31,13 @@
     </div>
     <div>
       <div class="about-name">Erdoğan Özdemir</div>
-      <div class="about-role" data-en="IT Infrastructure & Cyber Security · Dubai, UAE" data-tr="IT Altyapısı & Siber Güvenlik · Dubai, BAE">IT Infrastructure & Cyber Security · Dubai, UAE</div>
+      <div class="about-role" data-en="IT Infrastructure & Cyber Security · Dubai, UAE 🇦🇪" data-tr="IT Altyapısı & Siber Güvenlik · Dubai, BAE 🇦🇪">IT Infrastructure & Cyber Security · Dubai, UAE 🇦🇪</div>
       <div class="about-badges">
-        <span class="about-badge">// MSc Cyber Security</span>
-        <span class="about-badge">// 10+ Years</span>
-        <span class="about-badge">// Dubai 🇦🇪</span>
-        <span class="about-badge">// ITIL 4</span>
+        <span class="about-badge">MSc Cyber Security</span>
+        <span class="about-badge">10+ Years</span>
+        <span class="about-badge">ITIL 4</span>
+        <span class="about-badge">VMware</span>
+        <span class="about-badge">AWS</span>
       </div>
     </div>
   </div>
@@ -272,11 +46,11 @@
 <section class="about-bio-section">
   <div class="section-eyebrow reveal" data-en="About Me" data-tr="Hakkımda">About Me</div>
   <div class="about-bio-text reveal">
-    <p data-en="I'm Erdoğan — an IT infrastructure and cybersecurity professional with 10+ years of hands-on experience across some of Turkey's largest enterprises. I currently live and work in Dubai, UAE, where I'm focused on building my career in the region's fast-growing tech ecosystem." data-tr="Ben Erdoğan — Türkiye'nin en büyük kurumsal şirketlerinden bazılarında 10+ yıl sahaya dayalı deneyime sahip bir IT altyapısı ve siber güvenlik uzmanıyım. Şu an Dubai, BAE'de yaşıyor ve çalışıyorum; bölgenin hızla büyüyen teknoloji ekosistemine odaklanıyorum.">
+    <p data-en="I'm Erdoğan — an IT infrastructure and cybersecurity professional with 10+ years of hands-on experience across some of Turkey's largest enterprises. I currently live and work in Dubai, UAE, where I'm focused on building my career in the region's fast-growing tech ecosystem." data-tr="Ben Erdoğan — Türkiye'nin en büyük kurumsal şirketlerinden bazılarında 10+ yıl uygulamalı deneyime sahip bir IT altyapısı ve siber güvenlik uzmanıyım. Şu an Dubai, BAE'de yaşıyor ve çalışıyorum; bölgenin hızla büyüyen teknoloji ekosistemine odaklanıyorum.">
       I'm Erdoğan — an IT infrastructure and cybersecurity professional with <strong>10+ years of hands-on experience</strong> across some of Turkey's largest enterprises. I currently live and work in <span class="hl">Dubai, UAE</span>, where I'm focused on building my career in the region's fast-growing tech ecosystem.
     </p>
     <p data-en="My background spans on-premises and cloud infrastructure, virtualization, SIEM operations, privileged access control, and disaster recovery. I've worked across banking, aviation, and conglomerates — environments where systems can't go down and security isn't optional. I hold an MSc in Cyber Security from Marmara University." data-tr="Geçmişim; on-prem ve cloud altyapısı, sanallaştırma, SIEM operasyonları, ayrıcalıklı erişim kontrolü ve felaket kurtarmayı kapsıyor. Bankacılık, havacılık ve holding yapılarında çalıştım — sistemlerin duramayacağı ve güvenliğin zorunlu olduğu ortamlarda. Marmara Üniversitesi'nden Siber Güvenlik Yüksek Lisansı sahibiyim.">
-      My background spans on-premises and cloud infrastructure, virtualization, SIEM operations, privileged access control, and disaster recovery. I've worked across banking, aviation, and conglomerates — environments where systems can't go down and security isn't optional. I hold an <span class="hl2">MSc in Cyber Security</span> from Marmara University.
+      My background spans on-premises and cloud infrastructure, virtualization, SIEM operations, privileged access control, and disaster recovery. I've worked across banking, aviation, and conglomerates — environments where systems can't go down and security isn't optional. I hold an <strong>MSc in Cyber Security</strong> from Marmara University.
     </p>
     <p data-en="Outside of work, I'm into mobile app development, blogging, and exploring what Dubai has to offer. This site is where I share what I've learned — not polished theory, but real notes from real deployments." data-tr="İş dışında mobil uygulama geliştirme, blog yazarlığı ve Dubai'nin sunduklarını keşfetmekle ilgileniyorum. Bu site öğrendiklerimi paylaştığım yer — cilalı teori değil, gerçek dağıtımlardan gerçek notlar.">
       Outside of work, I'm into mobile app development, blogging, and exploring what Dubai has to offer. This site is where I share what I've learned — not polished theory, but <strong>real notes from real deployments</strong>.
@@ -305,7 +79,7 @@
         <span class="skill-pill">AWS</span>
         <span class="skill-pill">Veeam</span>
         <span class="skill-pill">Zerto</span>
-        <span class="skill-pill">BCP</span>
+        <span class="skill-pill">BCP/DR</span>
         <span class="skill-pill">DC Migration</span>
       </div>
     </div>
@@ -313,9 +87,9 @@
       <div class="skills-row-label" data-en="Security" data-tr="Güvenlik">Security</div>
       <div class="skills-row-pills">
         <span class="skill-pill">SIEM</span>
-        <span class="skill-pill">Bastion Host</span>
         <span class="skill-pill">Zero Trust</span>
-        <span class="skill-pill">IAM</span>
+        <span class="skill-pill">IAM / PAM</span>
+        <span class="skill-pill">Bastion Host</span>
         <span class="skill-pill">Incident Response</span>
         <span class="skill-pill">Risk Assessment</span>
       </div>
@@ -337,11 +111,11 @@
   <div class="exp-list">
     <div class="exp-row reveal">
       <div>
-        <div class="exp-period">11/2024 – 11/2025</div>
+        <div class="exp-period">11/2024 – Present</div>
         <div class="exp-co">Anadolu Group</div>
       </div>
       <div>
-        <div class="exp-pos">IT Infrastructure & Cyber Security Executive</div>
+        <div class="exp-pos" data-en="IT Infrastructure & Cyber Security Executive" data-tr="IT Altyapısı & Siber Güvenlik Yöneticisi">IT Infrastructure & Cyber Security Executive</div>
         <ul class="exp-pts">
           <li data-en="Enterprise IT infrastructure and cybersecurity across group companies" data-tr="Grup şirketleri genelinde kurumsal IT altyapısı ve siber güvenlik">Enterprise IT infrastructure and cybersecurity across group companies</li>
           <li data-en="On-prem & cloud infrastructure, virtualization and backup/DR management" data-tr="On-prem & cloud altyapı, sanallaştırma ve yedekleme/DR yönetimi">On-prem & cloud infrastructure, virtualization and backup/DR management</li>
@@ -351,11 +125,11 @@
     </div>
     <div class="exp-row reveal">
       <div>
-        <div class="exp-period">01/2024 – 11/2025</div>
+        <div class="exp-period">01/2024 – 11/2024</div>
         <div class="exp-co">Arya-IT · Dubai</div>
       </div>
       <div>
-        <div class="exp-pos">System Administrator Consultant</div>
+        <div class="exp-pos" data-en="System Administrator Consultant" data-tr="Sistem Yöneticisi Danışmanı">System Administrator Consultant</div>
         <ul class="exp-pts">
           <li data-en="VMware vSphere and virtual machine lifecycle management" data-tr="VMware vSphere ve sanal makine yaşam döngüsü yönetimi">VMware vSphere and virtual machine lifecycle management</li>
           <li data-en="DC–DR backup and replication with Veeam and Zerto" data-tr="Veeam ve Zerto ile DC–DR yedekleme ve replikasyon">DC–DR backup and replication with Veeam and Zerto</li>
@@ -368,7 +142,7 @@
         <div class="exp-co">Fibabank</div>
       </div>
       <div>
-        <div class="exp-pos">Expert System Administrator</div>
+        <div class="exp-pos" data-en="Expert System Administrator" data-tr="Uzman Sistem Yöneticisi">Expert System Administrator</div>
         <ul class="exp-pts">
           <li data-en="Enterprise system and image management operations" data-tr="Kurumsal sistem ve görüntü yönetimi operasyonları">Enterprise system and image management operations</li>
           <li data-en="ITSM processes aligned with ITIL practices" data-tr="ITIL pratikleriyle uyumlu ITSM süreçleri">ITSM processes aligned with ITIL practices</li>
@@ -381,7 +155,7 @@
         <div class="exp-co">Onur Air</div>
       </div>
       <div>
-        <div class="exp-pos">Network And System Specialist</div>
+        <div class="exp-pos" data-en="Network and System Specialist" data-tr="Ağ ve Sistem Uzmanı">Network and System Specialist</div>
         <ul class="exp-pts">
           <li data-en="Virtualization, backup and Active Directory management" data-tr="Sanallaştırma, yedekleme ve Active Directory yönetimi">Virtualization, backup and Active Directory management</li>
           <li data-en="24/7 system monitoring and operational support" data-tr="7/24 sistem izleme ve operasyonel destek">24/7 system monitoring and operational support</li>
@@ -394,7 +168,7 @@
         <div class="exp-co">Eczacıbaşı Bilişim</div>
       </div>
       <div>
-        <div class="exp-pos">Information Technology Specialist</div>
+        <div class="exp-pos" data-en="Information Technology Specialist" data-tr="Bilgi Teknolojileri Uzmanı">Information Technology Specialist</div>
         <ul class="exp-pts">
           <li data-en="IT infrastructure support and operations" data-tr="IT altyapı destek ve operasyon hizmetleri">IT infrastructure support and operations</li>
         </ul>
@@ -418,10 +192,10 @@
       <a href="tel:+971585205739" class="contact-row">
         <span class="contact-row-icon">📞</span> +971 58 520 5739
       </a>
-      <a href="https://www.linkedin.com/in/erdogan-ozdemir-cyber-msc-b90668179" target="_blank" class="contact-row">
+      <a href="https://www.linkedin.com/in/erdogan-ozdemir-cyber-msc-b90668179" target="_blank" rel="noopener" class="contact-row">
         <span class="contact-row-icon">🔗</span> LinkedIn
       </a>
-      <a href="https://github.com/erdoganelka" target="_blank" class="contact-row">
+      <a href="https://github.com/erdoganelka" target="_blank" rel="noopener" class="contact-row">
         <span class="contact-row-icon">💻</span> github.com/erdoganelka
       </a>
     </div>
@@ -438,8 +212,8 @@
   <a href="index.html" class="footer-logo">erdoganozdemir<span>.</span>com</a>
   <div class="footer-copy">© 2025 · Dubai 🇦🇪</div>
   <div class="footer-links">
-    <a href="https://github.com/erdoganelka" target="_blank">GitHub</a>
-    <a href="https://www.linkedin.com/in/erdogan-ozdemir-cyber-msc-b90668179" target="_blank">LinkedIn</a>
+    <a href="https://github.com/erdoganelka" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/erdogan-ozdemir-cyber-msc-b90668179" target="_blank" rel="noopener">LinkedIn</a>
     <a href="mailto:info@erdoganozdemir.com">Email</a>
   </div>
 </footer>
@@ -454,17 +228,17 @@ function setLang(l) {
     el.textContent = el.getAttribute('data-' + l);
   });
 }
-const obs = new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:.08});
-document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-function handleSubmit(e){
+const obs = new IntersectionObserver(e => { e.forEach(x => { if (x.isIntersecting) x.target.classList.add('visible'); }); }, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+function handleSubmit(e) {
   e.preventDefault();
-  const btn=e.target.querySelector('.f-submit');
-  btn.textContent=lang==='tr'?'✓ Gönderildi!':'✓ Sent!';
-  btn.style.borderColor='var(--green)'; btn.style.color='var(--green)';
-  setTimeout(()=>{
-    btn.textContent=lang==='tr'?'Gönder →':'Send message →';
-    btn.style.borderColor=''; btn.style.color='';
-  },3000);
+  const btn = e.target.querySelector('.f-submit');
+  btn.textContent = lang === 'tr' ? '✓ Gönderildi!' : '✓ Sent!';
+  btn.style.background = '#16a34a';
+  setTimeout(() => {
+    btn.textContent = lang === 'tr' ? 'Gönder →' : 'Send message →';
+    btn.style.background = '';
+  }, 3000);
 }
 </script>
 </body>

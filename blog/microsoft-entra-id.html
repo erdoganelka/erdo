@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microsoft Entra ID: Modernizing Enterprise Identity — Erdoğan Özdemir</title>
+<meta name="description" content="Azure AD is now Entra ID — but the real shift is deeper. A practitioner's guide to modernizing enterprise identity infrastructure.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="nav-logo">erdoganozdemir<span>.</span>com</a>
+  <ul class="nav-center">
+    <li><a href="index.html" data-en="Blog" data-tr="Blog">Blog</a></li>
+    <li><a href="../about.html" data-en="About" data-tr="Hakkımda">About</a></li>
+    <li><a href="../about.html#contact" data-en="Contact" data-tr="İletişim">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-wrap">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('tr')">TR</button>
+    </div>
+  </div>
+</nav>
+
+<div class="post-wrap">
+  <a href="index.html" class="post-back">← All Posts</a>
+
+  <div class="post-tag-row">
+    <span class="tag t-iam">IAM</span>
+    <span class="post-read-time">7 min read</span>
+  </div>
+
+  <h1 class="post-title">Microsoft Entra ID: Modernizing Enterprise Identity</h1>
+  <p class="post-subtitle">Azure Active Directory became Microsoft Entra ID in 2023. The rename is the least interesting part of the change. Here's what the shift actually means for organizations still running on-premises Active Directory.</p>
+
+  <div class="post-meta">
+    <div class="post-author-avatar-fallback">🔐</div>
+    <div>
+      <div class="post-author-name">Erdoğan Özdemir</div>
+      <div class="post-author-date">January 2025 · Identity & Access Management</div>
+    </div>
+  </div>
+
+  <div class="post-body">
+    <p>Most enterprise environments I've worked in have the same identity architecture: on-premises Active Directory as the authoritative source of truth, Azure AD (now Entra ID) as a cloud extension, and Azure AD Connect synchronizing the two. It works. But it's a hybrid model designed for a transition period that, for many organizations, has quietly become permanent.</p>
+
+    <p>Microsoft's rebranding of Azure AD to Entra ID signals something more strategic than a name change. It's the beginning of a posture where cloud-native identity — not on-premises AD — is the primary model. Understanding this shift matters for any organization planning its identity roadmap over the next few years.</p>
+
+    <h2>What Changed Beyond the Name</h2>
+    <p>The Entra suite now encompasses a broader set of identity and access services that go well beyond the original Azure AD scope. Microsoft Entra ID is the core directory, but it's now positioned alongside Entra External ID (for customer/partner identities), Entra ID Governance (for access lifecycle management), and Entra Verified ID (for decentralized identity credentials).</p>
+
+    <p>The practical implication: Microsoft is pushing organizations toward a model where all identity decisions — authentication, authorization, access reviews, lifecycle — happen in the cloud, not on a domain controller in a server room.</p>
+
+    <h2>The On-Premises AD Problem</h2>
+    <p>On-premises Active Directory was designed in 1999 for a world where the perimeter was the network edge and users sat inside that perimeter. Every security model built on top of AD assumes this: that being on the network means being trusted, that a domain-joined machine is a controlled machine, and that Kerberos tickets are the primary authentication token.</p>
+
+    <p>None of those assumptions hold in a modern enterprise with remote workers, SaaS applications, and BYOD policies. And yet, most organizations still have tens of thousands of objects in on-premises AD because migrating away from it is genuinely difficult — Group Policy, legacy application authentication dependencies, and printer drivers don't migrate themselves.</p>
+
+    <div class="callout">
+      <p>"On-premises AD is often the last piece of legacy infrastructure to go, precisely because everything else still depends on it."</p>
+    </div>
+
+    <h2>Practical Migration Path</h2>
+
+    <h3>Phase 1: Enforce MFA across all users</h3>
+    <p>This should be done regardless of any migration plans. Microsoft's telemetry consistently shows that over 99% of compromised accounts don't use MFA. Conditional Access policies in Entra ID allow you to require MFA based on risk signals — user location, device compliance, sign-in risk — without enforcing it uniformly for every low-risk login. Start here.</p>
+
+    <h3>Phase 2: Move authentication to Entra ID for cloud apps</h3>
+    <p>Any SaaS application that supports SAML or OIDC should authenticate against Entra ID directly, not through an on-premises federation server. This removes ADFS from the critical path for cloud authentication, which is one of the more fragile dependencies in hybrid environments.</p>
+
+    <h3>Phase 3: Device identity modernization</h3>
+    <p>Hybrid Azure AD join (where devices are domain-joined on-premises and registered in Azure AD) is the current standard for most organizations. The end state Microsoft is pushing toward is Entra-joined devices only — no on-premises domain join. This is achievable for new devices and for organizations that can validate their application portfolio supports it. For legacy environments, hybrid join remains the pragmatic middle ground.</p>
+
+    <h3>Phase 4: Application authentication migration</h3>
+    <p>Legacy applications that use NTLM or Kerberos for authentication are the hardest part of any AD migration. These can't just be pointed at Entra ID. The options are: migrate the application to support modern auth, use Azure AD Application Proxy to broker authentication, or maintain on-premises AD indefinitely for that application. The third option is often the reality.</p>
+
+    <h2>What Entra ID Does Better Than On-Premises AD</h2>
+    <p>Identity Protection in Entra ID provides risk-based signals that on-premises AD simply cannot offer. Sign-in risk scores, user risk scores, and leaked credential detection feed into Conditional Access policies automatically. If a user's credentials appear in a dark web breach database, Entra ID can require a password reset before the next sign-in — no SIEM correlation rule required.</p>
+
+    <p>Access reviews in Entra ID Governance allow you to automate the periodic certification of group memberships and application assignments. In a typical on-premises environment, access reviews are a spreadsheet exercise done once a year before an audit. With Entra ID Governance, they can be continuous and automated.</p>
+
+    <h2>What to Watch For</h2>
+    <p>Entra ID's licensing model is tiered — many of the features that matter most (Conditional Access, Identity Protection, Privileged Identity Management) require Entra ID P2, which is included in Microsoft 365 E5 but not in lower SKUs. Before planning a migration, confirm what's actually licensed in your tenant.</p>
+
+    <p>Also: the Entra admin portal and PowerShell modules are still evolving. Some operations that were straightforward in on-premises AD require more steps in Entra ID, and documentation sometimes lags behind feature changes. Build time into any migration project for this.</p>
+
+    <h2>Key Takeaways</h2>
+    <ul>
+      <li>The Entra rename signals Microsoft's direction: cloud-native identity is the destination, not a supplement</li>
+      <li>Enforce MFA via Conditional Access before anything else — it's the highest-impact single change</li>
+      <li>Move SaaS app authentication to Entra ID directly; remove ADFS from the path where possible</li>
+      <li>Legacy applications with NTLM/Kerberos dependencies are the real migration blocker — audit these early</li>
+      <li>Confirm P2 licensing before planning features like Identity Protection and PIM</li>
+    </ul>
+  </div>
+
+  <div class="post-footer">
+    <div class="post-footer-title">More Posts</div>
+    <div class="post-nav">
+      <a href="zero-trust.html" class="post-nav-item">
+        <div class="post-nav-label">Related →</div>
+        <div class="post-nav-title">Zero Trust Architecture: Where to Actually Start</div>
+      </a>
+      <a href="siem-implementation.html" class="post-nav-item">
+        <div class="post-nav-label">Related →</div>
+        <div class="post-nav-title">SIEM Implementation: Key Lessons from the Field</div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <a href="../index.html" class="footer-logo">erdoganozdemir<span>.</span>com</a>
+  <div class="footer-copy">© 2025 · Dubai 🇦🇪</div>
+  <div class="footer-links">
+    <a href="https://github.com/erdoganelka" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/erdogan-ozdemir-cyber-msc-b90668179" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="../about.html">About</a>
+  </div>
+</footer>
+<script>
+let lang = 'en';
+function setLang(l) {
+  lang = l;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.lang-btn[onclick="setLang('${l}')"]`).classList.add('active');
+}
+</script>
+</body>
+</html>

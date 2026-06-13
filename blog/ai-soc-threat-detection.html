@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI in the SOC: Separating Hype from Reality — Erdoğan Özdemir</title>
+<meta name="description" content="Every security vendor now claims AI-powered detection. After evaluating several platforms, here's what AI actually does well in a SOC — and where it still falls short.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="nav-logo">erdoganozdemir<span>.</span>com</a>
+  <ul class="nav-center">
+    <li><a href="index.html" data-en="Blog" data-tr="Blog">Blog</a></li>
+    <li><a href="../about.html" data-en="About" data-tr="Hakkımda">About</a></li>
+    <li><a href="../about.html#contact" data-en="Contact" data-tr="İletişim">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-wrap">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('tr')">TR</button>
+    </div>
+  </div>
+</nav>
+
+<div class="post-wrap">
+  <a href="index.html" class="post-back">← All Posts</a>
+
+  <div class="post-tag-row">
+    <span class="tag t-cyber">Cyber Security</span>
+    <span class="post-read-time">6 min read</span>
+  </div>
+
+  <h1 class="post-title">AI in the SOC: Separating Hype from Reality</h1>
+  <p class="post-subtitle">Every security vendor now markets AI-powered detection, AI-driven response, and AI-assisted triage. After evaluating several platforms in enterprise environments, here's an honest assessment of where AI adds real value and where it's still marketing.</p>
+
+  <div class="post-meta">
+    <div class="post-author-avatar-fallback">🤖</div>
+    <div>
+      <div class="post-author-name">Erdoğan Özdemir</div>
+      <div class="post-author-date">December 2024 · Cyber Security</div>
+    </div>
+  </div>
+
+  <div class="post-body">
+    <p>The pressure on SOC teams has never been higher. Alert volumes continue to grow. The skills shortage in cybersecurity means many organizations are trying to maintain effective detection and response with fewer experienced analysts. AI is positioned as the solution to both problems. The reality, as usual, is more nuanced.</p>
+
+    <p>Having evaluated several AI-enhanced SIEM and SOAR platforms during enterprise security projects, I can say: AI is genuinely useful in certain SOC functions and genuinely oversold in others. The distinction matters because it affects how you evaluate vendors, structure your team, and set expectations with stakeholders.</p>
+
+    <h2>Where AI Actually Delivers</h2>
+
+    <h3>Alert triage and prioritization</h3>
+    <p>This is the area where AI has the most immediate, measurable impact. Traditional SIEMs produce alerts at a volume that human analysts cannot process in real time. AI-powered triage uses behavioral baselines and contextual enrichment to score alerts before they reach an analyst. A login from a new country at 3am scores differently than the same login from a recognized device and location.</p>
+
+    <p>When this is implemented well — and it requires significant tuning per organization — analysts spend time on genuinely suspicious events rather than triaging noise. I've seen organizations reduce analyst alert review time by 40–60% after deploying well-configured AI triage. The caveat: "well-configured" requires months of baselining and continuous tuning.</p>
+
+    <h3>User and Entity Behavior Analytics (UEBA)</h3>
+    <p>UEBA builds behavioral models for users and devices over time and flags deviations. This is something humans cannot do manually at scale — no analyst can memorize the baseline login patterns of 5,000 users. AI does this well. Insider threat scenarios, credential abuse, and lateral movement are all areas where UEBA has produced detections that rule-based systems would miss.</p>
+
+    <h3>Automated playbook execution</h3>
+    <p>For well-understood, high-confidence alert types — phishing emails, known malware hashes, firewall log anomalies — AI-driven SOAR can execute response playbooks without analyst intervention. Isolate the endpoint, block the IP, reset the user's session token. This reduces response time from hours to minutes for common scenarios.</p>
+
+    <h2>Where AI Still Falls Short</h2>
+
+    <h3>Novel attack detection</h3>
+    <p>AI models are trained on historical data. They detect deviations from known patterns. Sophisticated attackers who understand how ML models work specifically craft their techniques to blend into behavioral baselines — living-off-the-land techniques, slow and low data exfiltration, abuse of legitimate admin tools. For these scenarios, experienced human analysts with threat intelligence context still outperform AI.</p>
+
+    <div class="callout">
+      <p>"AI doesn't replace threat hunters. It frees them from triaging noise so they can do the work that actually requires human judgment."</p>
+    </div>
+
+    <h3>Alert explanation and investigation</h3>
+    <p>Many AI systems produce scores and classifications without sufficient explainability. An alert scored as "high risk" with no explanation of which behaviors drove that score is not useful to an analyst who needs to investigate quickly. The best platforms I've evaluated provide explicit reasoning — "this user accessed 3x their normal number of file shares between 11pm and 1am, from a device that hasn't previously accessed this share." The worst produce a risk score with no supporting context.</p>
+
+    <h3>False positive management</h3>
+    <p>AI-generated false positives are often harder to tune than rule-based false positives. With a rule, you know exactly what triggered it and can add an exception. With a behavioral model, understanding why a benign event scored high — and suppressing that specific pattern without degrading detection — requires deep familiarity with the model's parameters. This is a significant operational overhead that vendors often understate.</p>
+
+    <h2>Practical Evaluation Framework</h2>
+    <p>When evaluating AI-enhanced security platforms, ask vendors for specifics on these points:</p>
+    <ul>
+      <li><strong>Explainability:</strong> Can the system tell you exactly which behaviors drove a high-risk score?</li>
+      <li><strong>Baselining period:</strong> How long before the AI model produces reliable detections in your environment?</li>
+      <li><strong>Tuning workflow:</strong> How do analysts suppress specific false positives without degrading the model?</li>
+      <li><strong>Detection coverage:</strong> Which MITRE ATT&CK techniques does the AI component cover versus rule-based detections?</li>
+      <li><strong>Proof of value:</strong> Can you run a parallel evaluation with current tooling and measure detection rate improvement?</li>
+    </ul>
+
+    <h2>The Right Mental Model</h2>
+    <p>Think of AI in the SOC as a force multiplier for analysts, not a replacement. The organizations that get the most value from AI-enhanced security tools are those that define clear use cases — alert triage, UEBA, automated response for known scenarios — and invest in the tuning and baselining work required to make those use cases work in their specific environment.</p>
+
+    <p>The organizations that get the least value are those that deploy an AI-enhanced platform, turn on all features, and expect the marketing claims to materialize without operational investment. They end up with an expensive system producing alerts that are slightly better organized than what they had before.</p>
+
+    <h2>Key Takeaways</h2>
+    <ul>
+      <li>AI-powered alert triage and UEBA deliver real, measurable value when properly configured</li>
+      <li>Novel attack techniques and low-and-slow scenarios still require experienced human analysts</li>
+      <li>Explainability is non-negotiable — demand it during vendor evaluations</li>
+      <li>Budget for baselining and ongoing tuning, not just the license cost</li>
+      <li>AI augments threat hunters; it doesn't replace the need for them</li>
+    </ul>
+  </div>
+
+  <div class="post-footer">
+    <div class="post-footer-title">More Posts</div>
+    <div class="post-nav">
+      <a href="siem-implementation.html" class="post-nav-item">
+        <div class="post-nav-label">Related →</div>
+        <div class="post-nav-title">SIEM Implementation: Key Lessons from the Field</div>
+      </a>
+      <a href="crowdstrike-outage-lessons.html" class="post-nav-item">
+        <div class="post-nav-label">Related →</div>
+        <div class="post-nav-title">The CrowdStrike Outage: What Every IT Team Should Take Away</div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <a href="../index.html" class="footer-logo">erdoganozdemir<span>.</span>com</a>
+  <div class="footer-copy">© 2025 · Dubai 🇦🇪</div>
+  <div class="footer-links">
+    <a href="https://github.com/erdoganelka" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/erdogan-ozdemir-cyber-msc-b90668179" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="../about.html">About</a>
+  </div>
+</footer>
+<script>
+let lang = 'en';
+function setLang(l) {
+  lang = l;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.lang-btn[onclick="setLang('${l}')"]`).classList.add('active');
+}
+</script>
+</body>
+</html>
