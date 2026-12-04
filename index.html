@@ -1,223 +1,77 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Erdoğan Özdemir — IT Infrastructure & Cyber Security</title>
-<meta name="description" content="IT Infrastructure & Cyber Security professional based in Dubai. Real notes from real deployments.">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Erdoğan Özdemir’in teknoloji portalı. Yapay zekâ, siber güvenlik, bulut, açık kaynak ve teknik rehberler.">
+  <meta property="og:title" content="Teknoloji Gündemi | Erdoğan Özdemir">
+  <meta property="og:description" content="Yapay zekâ, siber güvenlik, bulut ve altyapı, açık kaynak ve teknik rehberler.">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="dark light">
+  <title>Teknoloji Gündemi | Erdoğan Özdemir</title>
+  <link rel="canonical" href="https://erdoganozdemir.com/">
+  <link rel="icon" href="/portal/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/portal/portal.css">
+  <script type="module" src="/portal/portal.js"></script>
 </head>
 <body>
-
-<nav>
-  <a href="index.html" class="nav-logo">Erdoğan <span>Özdemir</span></a>
-  <ul class="nav-center">
-    <li><a href="blog/index.html" data-en="Blog" data-tr="Blog">Blog</a></li>
-    <li><a href="about.html" data-en="About" data-tr="Hakkımda">About</a></li>
-    <li><a href="about.html#contact" data-en="Contact" data-tr="İletişim">Contact</a></li>
-  </ul>
-  <div class="nav-right">
-    <div class="lang-wrap">
-      <button class="lang-btn active" onclick="setLang('en')">EN</button>
-      <button class="lang-btn" onclick="setLang('tr')">TR</button>
-    </div>
-  </div>
-</nav>
-
-<!-- HERO — split layout -->
-<section class="home-hero">
-  <div class="hero-left">
-    <div class="hero-kicker" data-en="IT Infrastructure & Cyber Security" data-tr="IT Altyapısı & Siber Güvenlik">IT Infrastructure & Cyber Security</div>
-    <h1 class="hero-name">
-      Erdoğan<br>
-      <span class="line2" data-en="Özdemir." data-tr="Özdemir.">Özdemir.</span>
-    </h1>
-    <p class="hero-bio" data-en="10+ years securing and operating enterprise IT across banking, aviation, and conglomerates. Based in Dubai. Sharing what I've actually learned — not polished theory, but real notes from real deployments." data-tr="Bankacılık, havacılık ve holdinglerde 10+ yıl kurumsal IT güvenliği ve operasyonu. Dubai'de. Gerçekten öğrendiklerimi paylaşıyorum — cilalı teori değil, sahadan gerçek notlar.">
-      10+ years securing and operating enterprise IT across banking, aviation, and conglomerates. Based in Dubai. Sharing what I've actually learned — not polished theory, but real notes from real deployments.
-    </p>
-    <div class="hero-actions">
-      <a href="blog/index.html" class="btn-main" data-en="Read the Blog →" data-tr="Blogu Oku →">Read the Blog →</a>
-      <a href="about.html" class="btn-ghost" data-en="About me ↗" data-tr="Hakkımda ↗">About me ↗</a>
-    </div>
-    <div class="hero-stats">
-      <div>
-        <div class="hero-stat-num">10+</div>
-        <div class="hero-stat-label" data-en="Years experience" data-tr="Yıl deneyim">Years experience</div>
-      </div>
-      <div>
-        <div class="hero-stat-num">10</div>
-        <div class="hero-stat-label" data-en="Blog posts" data-tr="Blog yazısı">Blog posts</div>
-      </div>
-      <div>
-        <div class="hero-stat-num">MSc</div>
-        <div class="hero-stat-label">Cyber Security</div>
+  <a class="skip" href="#main" data-tr="İçeriğe geç" data-en="Skip to content">İçeriğe geç</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="/" aria-label="Erdoğan Özdemir"><img src="/portal/icon.svg" width="36" height="36" alt=""><span>erdoğan<span class="accent">.</span>özdemir</span></a>
+      <nav class="site-nav" aria-label="Ana menü">
+        <a class="current" href="/" aria-current="page" data-tr="Gündem" data-en="News">Gündem</a>
+        <a href="/blog/" data-tr="Rehberler" data-en="Guides">Rehberler</a>
+        <a href="#projects" data-tr="Projeler" data-en="Projects">Projeler</a>
+        <a href="/about.html" data-tr="Hakkımda" data-en="About">Hakkımda</a>
+      </nav>
+      <div class="actions">
+        <button class="icon-button" id="open-search" type="button" aria-label="Ara" title="Ara"><span class="search-icon" aria-hidden="true"></span></button>
+        <button class="icon-button" id="theme" type="button" aria-label="Temayı değiştir" title="Temayı değiştir"><span aria-hidden="true">☼</span></button>
+        <button class="lang-toggle" id="language" type="button" aria-label="Switch to English" lang="en">EN</button>
       </div>
     </div>
-  </div>
-
-  <div class="hero-right">
-    <div class="hero-card">
-      <img class="hero-photo" src="erdo_guncel.png" alt="Erdoğan Özdemir">
-      <div class="hero-card-name">Erdoğan Özdemir</div>
-      <div class="hero-card-role" data-en="IT Infra & Cyber Security · Dubai 🇦🇪" data-tr="IT Altyapı & Siber Güvenlik · Dubai 🇦🇪">IT Infra & Cyber Security · Dubai 🇦🇪</div>
-      <div class="hero-chips">
-        <span class="hero-chip">SIEM</span>
-        <span class="hero-chip">Zero Trust</span>
-        <span class="hero-chip">VMware</span>
-        <span class="hero-chip">AWS</span>
-        <span class="hero-chip">ITIL 4</span>
-        <span class="hero-chip">IAM/PAM</span>
-      </div>
-      <div class="hero-links">
-        <a href="https://www.linkedin.com/in/erdogan-ozdemir-b90668179" target="_blank" rel="noopener" class="hero-link">
-          <span class="hero-link-icon">🔗</span> LinkedIn
-        </a>
-        <a href="https://github.com/erdoganelka" target="_blank" rel="noopener" class="hero-link">
-          <span class="hero-link-icon">💻</span> GitHub
-        </a>
-        <a href="mailto:info@erdoganozdemir.com" class="hero-link">
-          <span class="hero-link-icon">✉</span> info@erdoganozdemir.com
-        </a>
-      </div>
+  </header>
+  <aside class="bulletin" aria-label="Son gelişmeler">
+    <div class="wrap bulletin-inner">
+      <span class="bulletin-label"><i></i><span data-tr="SON GELİŞMELER" data-en="LATEST UPDATES">SON GELİŞMELER</span></span>
+      <div class="bulletin-items"><!-- ticker --></div>
     </div>
-  </div>
-</section>
-
-<!-- BLOG GRID -->
-<section class="grid-section">
-  <div class="grid-header">
-    <div class="grid-title" data-en="Latest Posts" data-tr="Son Yazılar">Latest Posts <span data-en="— real notes from real deployments" data-tr="— sahadan gerçek notlar">— real notes from real deployments</span></div>
-    <a href="blog/index.html" class="view-all" data-en="View all →" data-tr="Tümünü gör →">View all →</a>
-  </div>
-
-  <!-- Featured -->
-  <a class="blog-card card-featured reveal" href="blog/crowdstrike-outage-lessons.html">
-    <div class="card-featured-body">
-      <div>
-        <div class="card-featured-label" data-en="Featured Post" data-tr="Öne Çıkan Yazı">Featured Post</div>
-        <div class="card-featured-title" data-en="The CrowdStrike Outage: What Every IT Team Should Take Away" data-tr="CrowdStrike Kesintisi: Her IT Ekibinin Çıkarması Gereken Dersler">The CrowdStrike Outage: What Every IT Team Should Take Away</div>
-        <div class="card-featured-excerpt" data-en="8.5 million Windows devices. 5,000+ flights cancelled. One faulty sensor update. The July 2024 incident is the most important resilience lesson of the decade — here's what it means for enterprise IT." data-tr="8,5 milyon Windows cihazı. 5.000'den fazla iptal edilen uçuş. Hatalı bir sensör güncellemesi. On yılın en önemli dayanıklılık dersi — kurumsal IT için ne anlama geliyor.">
-          8.5 million Windows devices. 5,000+ flights cancelled. One faulty sensor update. The July 2024 incident is the most important resilience lesson of the decade — here's what it means for enterprise IT.
-        </div>
+  </aside>
+  <main id="main" class="wrap">
+    <section class="introduction" aria-labelledby="page-title">
+      <span class="eyebrow" data-tr="TEKNOLOJİ PORTALI" data-en="TECHNOLOGY PORTAL">TEKNOLOJİ PORTALI</span>
+      <h1 id="page-title" data-tr="Teknoloji Gündemi" data-en="Technology Briefing">Teknoloji Gündemi</h1>
+      <p data-tr="Yapay zekâdan altyapıya, teknolojinin öne çıkan başlıkları." data-en="From AI to infrastructure, the stories shaping technology.">Yapay zekâdan altyapıya, teknolojinin öne çıkan başlıkları.</p>
+    </section>
+    <section class="lead" aria-label="Öne çıkan DEMO içerik"><!-- featured --><!-- brief --></section>
+    <section id="latest" class="news-section" aria-labelledby="latest-title">
+      <div class="section-heading"><div><span class="eyebrow" data-tr="HABER AKIŞI" data-en="NEWS FEED">HABER AKIŞI</span><h2 id="latest-title" data-tr="Son Haberler" data-en="Latest Stories">Son Haberler</h2></div><span class="demo-note" data-tr="DEMO · Örnek içerik" data-en="DEMO · Sample content">DEMO · Örnek içerik</span></div>
+      <div class="filters" role="group" aria-label="Kategoriler"><!-- filters --></div>
+      <p id="result-count" class="sr-only" role="status"></p>
+      <p id="no-results" class="empty" hidden data-tr="Sonuç bulunamadı." data-en="No results found.">Sonuç bulunamadı.</p>
+      <div class="news-grid"><!-- cards --></div>
+    </section>
+    <section id="projects" class="projects" aria-labelledby="project-title">
+      <div class="section-heading"><div><span class="eyebrow" data-tr="GELİŞTİRME" data-en="DEVELOPMENT">GELİŞTİRME</span><h2 id="project-title" data-tr="Projeler" data-en="Projects">Projeler</h2></div></div>
+      <div class="project-grid">
+        <article class="project"><span class="project-mark" aria-hidden="true">L</span><h3>LoopWords</h3><p data-tr="Planlanan yayın adresi" data-en="Planned launch path">Planlanan yayın adresi</p><a href="/loopwords/"><code>/loopwords/</code></a></article>
+        <article class="project"><span class="project-mark" aria-hidden="true">G</span><h3>Gubisoft AI Content Studio</h3><p data-tr="Yapay zekâ destekli içerik geliştirme projesi." data-en="An AI-assisted content creation project.">Yapay zekâ destekli içerik geliştirme projesi.</p></article>
       </div>
-      <div class="card-featured-meta">
-        <span class="tag t-cyber" data-en="Cyber Security" data-tr="Siber Güvenlik">Cyber Security</span>
-        <span>Jan 2025</span>
-        <span>6 min read</span>
-        <span class="arrow">→</span>
-      </div>
-    </div>
-    <div class="card-featured-visual" style="background-image:url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&h=500&fit=crop&auto=format&q=75')"></div>
-  </a>
-
-  <!-- Grid -->
-  <div class="blog-grid">
-
-    <a class="blog-card reveal" href="blog/microsoft-entra-id.html">
-      <div class="blog-card-top bg-iam" style="background-image:url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&h=300&fit=crop&auto=format&q=75')"></div>
-      <div class="blog-card-body">
-        <div class="blog-card-tag"><span class="tag t-iam">IAM</span></div>
-        <div class="blog-card-title" data-en="Microsoft Entra ID: Modernizing Enterprise Identity" data-tr="Microsoft Entra ID: Kurumsal Kimliği Modernleştirmek">Microsoft Entra ID: Modernizing Enterprise Identity</div>
-        <div class="blog-card-excerpt" data-en="Azure AD is now Entra ID — but the real shift is deeper. A practitioner's guide." data-tr="Azure AD artık Entra ID — ama gerçek değişim daha derin.">Azure AD is now Entra ID — but the real shift is deeper. A practitioner's guide.</div>
-        <div class="blog-card-footer">
-          <span class="blog-card-meta">Jan 2025 · 7 min</span>
-          <span class="blog-card-arrow">→</span>
-        </div>
-      </div>
-    </a>
-
-    <a class="blog-card reveal" href="blog/ai-soc-threat-detection.html">
-      <div class="blog-card-top bg-cyber" style="background-image:url('https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=600&h=300&fit=crop&auto=format&q=75')"></div>
-      <div class="blog-card-body">
-        <div class="blog-card-tag"><span class="tag t-cyber" data-en="Cyber Security" data-tr="Siber Güvenlik">Cyber Security</span></div>
-        <div class="blog-card-title" data-en="AI in the SOC: Separating Hype from Reality" data-tr="SOC'ta Yapay Zeka: Abartıyı Gerçekten Ayırmak">AI in the SOC: Separating Hype from Reality</div>
-        <div class="blog-card-excerpt" data-en="Every vendor claims AI-powered detection. Here's what actually works — and what doesn't." data-tr="Her satıcı yapay zeka destekli tespit iddiasında. Gerçekte ne işe yarıyor.">Every vendor claims AI-powered detection. Here's what actually works — and what doesn't.</div>
-        <div class="blog-card-footer">
-          <span class="blog-card-meta">Dec 2024 · 6 min</span>
-          <span class="blog-card-arrow">→</span>
-        </div>
-      </div>
-    </a>
-
-    <a class="blog-card reveal" href="blog/ransomware-resilience.html">
-      <div class="blog-card-top bg-cyber" style="background-image:url('https://images.unsplash.com/photo-1563206767-5b18f218e8de?w=600&h=300&fit=crop&auto=format&q=75')"></div>
-      <div class="blog-card-body">
-        <div class="blog-card-tag"><span class="tag t-cyber" data-en="Cyber Security" data-tr="Siber Güvenlik">Cyber Security</span></div>
-        <div class="blog-card-title" data-en="Ransomware Resilience: Building a Recovery-First Strategy" data-tr="Fidye Yazılımı Dayanıklılığı: Kurtarma Öncelikli Strateji">Ransomware Resilience: Building a Recovery-First Strategy</div>
-        <div class="blog-card-excerpt" data-en="Prevention alone isn't enough. A framework for when prevention fails." data-tr="Önleme tek başına yeterli değil. Başarısız olduğunda bir çerçeve.">Prevention alone isn't enough. A framework for when prevention fails.</div>
-        <div class="blog-card-footer">
-          <span class="blog-card-meta">Nov 2024 · 7 min</span>
-          <span class="blog-card-arrow">→</span>
-        </div>
-      </div>
-    </a>
-
-    <a class="blog-card reveal" href="blog/siem-implementation.html">
-      <div class="blog-card-top bg-cyber" style="background-image:url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&h=300&fit=crop&auto=format&q=75')"></div>
-      <div class="blog-card-body">
-        <div class="blog-card-tag"><span class="tag t-cyber" data-en="Cyber Security" data-tr="Siber Güvenlik">Cyber Security</span></div>
-        <div class="blog-card-title" data-en="SIEM Implementation: Key Lessons from the Field" data-tr="SIEM Kurulumu: Sahadan Temel Dersler">SIEM Implementation: Key Lessons from the Field</div>
-        <div class="blog-card-excerpt" data-en="More organizational than technical. Lessons from centralizing log monitoring at enterprise scale." data-tr="Teknikten çok organizasyonel. Kurumsal ölçekte log izlemeyi merkezileştirmek.">More organizational than technical. Lessons from centralizing log monitoring at enterprise scale.</div>
-        <div class="blog-card-footer">
-          <span class="blog-card-meta">Oct 2024 · 5 min</span>
-          <span class="blog-card-arrow">→</span>
-        </div>
-      </div>
-    </a>
-
-    <a class="blog-card reveal" href="blog/zero-trust.html">
-      <div class="blog-card-top bg-iam" style="background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&h=300&fit=crop&auto=format&q=75')"></div>
-      <div class="blog-card-body">
-        <div class="blog-card-tag"><span class="tag t-cyber" data-en="Cyber Security" data-tr="Siber Güvenlik">Cyber Security</span></div>
-        <div class="blog-card-title" data-en="Zero Trust Architecture: Where to Actually Start" data-tr="Zero Trust Mimarisi: Gerçekten Nereden Başlamalı?">Zero Trust Architecture: Where to Actually Start</div>
-        <div class="blog-card-excerpt" data-en="Most guides describe the destination. This one focuses on the journey in an existing enterprise." data-tr="Çoğu rehber hedefi anlatır. Bu, mevcut kurumsal ortamda yolculuğa odaklanır.">Most guides describe the destination. This one focuses on the journey in an existing enterprise.</div>
-        <div class="blog-card-footer">
-          <span class="blog-card-meta">Sep 2024 · 6 min</span>
-          <span class="blog-card-arrow">→</span>
-        </div>
-      </div>
-    </a>
-
-    <a class="blog-card reveal" href="blog/cspm-cloud-security.html">
-      <div class="blog-card-top bg-cloud" style="background-image:url('https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=600&h=300&fit=crop&auto=format&q=75')"></div>
-      <div class="blog-card-body">
-        <div class="blog-card-tag"><span class="tag t-cloud">Cloud</span></div>
-        <div class="blog-card-title" data-en="Cloud Security Posture Management: A Practitioner's Guide" data-tr="Bulut Güvenliği Durum Yönetimi: Uygulayıcı Rehberi">Cloud Security Posture Management: A Practitioner's Guide</div>
-        <div class="blog-card-excerpt" data-en="Misconfiguration is still the #1 cause of cloud breaches. CSPM is how you find them first." data-tr="Yanlış yapılandırma hâlâ bulut ihlallerinin 1 numaralı nedeni. CSPM nasıl önce bulursunuz.">Misconfiguration is still the #1 cause of cloud breaches. CSPM is how you find them first.</div>
-        <div class="blog-card-footer">
-          <span class="blog-card-meta">May 2024 · 6 min</span>
-          <span class="blog-card-arrow">→</span>
-        </div>
-      </div>
-    </a>
-
-  </div>
-</section>
-
-<footer>
-  <a href="index.html" class="footer-logo">erdoganozdemir<span>.</span>com</a>
-  <div class="footer-copy">© 2025 · Dubai 🇦🇪</div>
-  <div class="footer-links">
-    <a href="https://github.com/erdoganelka" target="_blank" rel="noopener">GitHub</a>
-    <a href="https://www.linkedin.com/in/erdogan-ozdemir-b90668179" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="about.html" data-en="About" data-tr="Hakkımda">About</a>
-  </div>
-</footer>
-
-<script>
-let lang = 'en';
-function setLang(l) {
-  lang = l;
-  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-  document.querySelector(`.lang-btn[onclick="setLang('${l}')"]`).classList.add('active');
-  document.querySelectorAll('[data-en][data-tr]').forEach(el => {
-    el.textContent = el.getAttribute('data-' + l);
-  });
-}
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.06 });
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-</script>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><a class="brand" href="/">erdoğan<span class="accent">.</span>özdemir</a><nav aria-label="Alt menü"><a href="/blog/" data-tr="Arşiv" data-en="Archive">Arşiv</a><a href="/about.html" data-tr="Hakkımda" data-en="About">Hakkımda</a><a href="/contact.html" data-tr="İletişim" data-en="Contact">İletişim</a></nav></div></footer>
+  <dialog id="search-dialog" aria-labelledby="search-title">
+    <form id="search-form">
+      <div class="dialog-heading"><h2 id="search-title" data-tr="Haberlerde ara" data-en="Search stories">Haberlerde ara</h2><button type="button" class="icon-button close-dialog" aria-label="Kapat">×</button></div>
+      <label for="search-input" class="sr-only" data-tr="Arama terimi" data-en="Search term">Arama terimi</label>
+      <input type="search" id="search-input" maxlength="120" autocomplete="off" autofocus placeholder="Konu, kategori veya anahtar kelime">
+      <div class="search-results" id="search-results" aria-live="polite"></div>
+    </form>
+  </dialog>
+  <dialog id="story-dialog" aria-labelledby="story-title">
+    <div class="dialog-heading"><span class="badge">DEMO</span><button type="button" class="icon-button close-dialog" aria-label="Kapat">×</button></div>
+    <h2 id="story-title"></h2><p id="story-summary"></p><p class="demo-note" data-tr="Bu örnek, editoryal tasarımı göstermek için hazırlanmıştır." data-en="This sample illustrates the editorial design.">Bu örnek, editoryal tasarımı göstermek için hazırlanmıştır.</p>
+  </dialog>
 </body>
 </html>

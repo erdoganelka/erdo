@@ -1,0 +1,86 @@
+[
+  {
+    "id": "local-ai",
+    "category": "ai",
+    "image": "hero",
+    "status": "demo",
+    "title": {
+      "tr": "Yapay zekâ buluttan cihaza indiğinde ne değişir?",
+      "en": "What changes when AI moves from the cloud to devices?"
+    },
+    "summary": {
+      "tr": "Yerel modellerin gizlilik, gecikme ve donanım gereksinimleri üzerindeki etkilerine bir bakış.",
+      "en": "A look at how local models affect privacy, latency and hardware requirements."
+    }
+  },
+  {
+    "id": "dependency-security",
+    "category": "security",
+    "image": "security",
+    "status": "demo",
+    "title": {
+      "tr": "Yazılım tedarik zincirinde görünürlük nasıl sağlanır?",
+      "en": "How can teams gain software supply chain visibility?"
+    },
+    "summary": {
+      "tr": "Bağımlılık envanteri, imzalı paketler ve güvenilir yayın süreçleri üzerine bir örnek.",
+      "en": "A sample on dependency inventories, signed packages and trusted release processes."
+    }
+  },
+  {
+    "id": "cloud-resilience",
+    "category": "cloud",
+    "image": "cloud",
+    "status": "demo",
+    "title": {
+      "tr": "Bulutta dayanıklılık için nereden başlamalı?",
+      "en": "Where should cloud resilience start?"
+    },
+    "summary": {
+      "tr": "Bölgesel arızalar, yedekler ve geri dönüş hedefleri için bir planlama örneği.",
+      "en": "A planning example for regional outages, backups and recovery objectives."
+    }
+  },
+  {
+    "id": "open-source",
+    "category": "oss",
+    "image": "open",
+    "status": "demo",
+    "title": {
+      "tr": "Bir açık kaynak projesini seçerken nelere bakmalı?",
+      "en": "What should you check before adopting an open-source project?"
+    },
+    "summary": {
+      "tr": "Lisans, bakım durumu ve topluluk açısından değerlendirilebilecek başlıklar.",
+      "en": "What to evaluate across licensing, maintenance and community."
+    }
+  },
+  {
+    "id": "observability",
+    "category": "guides",
+    "image": "cloud",
+    "status": "demo",
+    "title": {
+      "tr": "Gözlemlenebilirliğe ilk adım: metrikler, loglar ve izler",
+      "en": "Getting started with observability: metrics, logs and traces"
+    },
+    "summary": {
+      "tr": "Üç sinyalin birlikte nasıl kullanılabileceğini anlatan örnek bir teknik rehber.",
+      "en": "A sample guide to using all three signals together."
+    }
+  },
+  {
+    "id": "model-evaluation",
+    "category": "ai",
+    "image": "hero",
+    "status": "demo",
+    "title": {
+      "tr": "Küçük dil modellerini değerlendirmenin yolları",
+      "en": "Ways to evaluate small language models"
+    },
+    "summary": {
+      "tr": "Ölçülebilir performans, kaynak kullanımı ve değerlendirme veri setleri.",
+      "en": "Measurable performance, resource usage and evaluation datasets."
+    }
+  }
+]
