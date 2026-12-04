@@ -1,12 +1,9 @@
-import { execFile } from 'node:child_process';
-import { createHash, randomUUID } from 'node:crypto';
-import { mkdir, rename, rm, writeFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
-import { promisify } from 'node:util';
+import { createHash } from 'node:crypto';
+import { mkdir } from 'node:fs/promises';
 import { requestClient } from '../news-fetch.mjs';
 import { readJson, save, state } from './state.mjs';
 
-const run = promisify(execFile);
+import { localWebp } from './local-webp.mjs';
 const topics = {
   ai: ['artificial intelligence technology', 'Yapay zeka temali gorsel', 'Artificial intelligence themed image'],
   security: ['cyber security network', 'Ag guvenligi temali gorsel', 'Network security themed image'],
@@ -70,20 +67,9 @@ export async function pixabayMedia(jobs, key, { requireRelevance = false, exclud
       if (!match) continue;
       used.add(match.id);
       const filename = job.id + '-' + match.id + '.webp';
-      const input = new URL(randomUUID() + '.jpg', directory);
-      const output = new URL(randomUUID() + '.webp', directory);
-      try {
-        stats.downloadRequests++;
-        const bytes = await download(match.image, { redirect: 'error' });
-        if (bytes[0] !== 0xff || bytes[1] !== 0xd8) throw new Error('Expected JPEG');
-        await writeFile(input, bytes, { flag: 'wx' });
-        await run('ffmpeg', ['-v', 'error', '-nostdin', '-f', 'mjpeg', '-i', fileURLToPath(input),
-          '-vf', 'scale=min(960\\,iw):-2', '-frames:v', '1', '-map_metadata', '-1', '-c:v', 'libwebp',
-          '-quality', '78', fileURLToPath(output)], { timeout: 12000, windowsHide: true });
-        await rename(output, new URL(filename, directory));
-      } finally {
-        await Promise.all([rm(input, { force: true }), rm(output, { force: true })]);
-      }
+      stats.downloadRequests++;
+      const bytes = await download(match.image, { redirect: 'error' });
+      await localWebp(bytes,directory,filename);
       stats.downloads++;
       selected.set(job.id, { file: filename, sourceUrl: match.source, credit: match.author + ' / Pixabay',
         license: 'Pixabay Content License', licenseUrl: 'https://pixabay.com/service/license-summary/',

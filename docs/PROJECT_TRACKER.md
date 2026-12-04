@@ -126,3 +126,13 @@ Faz 03.3/03.4 yerel paket hazır. Önceki altı makale korundu, üç onaylı kay
 ## Faz 03.5 · Checkpoint
 
 Faz 03.3 ve 03.4 sahibi tarafından TECHNICALLY_ACCEPTED / RELEASE_READY_LOCAL. Faz 03.2 HUMAN_APPROVED / CLOSED olarak kalır. Otomasyon dalı checkpoint'ine, üretim dışı bot push ve gerçek kaynak canary'si eklendi. Üretim işleri ve zamanlama devre dışıdır.
+
+### Faz 03.5 · Gerçek doğrulama (5 Aralık 2026)
+
+- Checkpoint 8af249826910315715816ff3a182baa0716448a2 origin/phase-03/automation üzerinde. [Actions 47438651379](https://github.com/erdoganelka/erdo/actions/runs/47438651379) başarılı. GITHUB_TOKEN ile phase-03/canary-47438651379 dalına 62d863fe6e19398148b37a35273dd67567483c60 yazıldı. Tek fark tools/workers-build-canary.txt. [Workers Builds check](https://github.com/erdoganelka/erdo/runs/145411041557) aynı SHA için başarılı. Preview build fa8ba3e7-c140-48c8-9406-e8042668bbb5. Canlı master d76666e04fb3e5cfdd141b4bfcdfdafd6ab63a70 olarak doğrulandı.
+- 14 haber kaynağının 12'si 36 kayıt verdi. Apple Newsroom/MSRC beklenen RSS biçimini vermedi ve akış devam etti. Üç aday sıralandı, ikisi metin denetiminden geçti, biri reddedildi. Geçen iki kayıt görsel izni beklediğinden karantinada. Dokuz onaylı kayıt byte özetiyle korundu ve statik build geçti. Yeni makale, görsel, manifest ve üretim yayını yok.
+- Groq 3 üretim + 3 denetim, 5.586 token. Pixabay 0 arama/indirme. Runner 12+7=19 sn, toplam GitHub 25 sn. Cloudflare check push adımından yaklaşık 62 sn sonra tamamlandı. Paneldeki net build süresi ve preview HTTP içeriği erişilebilir değildi. Cache 11601820414 kalıcı yazıldı. Üretim değişkenleri ve schedule kapalı. Tek commit yetkisi nedeniyle bu sonuç kaydı yereldir.
+
+## Faz 03.6 · Sürüm hazırlığı
+
+Groq Free **OWNER_VERIFIED**. Dokuz onaylı TR/EN makale ve mevcut WebP görselleri sürüm kapsamındadır. Phase 03.5 canary tekrarlanmadı. Pexels secret adı PEXEL. Otomasyon anahtarı ve zamanlama kapalı. [Sağlayıcı ve aktivasyon koşulları](PORTAL_AUTOMATION.md)

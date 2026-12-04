@@ -33,7 +33,7 @@ if (action === 'apply') {
         !html.includes('class="article-copy"')) throw new Error('Published article is incomplete.');
   }
   for (const image of manifest?.media ?? []) {
-    if (!/^portal\/news-[a-f0-9]{16}-\d+\.webp$/.test(image.path)) throw new Error('Invalid image path.');
+    if (!/^portal\/news-[a-f0-9]{16}-\d+(?:-small)?\.webp$/.test(image.path)) throw new Error('Invalid image path.');
     if (!(await fetchLive('/'+image.path)).headers.get('content-type')?.startsWith('image/webp')) {
       throw new Error('Published image is unavailable.');
     }

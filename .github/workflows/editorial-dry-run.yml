@@ -20,6 +20,10 @@ on:
         description: Run the isolated Phase 03.5 verification
         type: boolean
         default: false
+      pexels_test:
+        description: Single owner-initiated Pexels editorial image test
+        type: boolean
+        default: false
 
 concurrency:
   group: portal-editorial-dry-run
@@ -30,7 +34,7 @@ permissions:
 
 jobs:
   dry-run:
-    if: ${{ github.event.repository.private == false && !inputs.deployment_canary }}
+    if: ${{ github.event.repository.private == false && !inputs.deployment_canary && !inputs.pexels_test }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -118,7 +122,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 3
   canary-prepare:
-    if: ${{ inputs.deployment_canary && github.ref == 'refs/heads/phase-03/automation' && !github.event.repository.private }}
+    if: ${{ inputs.deployment_canary && !inputs.pexels_test && github.ref == 'refs/heads/phase-03/automation' && !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -176,3 +180,50 @@ jobs:
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Verify Workers Builds bot push on a non-production ref'
           git push origin "HEAD:refs/heads/$branch"
           printf 'Canary branch: %s\nCanary commit: %s\n' "$branch" "$(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+
+  pexels-review:
+    if: ${{ inputs.pexels_test && !inputs.deployment_canary && github.ref == 'refs/heads/phase-03/automation' && !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            .wrangler/automation/portal-news.json
+            .wrangler/automation/editorial-quarantine.json
+            .wrangler/automation/editorial-validated-drafts.json
+          key: editorial-canary-v1-47438651379-1
+      - name: Prepare WebP encoder
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 update
+            sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 install -y --no-install-recommends ffmpeg
+          fi
+      - name: Run bounded Pexels review
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXEL }}
+        run: |
+          set -euo pipefail
+          before=$(git hash-object content/approved-news.json)
+          node --input-type=module -e 'import {testPexels} from "./tools/automation/edition.mjs"; console.log(JSON.stringify(await testPexels(process.env.PEXELS_API_KEY),null,2));'
+          test "$before" = "$(git hash-object content/approved-news.json)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pexels-review-${{ github.run_id }}
+          include-hidden-files: true
+          retention-days: 3
+          if-no-files-found: warn
+          path: |
+            .wrangler/automation/pexels-test-report.json
+            .wrangler/automation/publication-*/catalog.json
+            .wrangler/automation/publication-*/manifest.json
+            .wrangler/automation/publication-*/portal/*.webp

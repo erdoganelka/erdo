@@ -21,11 +21,11 @@ const portalAssets = ['portal.css', 'portal.js', 'contact.js', 'media-player.js'
 const shipping = process.argv.includes('--build');
 const pages = renderPages(root, !shipping && (process.argv.includes('--live-status') || process.argv.includes('--real-news')), catalog);
 for (const path of articles) pages.set(path, brandLegacyPage(readFileSync(new URL(path.slice(1), root), 'utf8')));
-const newsAssets = new Map(catalog.articles.flatMap(story => approvedMedia(story).flatMap(item => {
-  const match = /^\/portal\/news-([a-f0-9]{16})-\d+\.webp$/.exec(item.imageUrl ?? '');
+const newsAssets = new Map(catalog.articles.flatMap(story => approvedMedia(story).flatMap(item => [item.imageUrl,item.thumbnail].flatMap(asset => {
+  const match = /^\/portal\/news-([a-f0-9]{16})-\d+(?:-small)?\.webp$/.exec(asset ?? '');
   if (!match) return [];
   if (match[1] !== story.id) throw new Error('Invalid article media relationship.');
-  const path = item.imageUrl.slice(1);
+  const path = asset.slice(1);
   const local = new URL(path, stage ?? root);
   const source = existsSync(local) ? local : new URL(path, root);
   if (!lstatSync(source).isFile()) throw new Error('Missing regular news image.');
@@ -33,8 +33,8 @@ const newsAssets = new Map(catalog.articles.flatMap(story => approvedMedia(story
   if (bytes.length > 2_000_000 || bytes.toString('ascii', 0, 4) !== 'RIFF' || bytes.toString('ascii', 8, 12) !== 'WEBP') {
     throw new Error('Invalid news WebP.');
   }
-  return [[item.imageUrl, source]];
-})));
+  return [[asset, source]];
+}))));
 const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   [...pages.keys()].map(path => '<url><loc>https://erdoganozdemir.com' + path.replace(/index\.html$/, '') + '</loc></url>').join('\n') +
   '\n</urlset>\n';

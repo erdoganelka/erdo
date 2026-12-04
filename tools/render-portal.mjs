@@ -116,7 +116,9 @@ function video(item) {
 function mediaCaption(item) {
   return `${item.mediaType === 'editorial-illustration' ? copy('Temsili illüstrasyon', 'Editorial illustration') + ' · ' : ''}
     ${escape(item.credit)} · <a href="${escape(item.sourceUrl)}">${copy('Görsel kaynağı', 'Media source')}</a>
-    ${item.licenseUrl === 'https://pixabay.com/service/license-summary/' ? ` · <a href="${item.licenseUrl}">${copy('Lisans', 'License')}</a>` : ''}`;
+    ${item.licenseUrl === 'https://www.pexels.com/license/' ? ' · <a href="https://www.pexels.com/">Pexels</a>' : ''}
+    ${['https://pixabay.com/service/license-summary/','https://www.pexels.com/license/'].includes(item.licenseUrl)
+      ? ` · <a href="${item.licenseUrl}">${copy('Lisans', 'License')}</a>` : ''}`;
 }
 
 function gallery(record, className = '') {

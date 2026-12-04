@@ -91,6 +91,7 @@ if (preparePublication && !offline && !fixture) {
   summary.automatedEdition=collection?.ok && healthy.size
     ? await prepareEdition(raw.articles.filter(item=>healthy.has(item.sourceId)),baseline,
       {groq:confirmedFree?process.env.GROQ_API_KEY:undefined,pixabay:pixabayKey,
+        pexels:args.has('--confirm-pexels-free')?process.env.PEXELS_API_KEY:undefined,
         allowTextOnly:args.has('--canary-text-only')})
     : {candidates:0,published:false,reason:'source-outage'};
 } else if (collectsNews && mode!=='disabled' && !offline) {

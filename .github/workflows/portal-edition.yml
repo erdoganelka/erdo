@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   prepare:
-    if: ${{ vars.PORTAL_PUBLICATION_ACTIVATION == 'approved' && vars.PORTAL_PIXABAY_UNATTENDED == 'approved' && github.ref == 'refs/heads/master' && !github.event.repository.private }}
+    if: ${{ vars.PORTAL_PUBLICATION_ACTIVATION == 'approved' && (vars.PORTAL_PEXELS_UNATTENDED == 'approved' || vars.PORTAL_PIXABAY_UNATTENDED == 'approved') && github.ref == 'refs/heads/master' && !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -29,6 +29,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: |
+            .wrangler/automation/pexels-cache-*.json
             .wrangler/automation/pixabay-cache-*.json
             .wrangler/automation/editorial-quarantine.json
             .wrangler/automation/editorial-validated-drafts.json
@@ -49,14 +50,15 @@ jobs:
         id: edition
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PEXELS_API_KEY: ${{ vars.PORTAL_PEXELS_UNATTENDED == 'approved' && secrets.PEXEL || '' }}
+          PIXABAY_API_KEY: ${{ vars.PORTAL_PIXABAY_UNATTENDED == 'approved' && secrets.PIXABAY_API_KEY || '' }}
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           # 00 and 12 UTC include video and GitHub data.
           scope=core
           case "$(date -u +%H)" in 00|12) scope=all ;; esac
-          node tools/automate.mjs "$scope" --prepare-publication --confirm-groq-free --confirm-pixabay-free
+          node tools/automate.mjs "$scope" --prepare-publication --confirm-groq-free --confirm-pexels-free --confirm-pixabay-free
           node --input-type=module -e '
             import fs from "node:fs";
             const r = JSON.parse(fs.readFileSync(".wrangler/automation/release-report-" + process.argv[1] + ".json"));
@@ -77,7 +79,7 @@ jobs:
             .wrangler/automation/${{ steps.edition.outputs.directory }}/portal/*.webp
   publish:
     needs: prepare
-    if: ${{ vars.PORTAL_PUBLICATION_ACTIVATION == 'approved' && vars.PORTAL_PIXABAY_UNATTENDED == 'approved' && github.ref == 'refs/heads/master' && needs.prepare.outputs.directory != '' }}
+    if: ${{ vars.PORTAL_PUBLICATION_ACTIVATION == 'approved' && (vars.PORTAL_PEXELS_UNATTENDED == 'approved' || vars.PORTAL_PIXABAY_UNATTENDED == 'approved') && github.ref == 'refs/heads/master' && needs.prepare.outputs.directory != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 6
     permissions:
