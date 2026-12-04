@@ -15,9 +15,10 @@ function httpsUrl(value) {
   return url.protocol === 'https:' && !url.username && !url.password;
 }
 
-export function approvedMedia(record) {
+export function approvedMedia(record, localReview = false) {
   return (record.media ?? []).filter(item =>
-    ['first-party', 'verified'].includes(item.licenseVerificationStatus) &&
+    (['first-party', 'verified'].includes(item.licenseVerificationStatus) ||
+      (localReview && item.localReview && item.licenseVerificationStatus === 'pending-review')) &&
     item.credit && item.license && httpsUrl(item.sourceUrl) && item.altText?.tr && item.altText?.en);
 }
 

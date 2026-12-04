@@ -77,8 +77,22 @@ if (shipping) {
   const draftFile = new URL('.wrangler/automation/editorial-drafts.json', root);
   const drafts = (process.argv.includes('--automation-preview') || process.argv.includes('--editorial-review')) && existsSync(draftFile)
     ? JSON.parse(readFileSync(draftFile, 'utf8')).records : [];
-  const reviews = process.argv.includes('--editorial-review')
-    ? renderReviewPages(root, drafts.filter(item => item.origin === 'groq-draft'), true)
+  const editorialReview = process.argv.includes('--editorial-review');
+  const reviewImages = new Map();
+  const editorialDrafts = editorialReview ? drafts.filter(item => item.origin === 'groq-draft').map(item => {
+    const candidate = item.reviewCandidate;
+    if (candidate?.licenseVerificationStatus !== 'pending-review' ||
+        !/^[a-f0-9]{16}-\d+\.webp$/.test(candidate.file) || !candidate.file.startsWith(item.id + '-')) return item;
+    const source = new URL('.wrangler/automation/review-media/' + candidate.file, root);
+    if (!existsSync(source)) return item;
+    const imageUrl = '/portal/review-' + candidate.file;
+    reviewImages.set(imageUrl, source);
+    return { ...item, article: { ...item.article, media: [
+      { ...candidate, imageUrl, localReview: true }, ...(item.article.media ?? [])
+    ] } };
+  }) : [];
+  const reviews = editorialReview
+    ? renderReviewPages(root, editorialDrafts, true)
     : process.argv.includes('--automation-preview') ? renderReviewPages(root, drafts)
     : new Map();
   const contentTypes = {
@@ -86,6 +100,7 @@ if (shipping) {
     '.css': 'text/css; charset=utf-8',
     '.png': 'image/png',
     '.jpg': 'image/jpeg',
+    '.webp': 'image/webp',
     '.svg': 'image/svg+xml',
     '.js': 'text/javascript; charset=utf-8'
   };
@@ -104,12 +119,12 @@ if (shipping) {
     }
 
     const file = rewrites.get(url.pathname) ?? url.pathname;
-    if (!files.includes(file) && !reviews.has(file)) {
+    if (!files.includes(file) && !reviews.has(file) && !reviewImages.has(file)) {
       response.writeHead(404).end('Not found');
       return;
     }
 
-    const source = new URL(file.slice(1), root);
+    const source = reviewImages.get(file) ?? new URL(file.slice(1), root);
     const generated = pages.get(file) ?? reviews.get(file);
     const rendered = generated ? Buffer.from(generated) : null;
     response.writeHead(200, {

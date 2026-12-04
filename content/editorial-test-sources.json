@@ -1,0 +1,32 @@
+{
+  "articles": [
+    {
+      "id": "7dd96501f27b5a89",
+      "category": "ai",
+      "sourceName": "OpenAI",
+      "sourceUrl": "https://openai.com/index/expanding-ai-access-california-government/",
+      "publishedAt": "2026-12-04",
+      "title": {"en": "Expanding AI access for California's public servants"},
+      "evidence": "OpenAI announced a statewide agreement making its AI tools available to eligible California state and local government agencies. The company gives document review, budgeting and administrative support as examples and frames faster public services as potential outcomes. Participation uses a purchasing process with a quote and Form 20A. Its North Carolina and Minnesota examples are from other states, not California deployments. The announcement does not report California adoption or measured performance."
+    },
+    {
+      "id": "8808231aa85923f2",
+      "category": "cloud",
+      "mediaTopic": "oss",
+      "sourceName": "Cloudflare",
+      "sourceUrl": "https://blog.cloudflare.com/varlock-joins-cloudflare/",
+      "publishedAt": "2026-12-02",
+      "title": {"en": "Varlock is joining Cloudflare"},
+      "evidence": "Cloudflare announced that Varlock is joining the company. Varlock puts configuration rules in a versioned .env.schema file. Decorators express requirements, types and sensitivity. Loader expressions reference secrets in external vaults or encrypted local files without placing their values in the schema. Cloudflare says Varlock will remain MIT licensed and continue supporting vault plugins. Work previously planned for a hosted Varlock offering is being redirected to Cloudflare Secrets Store."
+    },
+    {
+      "id": "bbe196aaffad3126",
+      "category": "cloud",
+      "sourceName": "AWS News Blog",
+      "sourceUrl": "https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/",
+      "publishedAt": "2026-12-02",
+      "title": {"en": "AWS helps agents do more with your data"},
+      "evidence": "AWS announced a preview of Aurora PostgreSQL integration with Amazon S3 Tables. It continuously replicates operational data to Apache Iceberg tables, handles schema changes and makes registered tables discoverable through Glue Data Catalog. Athena, EMR, Redshift and Spark can query that representation. AWS also announced a separate Athena preview powered by DuckDB, which runs SQL on S3 without operating query infrastructure. These features are previews. The announcement also describes the reverse path: Aurora can directly query Iceberg and Parquet data in a lake."
+    }
+  ]
+}

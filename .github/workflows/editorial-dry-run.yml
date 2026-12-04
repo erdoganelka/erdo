@@ -5,19 +5,15 @@ on:
       scope:
         description: Collection scope
         type: choice
-        options: [all, news, news-videos, security, system, github, videos]
-        default: all
+        options: [editorial-test, core, all, news, news-videos, security, system, github, videos]
+        default: editorial-test
       editorial:
         description: Editorial mode
         type: choice
         options: [fixture, disabled, verified-groq-free]
-        default: fixture
-      pexels_free:
-        description: Optional Pexels with confirmed free conditions
-        type: boolean
-        default: false
-      youtube_free:
-        description: Optional official video metadata with confirmed free project quota
+        default: disabled
+      pixabay_free:
+        description: Enable bounded Pixabay review image downloads
         type: boolean
         default: false
 
@@ -49,17 +45,25 @@ jobs:
             .wrangler/automation/github-radar.json
             .wrangler/automation/video-candidates.json
             .wrangler/automation/editorial-drafts.json
-          key: portal-editorial-v1-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: portal-editorial-v1-
+            .wrangler/automation/review-media/*.webp
+            .wrangler/automation/pixabay-cache-*.json
+          key: portal-editorial-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: portal-editorial-v2-
+      - name: Prepare WebP encoder
+        if: ${{ inputs.pixabay_free && inputs.editorial == 'verified-groq-free' }}
+        shell: bash
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 update
+            sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 install -y --no-install-recommends ffmpeg
+          fi
       - name: Collect and validate review artifacts
         env:
           SCOPE: ${{ inputs.scope }}
           EDITORIAL_MODE: ${{ inputs.editorial }}
-          PEXELS_FREE: ${{ inputs.pexels_free }}
-          YOUTUBE_FREE: ${{ inputs.youtube_free }}
+          PIXABAY_FREE: ${{ inputs.pixabay_free }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-          YOUTUBE_DATA_API_KEY: ${{ secrets.YOUTUBE_DATA_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
         shell: bash
         run: |
@@ -69,9 +73,11 @@ jobs:
             fixture) flags+=(--fixture) ;;
             verified-groq-free) flags+=(--confirm-groq-free) ;;
           esac
-          if [[ "$PEXELS_FREE" == true ]]; then flags+=(--confirm-pexels-free); fi
-          if [[ "$YOUTUBE_FREE" == true ]]; then flags+=(--confirm-youtube-free); fi
+          if [[ "$PIXABAY_FREE" == true ]]; then flags+=(--confirm-pixabay-free); fi
           node tools/automate.mjs "$SCOPE" "${flags[@]}"
+          if [[ "$SCOPE" == editorial-test && "$EDITORIAL_MODE" == verified-groq-free ]]; then
+            node -e 'const r=require("./.wrangler/automation/release-report-editorial-test.json"); if (r.editorial.readyForReview !== 3 || (process.env.PIXABAY_FREE === "true" && r.media.readyForReview !== 3)) process.exit(1)'
+          fi
       - name: Summarize result
         if: always()
         env:
@@ -97,6 +103,7 @@ jobs:
             .wrangler/automation/release-report-*.json
             .wrangler/automation/publication-proposal.json
             .wrangler/automation/editorial-drafts.json
+            .wrangler/automation/review-media/*.webp
             .wrangler/automation/video-candidates.json
             .wrangler/automation/github-radar.json
             .wrangler/automation/status-radar.json

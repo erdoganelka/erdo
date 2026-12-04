@@ -1,7 +1,9 @@
 import { execFile } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { draftBatch } from './draft-news.mjs';
+import { NewsError } from './news-fetch.mjs';
 import { mediaSelection } from './automation/media-selection.mjs';
 import { githubRadar, statusRadar, videoRadar } from './automation/radars.mjs';
 import { canonicalUrl, fingerprint, readJson, repo, save, state } from './automation/state.mjs';
@@ -10,9 +12,11 @@ import { publicationPlan } from './automation/publication.mjs';
 const started=performance.now();
 const args=new Set(process.argv.slice(2));
 const scope=process.argv[2]??'all';
-if (!['all','news','news-videos','security','system','github','videos'].includes(scope)) throw Error('Unsupported automation scope.');
+if (!['all','core','editorial-test','news','news-videos','security','system','github','videos'].includes(scope)) throw Error('Unsupported automation scope.');
 const full=scope==='all';
-const collectsNews=full||['news','news-videos','security'].includes(scope);
+const core=full||scope==='core';
+const editorialTest=scope==='editorial-test';
+const collectsNews=core||editorialTest||['news','news-videos','security'].includes(scope);
 const run=promisify(execFile);
 const baseline=await readJson(repo,'content/approved-news.json');
 const approvedVideos=await readJson(repo,'content/videos.json');
@@ -35,14 +39,14 @@ async function collector(file, options=[]) {
   }catch{return {ok:false,states:['Collector failed; existing archive preserved']};}
 }
 
-if (!offline) {
+if (!offline && !editorialTest) {
   if(collectsNews){
     tasks.news=args.has('--reuse-news')?Promise.resolve({ok:result.articles.length>0,states:[]}):
-      collector('tools/collect-news.mjs',[full?'all':scope==='security'?'security':'general']);
+      collector('tools/collect-news.mjs',[core?'all':scope==='security'?'security':'general']);
   }
-  if(full||scope==='system')tasks.status=collector('tools/collect-status.mjs').then(async result=>({ ...result,providers:await statusRadar() }));
+  if(core||scope==='system')tasks.status=collector('tools/collect-status.mjs').then(async result=>({ ...result,providers:await statusRadar() }));
   if(full||scope==='github')tasks.github=githubRadar().then(data=>({ok:data.results.some(item=>item.state!=='unavailable'),repositories:data.results}));
-  if(full||scope==='videos'||scope==='news-videos')tasks.videos=videoRadar({youtube:args.has('--confirm-youtube-free')}).then(data=>({
+  if(full||scope==='videos'||scope==='news-videos')tasks.videos=videoRadar().then(data=>({
     ok:data.results.some(item=>item.state==='ok'),approved:data.approved,candidates:data.newCandidates,channels:data.results
   }));
   for(const [key,task] of Object.entries(tasks)) task.catch(()=>{});
@@ -51,8 +55,10 @@ if (!offline) {
     catch{summary.providerFailures.push(key);summary.sources[key]={ok:false};}
   }
 }
-const raw=await readJson(state,'portal-news.json',{articles:[]});
-if (collectsNews && !offline && raw.articles.length) {
+const raw=editorialTest ? await readJson(repo,'content/editorial-test-sources.json')
+  : await readJson(state,'portal-news.json',{articles:[]});
+if (editorialTest) summary.sources.editorialEvidence={ok:true,records:raw.articles.length};
+if (collectsNews && !editorialTest && !offline && raw.articles.length) {
   const groups = {
     security: raw.articles.filter(item => item.category === 'security'),
     ai: raw.articles.filter(item => item.category === 'ai'),
@@ -70,34 +76,53 @@ const fixture=args.has('--fixture');
 const confirmedFree=args.has('--confirm-groq-free');
 const mode=fixture?'fixture':confirmedFree&&process.env.GROQ_API_KEY?'groq-draft':'disabled';
 const byId=new Map(cached.records.map(item=>[item.id,item]));
-const digestFor=item=>fingerprint([mode,item.sourceUrl,item.publishedAt,item.title.en,item.evidence,item.cve,item.severity,item.exploited]);
+const digestFor=item=>fingerprint([mode,editorialTest,item.sourceUrl,item.publishedAt,item.title.en,item.evidence,item.cve,item.severity,item.exploited]);
 summary.editorial={mode,sourceRecords:raw.articles.length,unpublished:available.length,attempted:0,drafts:0,requests:0};
 if (confirmedFree && !fixture && !process.env.GROQ_API_KEY) summary.editorial.blocker='GROQ_API_KEY is not configured';
-if (args.has('--confirm-pexels-free') && !process.env.PEXELS_API_KEY) summary.media={pexels:'missing-key',requests:0};
-if (args.has('--confirm-youtube-free') && !process.env.YOUTUBE_DATA_API_KEY) summary.youtubeMetadata='missing-key';
+const pixabayRequested=args.has('--confirm-pixabay-free') && !fixture;
+const pixabayKey=pixabayRequested ? process.env.PIXABAY_API_KEY : undefined;
+summary.media={provider:'pixabay',enabled:Boolean(pixabayKey),requests:0,downloads:0};
 if (collectsNews && mode!=='disabled' && !offline) {
   const candidates=available.filter(item=>(scope!=='security'||item.category==='security')&&
     (!['news','news-videos'].includes(scope)||item.category!=='security')&&(fixture||item.evidence)&&
     byId.get(item.id)?.fingerprint!==digestFor(item)).slice(0,3);
   if(candidates.length){
     summary.editorial.attempted=candidates.length;
-    try{
-      if(!fixture)summary.editorial.requests=1;
-      const drafts=await draftBatch(candidates,{fixture,confirmedFree,key:process.env.GROQ_API_KEY,
-        onUsage:tokens=>{summary.editorial.totalTokens=tokens;}});
-      const media=await mediaSelection(candidates,baseline.articles,args.has('--confirm-pexels-free'));
-      summary.media={selected:media.selected.length,pexels:media.pexels,
-        requests:media.requests,matches:media.matches,failures:media.failures};
-      for(const [i,item] of candidates.entries()){
+    const drafts=[];
+    const responseStats=response=>{
+      const limits=Object.fromEntries(['requests','tokens'].flatMap(unit=>{
+        const value=response.headers.get('x-ratelimit-limit-'+unit);
+        return /^\d+$/.test(value??'') ? [[unit,Number(value)]] : [];
+      }));
+      (summary.editorial.responses??=[]).push({status:response.status,limits});
+    };
+    for (const batch of editorialTest && !fixture ? candidates.map(item=>[item]) : [candidates]) {
+      try {
+        if(!fixture)summary.editorial.requests++;
+        drafts.push(...await draftBatch(batch,{fixture,confirmedFree,key:process.env.GROQ_API_KEY,
+          fullArticle:editorialTest&&!fixture,onResponse:responseStats,
+          onUsage:tokens=>{summary.editorial.totalTokens=(summary.editorial.totalTokens??0)+tokens;}}));
+      } catch (error) {
+        summary.editorial.failed=(summary.editorial.failed??0)+batch.length;
+        (summary.editorial.errors??=[]).push(error instanceof NewsError ? error.message : 'Invalid provider payload');
+      }
+    }
+    if (summary.editorial.failed) summary.providerFailures.push('editorial');
+    const drafted=candidates.filter(item=>drafts.some(draft=>draft.id===item.id));
+    if (drafted.length) {
+      const media=await mediaSelection(drafted,baseline.articles,editorialTest?undefined:pixabayKey);
+      Object.assign(summary.media,media.stats);
+      for(const [i,item] of drafted.entries()){
         const draft=drafts.find(entry=>entry.id===item.id);
         const asset=media.selected[i];
         const {reviewCandidate,...display}=asset;
-        const {evidence,...facts}=item;
+        const {evidence,mediaTopic,...facts}=item;
         const saved={
           fingerprint:digestFor(item),origin:mode,reviewStatus:'pending-review',id:item.id,
+          format:editorialTest&&!fixture?'full-article':undefined,
           sourceFacts:{...facts,evidence},
           article:{...facts,origin:mode,reviewStatus:'pending-review',slug:'source-'+item.id,
-            title:{tr:draft.titleTr,en:item.title.en},summary:{tr:draft.summaryTr,en:draft.summaryEn},
+            title:{tr:draft.titleTr,en:draft.titleEn??item.title.en},summary:{tr:draft.summaryTr,en:draft.summaryEn},
             body:{tr:draft.bodyTr,en:draft.bodyEn},media:[display]},
           reviewCandidate:reviewCandidate??null
         };
@@ -105,8 +130,28 @@ if (collectsNews && mode!=='disabled' && !offline) {
       }
       summary.editorial.drafts=drafts.length;
       await save('editorial-drafts.json',{records:[...byId.values()].slice(-90)});
-    }catch(error){summary.editorial.failed=true;summary.providerFailures.push('editorial');}
+    }
   }
+}
+if (editorialTest) {
+  const ready=available.filter(item=>{
+    const draft=byId.get(item.id);
+    return draft?.format==='full-article' && draft.origin==='groq-draft' && draft.fingerprint===digestFor(item);
+  });
+  const hasImage=item=>{
+    const file=byId.get(item.id)?.reviewCandidate?.file;
+    return /^[a-f0-9]{16}-\d+\.webp$/.test(file??'') && existsSync(new URL('review-media/'+file,state));
+  };
+  if (pixabayKey && !offline) {
+    const media=await mediaSelection(ready.filter(item=>!hasImage(item)),baseline.articles,pixabayKey);
+    Object.assign(summary.media,media.stats);
+    for (const item of media.selected) {
+      if (item.reviewCandidate) byId.get(item.articleId).reviewCandidate=item.reviewCandidate;
+    }
+    if (media.stats.downloads) await save('editorial-drafts.json',{records:[...byId.values()].slice(-90)});
+  }
+  summary.editorial.readyForReview=ready.length;
+  summary.media.readyForReview=ready.filter(hasImage).length;
 }
 
 const {approved,...proposal}=publicationPlan(baseline,[...byId.values()],initial.publication?.fingerprint);

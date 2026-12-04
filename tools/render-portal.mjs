@@ -99,8 +99,8 @@ function mediaImage(item, { thumbnail = false, eager = false, sizes = '100vw' } 
     ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
 
-function storyImage(story, options = {}) {
-  const item = approvedMedia(story).find(media => media.mediaType !== 'video' && mediaAsset(media.imageUrl));
+function storyImage(story, options = {}, localReview = false) {
+  const item = approvedMedia(story, localReview).find(media => media.mediaType !== 'video' && mediaAsset(media.imageUrl));
   return item ? mediaImage(item, options)
     : `<img src="/portal/category-${story.category}.svg" alt="" ${options.eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
@@ -272,17 +272,18 @@ function page(route, title, description, content, attrs = '') {
     </body></html>`;
 }
 
-function articlePage(story, stories) {
+function articlePage(story, stories, reviewRoutes = new Map()) {
   const route = articleUrl(story);
   const [tr, en] = [story.title.tr, story.title.en];
   const related = stories.filter(other => other !== story)
     .sort((a, b) => Number(b.category === story.category) - Number(a.category === story.category)).slice(0, 3);
   const paragraphs = story.body.tr.map((paragraph, index) =>
     `<p ${localized(paragraph, story.body.en[index])}>${escape(paragraph)}</p>`).join('');
-  const cover = approvedMedia(story).find(item => item.mediaType !== 'video' && mediaAsset(item.imageUrl));
+  const localReview = reviewRoutes.has(story.id);
+  const cover = approvedMedia(story, localReview).find(item => item.mediaType !== 'video' && mediaAsset(item.imageUrl));
   const rest = { media: (story.media ?? []).filter(item => item !== cover) };
   const caption = cover
-    ? `<figcaption>${mediaCaption(cover)}</figcaption>`
+    ? `<figcaption>${mediaCaption(cover)}${cover.localReview ? ' · ' + copy('Görsel incelemesi bekleniyor', 'Image review pending') : ''}</figcaption>`
     : `<figcaption>${copy('Kategori illüstrasyonu', 'Category illustration')}</figcaption>`;
   const url = domain + route;
   const incident = story.incident;
@@ -299,7 +300,7 @@ function articlePage(story, stories) {
       ${meta(story)}<h1>${copy(tr, en)}</h1>
       ${publication(story)}${story.updatedAt ? `<p class="publication">${copy('Güncellendi', 'Updated')} ${timestamp(story.updatedAt, true)}</p>` : ''}
       <div class="article-summary">${details(story)}</div>
-      <figure class="article-cover${cover ? '' : ' is-fallback'}">${storyImage(story, { eager: true, sizes: '(max-width: 760px) 100vw, 850px' })}${caption}</figure>
+      <figure class="article-cover${cover ? '' : ' is-fallback'}">${storyImage(story, { eager: true, sizes: '(max-width: 760px) 100vw, 850px' }, localReview)}${caption}</figure>
       <div class="article-copy">${paragraphs}${context}${gallery(rest)}</div>
       <div class="article-actions"><a class="action-link" href="${escape(story.sourceUrl)}">${copy('Orijinal kaynağı aç', 'Read the original source')}</a>
         <button class="action-link" type="button" data-share="${url}">${copy('Paylaş', 'Share')}</button>
@@ -308,7 +309,7 @@ function articlePage(story, stories) {
       </div>
     </article>
     <aside class="article-related"><h2>${copy('İlgili haberler', 'Related stories')}</h2>
-      ${related.map(item => `<article data-category="${item.category}">${meta(item)}<h3>${link(item, copy(item.title.tr, item.title.en))}</h3>${timestamp(item.publishedAt)}</article>`).join('')}</aside></div>`);
+      ${related.map(item => `<article data-category="${item.category}">${meta(item)}<h3><a href="${reviewRoutes.get(item.id) ?? articleUrl(item)}">${copy(item.title.tr, item.title.en)}</a></h3>${timestamp(item.publishedAt)}</article>`).join('')}</aside></div>`);
 }
 
 function projectsPage(root) {
@@ -400,11 +401,14 @@ export function renderPages(root, useLocalStatus = false) {
 export function renderReviewPages(root, drafts, editorialIndex = false) {
   const published = approvedNews(root);
   const candidates = drafts.filter(item => /^[a-z0-9-]+$/.test(item.article?.slug ?? ''));
+  const reviewRoutes = new Map(candidates.map(({ article }) =>
+    [article.id, '/_automation/news/' + article.slug + '/']));
+  const related = editorialIndex ? [...candidates.map(item => item.article), ...published] : published;
   const pages = new Map(candidates
     .map(item => {
       const article = item.article;
       const path = '/_automation/news/' + article.slug + '/';
-      const html = articlePage(article, published)
+      const html = articlePage(article, related, reviewRoutes)
         .replace('<main id="main" class="wrap editorial-page">',
           '<main id="main" class="wrap editorial-page"><p class="status-note">LOCAL REVIEW ONLY · ' +
           (item.origin === 'fixture' ? 'TEST FIXTURE · YAYIMLANAMAZ' : 'EDITORIAL REVIEW PENDING') + '</p>');

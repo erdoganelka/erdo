@@ -92,3 +92,19 @@ Manuel GitHub Actions tanımı yerelde. Hosted çalıştırma, anahtarlarla sağ
 Faz 03 yerel otomasyonu sahibi tarafından teknik olarak kabul edildi. Önceki yerel test kanıtı korundu. Faz 03.1 dalı phase-03/automation. Üretim referansı 5b43c8a8ffd680b65415e7f7e519fc3d55aebfa6, Cloudflare build b17d3e47-4e44-4582-b40e-1720c3df87aa.
 
 Yerel inceleme üç doğrulanmış resmi YouTube adayını ve LoopWords Logo2'yi gösterir. 36 gerçek kaynak kaydı yeniden kullanıldı. Groq ve Pexels kimlik bilgileri mevcut olmadığından yeni haber veya medya adayı üretilmedi. Varsayılan dalda workflow kaydı bulunmadığından Actions runner ölçümü bekliyor. İlk plan 600 iş/30 gün. [Sağlayıcı ve kota ayrıntıları](PORTAL_AUTOMATION.md)
+
+GitHub checkpoint 0ac3ec105a53742fcb649989571ebcaa662c9960 uzak özellik dalıyla eşleşti. Uzak master 5b43c8a8ffd680b65415e7f7e519fc3d55aebfa6 olarak kaldı. Push sonrası manuel dispatch HTTP 404 döndürdü. Runner başlatılmadı ve artifact oluşmadı. Yerel üretim paketi başarıyla oluşturuldu. Yerel /_automation/ inceleme rotası ve aday video JSON'u pakette bulunmuyor.
+
+## Faz 03.2 · İlk gerçek editoryal deneme
+
+Bootstrap PR [#3](https://github.com/erdoganelka/erdo/pull/3), 255ea636ef23a55a481299a314f947de35bcd33d. Değişiklik yalnız .github/workflows/editorial-dry-run.yml dosyasını varsayılan dal için kaydeder. Master kopyasında runner işi daima atlanır. PR birleştirilmedi. Cloudflare Workers Builds'te bu tam dosya yolu için build tetikleyicisini sahibin doğrulaması gerekir. Varsayılan ayar workflow dosyası değişikliğinde de üretim build'ini tetikleyebilir. Otomasyon dalındaki sağlayıcı değişiklikleri yerel ve commit edilmemiştir.
+
+GitHub secret metadata kontrolleri GROQ_API_KEY ve PIXABAY_API_KEY için HTTP 200. Yerelde iki anahtar da yok. 3 resmî kaynak dosyaya not edildi. Yeni Groq/Pixabay isteği ve Actions runner kullanımı 0. Canlı makale, doğrulanmış görsel ve runner ölçümü bekleniyor. Yerel önizleme http://localhost:5108/_automation/.
+
+İlk çalışma için bootstrap PR merge onayı ve ayrı sağlayıcı kodu commit/push yetkisi gerekir. Önce Cloudflare build watch yolu ve zorunlu kontroller doğrulanır. Ardından otomasyon dalı üzerinde editorial-test kapsamı, verified-groq-free ve pixabay_free seçenekleriyle manuel iş çalıştırılır.
+
+PR #3 açıldıktan sonra GitHub'da yalnız workflow dosyası görüldü. Workers Builds kontrolü başarılı önizleme bildirdi ve PR açık. Yerel üretim paketi derlendi. Aday kaynak dosyası ile inceleme rotası paketin dışında doğrulandı.
+
+### Faz 03.2 · Bootstrap üretim olayı
+
+PR #3 master üzerinde d76666e04fb3e5cfdd141b4bfcdfdafd6ab63a70 ile birleşti. Sahip .github/workflows/** hariç tutmasına rağmen üretim build'inin tetiklendiğini bildirdi. Panel kanıtı Ready, 42 saniye, Worker sürüm kısaltması d7ac14dd. Canlı ana sayfa merge SHA ve build 472a5951-5cbb-4f66-9539-423159907e42 yayımlıyor. Önceki üretim SHA'sına göre master farkı yalnız workflow dosyasıdır. Cloudflare ayarları bu çalışmada değiştirilmedi.

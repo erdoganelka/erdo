@@ -2,13 +2,14 @@ import { setTimeout as delay } from 'node:timers/promises';
 
 export class NewsError extends Error {}
 
-export function requestClient({ requests, timeout = 9000, maxBytes = 5_000_000, retries = 1 }) {
+export function requestClient({ requests, timeout = 9000, maxBytes = 5_000_000, retries = 1, binary = false, onResponse }) {
   return async function request(url, options = {}) {
     for (let attempt = 0; attempt <= retries; attempt++) {
       if (requests-- <= 0) throw new NewsError('request budget exhausted');
       let wait = 400;
       try {
         const response = await fetch(url, { ...options, signal: AbortSignal.timeout(timeout) });
+        onResponse?.(response);
         if (!response.ok) {
           await response.body?.cancel();
           if (![408, 429, 500, 502, 503, 504].includes(response.status) || attempt === retries) {
@@ -27,7 +28,8 @@ export function requestClient({ requests, timeout = 9000, maxBytes = 5_000_000, 
             if (bytes > maxBytes) throw new NewsError('response size limit exceeded');
             chunks.push(chunk);
           }
-          return Buffer.concat(chunks).toString('utf8');
+          const body = Buffer.concat(chunks);
+          return binary ? body : body.toString('utf8');
         }
       } catch (error) {
         if (error instanceof NewsError) throw error;

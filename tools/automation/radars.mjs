@@ -69,7 +69,7 @@ function atomEntries(payload, channelId, publisher, handle, category) {
   }).filter(Boolean).slice(0,4);
 }
 
-export async function videoRadar({ youtube = false } = {}) {
+export async function videoRadar() {
   const request = requestClient({ requests: 11 });
   const catalog = await readJson(repo,'content/videos.json');
   const previous = await readJson(state,'video-candidates.json',{records:[]});
@@ -98,23 +98,6 @@ export async function videoRadar({ youtube = false } = {}) {
         item.license='Publisher-enabled YouTube playback only';
       }
     } catch {}
-  }
-  if (youtube && process.env.YOUTUBE_DATA_API_KEY && records.length) {
-    try {
-      const ids = new Map(records.map(item => [item.id,item]));
-      const url = new URL('https://www.googleapis.com/youtube/v3/videos');
-      url.searchParams.set('part','contentDetails,status,snippet');
-      url.searchParams.set('id',[...ids.keys()].join(','));
-      const response = await json(request,url.href,{'X-Goog-Api-Key':process.env.YOUTUBE_DATA_API_KEY});
-      for (const entry of response.items) {
-        const item = ids.get(entry.id);
-        if (!item || entry.snippet.channelId!==item.channelId) continue;
-        const duration=entry.contentDetails.duration.match(/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/);
-        if (duration) item.durationSeconds=Number(duration[1]??0)*3600+Number(duration[2]??0)*60+Number(duration[3]??0);
-        item.licenseVerificationStatus=entry.status.embeddable?'verified':'denied';
-        if(entry.status.embeddable)item.license='Publisher-enabled YouTube playback only';
-      }
-    } catch { results.push({source:'YouTube Data API',state:'unavailable',records:[]}); }
   }
   const seed = catalog.videos.map(item=>({...item,id:new URL(item.sourceUrl).searchParams.get('v'),reviewStatus:'published-reference'}));
   for (const result of results) result.records=result.records.filter(item=>!seed.some(approved=>approved.id===item.id));

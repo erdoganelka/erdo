@@ -18,10 +18,13 @@ export function publicationPlan(baseline, drafts, previousFingerprint) {
         !sourceUrl || sourceUrl !== canonicalUrl(facts.sourceUrl) ||
         !Number.isFinite(Date.parse(item.publishedAt)) ||
         !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.slug ?? '') ||
-        !/^[a-z0-9-]+$/.test(item.id ?? '') || item.id !== facts.id || item.title?.en !== facts.title?.en ||
+        !/^[a-z0-9-]+$/.test(item.id ?? '') || item.id !== facts.id ||
+        (draft.format !== 'full-article' && item.title?.en !== facts.title?.en) ||
+        (draft.format === 'full-article' && (!facts.title?.en || !facts.evidence ||
+          !['tr','en'].every(lang => item.body?.[lang]?.length >= 3))) ||
         ['category','publishedAt','sourceName','cve','severity','exploited'].some(key =>
           fingerprint(item[key] ?? null) !== fingerprint(facts[key] ?? null)) ||
-        !['tr','en'].every(lang => typeof item.title[lang] === 'string' && item.title[lang].trim() &&
+        !['tr','en'].every(lang => typeof item.title?.[lang] === 'string' && item.title[lang].trim() &&
           typeof item.summary?.[lang] === 'string' && item.summary[lang].trim() &&
           Array.isArray(item.body?.[lang]) && item.body[lang].length &&
           item.body[lang].every(part => typeof part === 'string' && part.trim())) ||
