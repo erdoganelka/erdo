@@ -31,8 +31,8 @@ function safeUrl(value) {
   return url.protocol === 'https:' && !url.username && !url.password;
 }
 
-function approvedNews(root) {
-  const { schemaVersion, articles } = read(root, 'content/approved-news.json');
+function approvedNews(root, catalog = read(root, 'content/approved-news.json')) {
+  const { schemaVersion, articles } = catalog;
   if (schemaVersion !== 1 || !Array.isArray(articles) || !articles.length) throw new Error('Approved news dataset is empty or invalid.');
   const ids = new Set();
   const slugs = new Set();
@@ -115,7 +115,8 @@ function video(item) {
 
 function mediaCaption(item) {
   return `${item.mediaType === 'editorial-illustration' ? copy('Temsili illüstrasyon', 'Editorial illustration') + ' · ' : ''}
-    ${escape(item.credit)} · <a href="${escape(item.sourceUrl)}">${copy('Görsel kaynağı', 'Media source')}</a>`;
+    ${escape(item.credit)} · <a href="${escape(item.sourceUrl)}">${copy('Görsel kaynağı', 'Media source')}</a>
+    ${item.licenseUrl === 'https://pixabay.com/service/license-summary/' ? ` · <a href="${item.licenseUrl}">${copy('Lisans', 'License')}</a>` : ''}`;
 }
 
 function gallery(record, className = '') {
@@ -188,8 +189,7 @@ function statusEdition(root, useLocal) {
   return { providers: providers.join(''), ticker, expires };
 }
 
-export function renderPortal(root, useLocalStatus = false) {
-  const stories = approvedNews(root);
+export function renderPortal(root, useLocalStatus = false, stories = approvedNews(root)) {
   const videos = officialVideos(root);
   const status = statusEdition(root, useLocalStatus);
   const announcement = stories.find(story => story.id === 'loopwords-launch');
@@ -252,7 +252,7 @@ export function brandLegacyPage(html) {
     .replace(/(<a [^>]*class="footer-logo"[^>]*>)[\s\S]*?<\/a>/, '$1Erdogan Ozdemir</a>');
 }
 
-function page(route, title, description, content, attrs = '') {
+function page(route, title, description, content, attrs = '', articleMeta = '') {
   const [tr, en] = title;
   return `<!doctype html><html lang="tr"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -260,7 +260,8 @@ function page(route, title, description, content, attrs = '') {
     <meta property="og:title" content="${escape(tr)}">
     <meta property="og:description" content="${escape(description)}">
     <meta property="og:url" content="${domain + route}">
-    <meta property="og:type" content="${route.startsWith('/news/') ? 'article' : 'website'}">
+    <meta property="og:type" content="${/^\/news\/[^/]+\/$/.test(route) ? 'article' : 'website'}">
+    ${articleMeta}
     <meta name="color-scheme" content="dark light"><title>${escape(tr)} | Erdogan Ozdemir</title>
     <link rel="canonical" href="${domain + route}"><link rel="icon" href="/portal/icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/portal/portal.css"><script type="module" src="/portal/contact.js"></script></head>
@@ -268,6 +269,7 @@ function page(route, title, description, content, attrs = '') {
     <a class="skip" href="#main">${copy('İçeriğe geç', 'Skip to content')}</a>${header(route)}
     <main id="main" class="wrap editorial-page">${content}</main>
     <footer><div class="wrap footer-inner"><a class="brand" href="/">Erdogan Ozdemir</a><nav aria-label="Alt menü">
+    <a href="/news/">${copy('Haber Arşivi', 'News Archive')}</a>
     <a href="/contact.html">${copy('İletişim', 'Contact')}</a></nav></div></footer>
     </body></html>`;
 }
@@ -309,7 +311,9 @@ function articlePage(story, stories, reviewRoutes = new Map()) {
       </div>
     </article>
     <aside class="article-related"><h2>${copy('İlgili haberler', 'Related stories')}</h2>
-      ${related.map(item => `<article data-category="${item.category}">${meta(item)}<h3><a href="${reviewRoutes.get(item.id) ?? articleUrl(item)}">${copy(item.title.tr, item.title.en)}</a></h3>${timestamp(item.publishedAt)}</article>`).join('')}</aside></div>`);
+      ${related.map(item => `<article data-category="${item.category}">${meta(item)}<h3><a href="${reviewRoutes.get(item.id) ?? articleUrl(item)}">${copy(item.title.tr, item.title.en)}</a></h3>${timestamp(item.publishedAt)}</article>`).join('')}</aside></div>`,
+    '', localReview ? '' : `<meta property="article:published_time" content="${escape(story.publishedAt)}">
+    ${cover ? `<meta property="og:image" content="${escape(domain + cover.imageUrl)}">` : ''}`);
 }
 
 function projectsPage(root) {
@@ -385,15 +389,18 @@ function radarStrip() {
     ${links.map(([hash, tr, en]) => `<a href="/radar/#${hash}">${copy(tr, en)}</a>`).join('')}</nav>`;
 }
 
-export function renderPages(root, useLocalStatus = false) {
-  const stories = approvedNews(root);
+export function renderPages(root, useLocalStatus = false, catalog) {
+  const stories = approvedNews(root, catalog);
   return new Map([
-    ['/index.html', renderPortal(root, useLocalStatus)],
+    ['/index.html', renderPortal(root, useLocalStatus, stories)],
     ['/about.html', replaceHeader(readFileSync(new URL('about.html', root), 'utf8'), '/about.html')],
     ['/contact.html', replaceHeader(readFileSync(new URL('contact.html', root), 'utf8'), '/contact.html')],
     ['/projects/index.html', projectsPage(root)],
     ['/radar/index.html', radarPage(root, stories, useLocalStatus)],
     ['/videos/index.html', videosPage(officialVideos(root))],
+    ['/news/index.html', page('/news/', ['Haber Arşivi', 'News Archive'], 'Teknoloji haberleri arşivi.',
+      `<section class="page-intro"><h1>${copy('Haber Arşivi', 'News Archive')}</h1></section>
+      <ul>${stories.map(story => `<li>${timestamp(story.publishedAt)} · ${copy(...categories[story.category])} · ${link(story, copy(story.title.tr, story.title.en))}</li>`).join('')}</ul>`)],
     ...stories.map(story => [articleUrl(story) + 'index.html', articlePage(story, stories)])
   ]);
 }

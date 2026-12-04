@@ -23,7 +23,15 @@ function validUrl(value, hosts, prefix) {
   return url.href;
 }
 
-export async function pixabayMedia(jobs, key) {
+const relevance = {
+  ai: /\b(ai|artificial intelligence|machine learning)\b/i,
+  security: /\b(cybersecurity|cyber security|network security|firewall)\b/i,
+  cloud: /\b(data cent(?:er|re)|server|server room|data storage)\b/i,
+  oss: /\b(programming|coding|software development|source code)\b/i,
+  guides: /\b(programming|coding|computer technology|computer hardware)\b/i
+};
+
+export async function pixabayMedia(jobs, key, { requireRelevance = false, excludedIds = [] } = {}) {
   const stats = { requests: 0, cacheHits: 0, downloadRequests: 0, downloads: 0, failures: 0 };
   const selected = new Map();
   if (!key || !jobs.length) return { selected, stats };
@@ -36,9 +44,10 @@ export async function pixabayMedia(jobs, key) {
   });
   const download = requestClient({ requests: 3, retries: 0, timeout: 8000, maxBytes: 2_000_000, binary: true });
   await mkdir(directory, { recursive: true });
-  const used = new Set();
+  const used = new Set(excludedIds);
   for (const job of jobs.slice(0, 3)) {
-    const [query, tr, en] = topics[job.mediaTopic ?? job.category] ?? topics.guides;
+    const topic = job.mediaTopic ?? job.category;
+    const [query, tr, en] = topics[topic] ?? topics.guides;
     const cacheFile = 'pixabay-cache-' + createHash('sha256').update(query).digest('hex').slice(0,16) + '.json';
     try {
       let { at, hits } = await readJson(state, cacheFile, {});
@@ -50,11 +59,13 @@ export async function pixabayMedia(jobs, key) {
           id: item.id,
           source: validUrl(item.pageURL, ['pixabay.com', 'www.pixabay.com'], '/photos/'),
           image: validUrl(item.webformatURL, ['cdn.pixabay.com', 'pixabay.com', 'www.pixabay.com'], '/'),
-          author: typeof item.user === 'string' ? item.user.slice(0,100) : null
+          author: typeof item.user === 'string' ? item.user.slice(0,100) : null,
+          tags: typeof item.tags === 'string' ? item.tags.slice(0,300) : ''
         })).filter(item => Number.isSafeInteger(item.id) && item.source && item.image && item.author);
         await save(cacheFile, { at: Date.now(), hits });
       } else stats.cacheHits++;
       const match = hits.find(item => !used.has(item.id) &&
+        (!requireRelevance || relevance[topic]?.test(item.tags ?? '')) &&
         validUrl(item.image, ['cdn.pixabay.com', 'pixabay.com', 'www.pixabay.com'], '/'));
       if (!match) continue;
       used.add(match.id);
@@ -76,9 +87,11 @@ export async function pixabayMedia(jobs, key) {
       stats.downloads++;
       selected.set(job.id, { file: filename, sourceUrl: match.source, credit: match.author + ' / Pixabay',
         license: 'Pixabay Content License', licenseUrl: 'https://pixabay.com/service/license-summary/',
-        licenseVerificationStatus: 'pending-review', altText: { tr, en }, mediaType: 'editorial-illustration' });
-    } catch {
+        licenseVerificationStatus: 'pending-review', altText: { tr, en }, mediaType: 'editorial-illustration',
+        ...(requireRelevance ? { relevantTags: match.tags } : {}) });
+    } catch (error) {
       stats.failures++;
+      if (error.message === 'HTTP 429') break;
     }
   }
   return { selected, stats };

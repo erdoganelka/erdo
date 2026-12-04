@@ -245,6 +245,162 @@
           "The write-up uses Country Road Group’s migration to explain how it replaced legacy middleware with AWS services. The team also shared a CDK library for applying the integration patterns in code."
         ]
       }
+    },
+    {
+      "id": "7dd96501f27b5a89",
+      "category": "ai",
+      "sourceName": "OpenAI",
+      "sourceUrl": "https://openai.com/index/expanding-ai-access-california-government/",
+      "publishedAt": "2026-12-04",
+      "title": {
+        "tr": "OpenAI araçları Kaliforniya’nın kamu kurumlarına açılıyor",
+        "en": "OpenAI tools become available to California public agencies"
+      },
+      "reviewStatus": "approved",
+      "slug": "source-7dd96501f27b5a89",
+      "summary": {
+        "tr": "Eyalet çapındaki anlaşma, uygun kamu kurumlarına belge inceleme ve bütçe çalışmaları gibi görevlerde yapay zekâ araçlarını kullanma olanağı sunuyor.",
+        "en": "A statewide agreement gives eligible agencies a purchasing route for AI tools that could support document review, budgeting and other administrative work."
+      },
+      "body": {
+        "tr": [
+          "OpenAI, Kaliforniya eyalet kurumları ve yerel yönetimlerin yapay zekâ araçlarına erişebilmesi için eyalet çapında bir anlaşma duyurdu. Duyuruda, kamu çalışanlarının karmaşık belgeleri incelemesi, bütçe hazırlaması ve rutin idari işleri yürütmesi olası kullanım alanları olarak gösterildi.",
+          "Kurumlar anlaşma kapsamında fiyat teklifi isteyip Form 20A’dan yararlanabiliyor. Bu satın alma süreci, kamu kurumlarının araçlara nasıl erişebileceğini açıklıyor. Duyuruda kurumların mevcut veri sistemleriyle teknik entegrasyonuna ilişkin ayrıntı verilmedi.",
+          "OpenAI, Minnesota’daki çeviri çalışmaları ve Kuzey Carolina’daki bir kamu uygulamasını örnek gösterdi. Bu örnekler, Kaliforniya’da devreye alınan uygulamalara ilişkin kanıt sunmuyor. Anlaşmanın etkisini ölçmek için Kaliforniya’dan kullanım ve performans verileri gerekiyor."
+        ],
+        "en": [
+          "OpenAI announced a statewide agreement that makes its AI tools available to California state agencies and local governments. The company identified reviewing complex documents, working on budgets and handling routine administration as possible ways public servants could use the tools.",
+          "Agencies can request a quote and use Form 20A to purchase under the agreement. That provides a route for obtaining access. The announcement gave no details about technical integration with agency data systems.",
+          "OpenAI cited translation work in Minnesota and a public-sector use case in North Carolina. Those examples come from other states. California adoption and performance figures would be needed to assess the agreement’s impact there."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-7dd96501f27b5a89-3010309.webp",
+          "mediaType": "editorial-illustration",
+          "sourceUrl": "https://pixabay.com/photos/robot-woman-face-cry-sad-3010309/",
+          "credit": "51581 / Pixabay",
+          "license": "Pixabay Content License",
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Mekanik parçalarla betimlenmiş insan yüzü",
+            "en": "Illustration of a human face with mechanical components"
+          }
+        }
+      ],
+      "status": "source-verified",
+      "dateKind": "published",
+      "editorialApproval": {
+        "type": "HUMAN_APPROVED",
+        "reference": "Phase 03.2",
+        "artifactId": 15894516734
+      },
+      "sourceHeadline": "Expanding AI access for California's public servants"
+    },
+    {
+      "id": "8808231aa85923f2",
+      "category": "cloud",
+      "sourceName": "Cloudflare",
+      "sourceUrl": "https://blog.cloudflare.com/varlock-joins-cloudflare/",
+      "publishedAt": "2026-12-02",
+      "title": {
+        "tr": "Varlock, Cloudflare’a katılıyor",
+        "en": "Varlock is joining Cloudflare"
+      },
+      "reviewStatus": "approved",
+      "slug": "source-8808231aa85923f2",
+      "summary": {
+        "tr": "Cloudflare, yapılandırma kurallarını `.env.schema` dosyasında tanımlayan aracın MIT lisansıyla açık kaynak kalacağını açıkladı.",
+        "en": "Cloudflare says the configuration tool, which defines environment rules in an `.env.schema` file, will remain open source under the MIT license."
+      },
+      "body": {
+        "tr": [
+          "Cloudflare, ortam değişkenlerini yönetmeye yönelik açık kaynaklı Varlock aracının şirkete katıldığını duyurdu. Varlock, bir ekibin hangi yapılandırma değerlerine ihtiyaç duyduğunu Git’te sürümlenebilen `.env.schema` dosyasında tanımlamasına olanak veriyor.",
+          "Şemadaki dekoratörler bir değişkenin zorunlu olup olmadığını, veri tipini ve hassasiyetini ifade ediyor. Yükleyici ifadeler ise gizli değerin kendisini şemaya yazmadan harici bir kasaya veya şifreli yerel dosyaya başvurabiliyor. Böylece bir ekip yapılandırma kurallarını kodla birlikte tutarken hassas değerleri ayrı bir yerde saklayabiliyor.",
+          "Cloudflare, Varlock’un MIT lisansıyla açık kaynak olarak kalacağını ve gizli bilgi kasaları için eklentileri desteklemeye devam edeceğini belirtti. Şirket, barındırılan bir Varlock hizmeti için planlanan çalışmayı Cloudflare Secrets Store ve kendi platformundaki yapılandırma araçlarına yönlendirecek."
+        ],
+        "en": [
+          "Cloudflare announced that Varlock, an open-source tool for managing environment variables, is joining the company. Varlock lets teams declare the configuration values their projects expect in an `.env.schema` file that can be versioned in Git.",
+          "Decorators in the schema describe whether a variable is required, what type it has and whether it is sensitive. Loader expressions can point to an external vault or an encrypted local file without committing the secret value. Teams can therefore review configuration rules alongside code while keeping sensitive values elsewhere.",
+          "Cloudflare said Varlock will remain open source under the MIT license and will continue to support plugins for secret vaults. Work previously planned for a hosted Varlock service will move toward Cloudflare Secrets Store and configuration features on Cloudflare’s platform."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-8808231aa85923f2-1839406.webp",
+          "mediaType": "editorial-illustration",
+          "sourceUrl": "https://pixabay.com/photos/code-coding-computer-data-1839406/",
+          "credit": "Pexels / Pixabay",
+          "license": "Pixabay Content License",
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Kod düzenleyicide renklendirilmiş kaynak kodu",
+            "en": "Syntax-highlighted source code in an editor"
+          }
+        }
+      ],
+      "status": "source-verified",
+      "dateKind": "published",
+      "editorialApproval": {
+        "type": "HUMAN_APPROVED",
+        "reference": "Phase 03.2",
+        "artifactId": 15894516734
+      },
+      "sourceHeadline": "Varlock is joining Cloudflare"
+    },
+    {
+      "id": "bbe196aaffad3126",
+      "category": "cloud",
+      "sourceName": "AWS News Blog",
+      "sourceUrl": "https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/",
+      "publishedAt": "2026-12-02",
+      "title": {
+        "tr": "AWS, Aurora PostgreSQL’den S3 Tables’a veri çoğaltmayı önizlemeye açtı",
+        "en": "AWS previews replication from Aurora PostgreSQL to S3 Tables"
+      },
+      "reviewStatus": "approved",
+      "slug": "source-bbe196aaffad3126",
+      "summary": {
+        "tr": "Yeni Aurora entegrasyonu, işlem verilerini Apache Iceberg tablolarına taşıyor. Ayrı bir Athena önizlemesi ise DuckDB ile S3 üzerinde SQL sorguları çalıştırıyor.",
+        "en": "A new Aurora integration replicates operational data to Apache Iceberg tables. A separate Athena preview uses DuckDB to run SQL against data in S3."
+      },
+      "body": {
+        "tr": [
+          "AWS, Aurora PostgreSQL ile Amazon S3 Tables arasında sürekli veri çoğaltmaya yönelik bir önizleme duyurdu. Entegrasyon, işlem veritabanındaki verileri Apache Iceberg tablolarına aktarıyor. AWS, güncellemelerin analitik kullanım için birkaç dakika içinde ulaşabildiğini belirtiyor.",
+          "Entegrasyon, şema değişikliklerini işliyor ve kayıtlı tabloları AWS Glue Data Catalog üzerinden keşfedilebilir kılıyor. Böylece Athena, EMR, Redshift ve Spark gibi Iceberg uyumlu motorlar analizi veri gölündeki kopya üzerinde yapabiliyor. Aurora’nın veri gölündeki Iceberg ve Parquet verilerini doğrudan sorgulaması ise ayrı, daha önce duyurulmuş bir özellik.",
+          "AWS ayrıca DuckDB destekli bir Athena önizlemesi duyurdu. Bu seçenek, kullanıcıların sorgu altyapısı kurmadan S3’teki veriler üzerinde SQL çalıştırmasına olanak tanıyor. Aurora çoğaltması ile Athena’nın sorgu motoru iki ayrı önizleme ve farklı ihtiyaçları karşılıyor."
+        ],
+        "en": [
+          "AWS announced a preview of continuous replication from Aurora PostgreSQL to Amazon S3 Tables. The integration copies operational data into Apache Iceberg tables. AWS says the updates can arrive within minutes, making the data available for analytical workloads.",
+          "The integration handles schema changes and makes registered tables discoverable through the AWS Glue Data Catalog. Engines such as Athena, EMR, Redshift and Spark can then work with the Iceberg copy in the data lake. Aurora’s ability to query lake data in Iceberg and Parquet directly is a separate capability that AWS announced earlier.",
+          "AWS also announced a DuckDB-powered Athena preview. It lets users query data in S3 with SQL without having to operate query infrastructure. Aurora replication and the Athena query engine are distinct previews serving different purposes."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-bbe196aaffad3126-2160321.webp",
+          "mediaType": "editorial-illustration",
+          "sourceUrl": "https://pixabay.com/photos/server-space-the-server-room-dark-2160321/",
+          "credit": "Schäferle / Pixabay",
+          "license": "Pixabay Content License",
+          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Koridorun iki yanında sıralanan sunucu kabinleri",
+            "en": "Server racks lining both sides of a data center aisle"
+          }
+        }
+      ],
+      "status": "source-verified",
+      "dateKind": "published",
+      "editorialApproval": {
+        "type": "HUMAN_APPROVED",
+        "reference": "Phase 03.2",
+        "artifactId": 15894516734
+      },
+      "sourceHeadline": "AWS helps agents do more with your data"
     }
   ]
 }

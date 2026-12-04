@@ -1,0 +1,166 @@
+
+import { execFile } from 'node:child_process';
+import { copyFile, mkdir, readFile, writeFile, rename } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
+import { draftBatch } from '../draft-news.mjs';
+import { duplicate, sourceIssue, editorialIssue, assessArticle } from './editorial-quality.mjs';
+import { pixabayMedia } from './pixabay.mjs';
+import { canonicalUrl, fingerprint, readJson, repo, save, state } from './state.mjs';
+
+const run = promisify(execFile);
+const approvedFile = 'content/approved-news.json';
+const priority = item => Math.max(item.priority ?? 0, item.exploited ? 4 : (item.severity?.score ?? 0) >= 7 ? 3 : 0);
+const draftArticle = (item, draft, photo) => ({
+  id: item.id, slug: 'source-' + item.id,
+  status: 'source-verified', reviewStatus: 'approved', editorialApproval: { type: 'AUTOMATED_VALIDATION', version: 1 },
+  category: item.category, sourceName: item.sourceName, sourceUrl: canonicalUrl(item.sourceUrl),
+  sourceHeadline: item.title.en, publishedAt: item.publishedAt, dateKind: 'published',
+  priority: priority(item), ...(item.cve ? { cve: item.cve } : {}),
+  ...(item.severity ? { severity: item.severity } : {}), ...(item.exploited ? { exploited: true } : {}),
+  title: { tr: draft.titleTr, en: draft.titleEn }, summary: { tr: draft.summaryTr, en: draft.summaryEn },
+  body: { tr: draft.bodyTr, en: draft.bodyEn }, media: [{
+    imageUrl: '/portal/news-' + photo.file, mediaType: 'editorial-illustration',
+    credit: photo.credit, sourceUrl: photo.sourceUrl, license: photo.license, licenseUrl: photo.licenseUrl,
+    licenseVerificationStatus: 'verified', altText: photo.altText
+  }]
+});
+
+export async function stageCatalog(baseline, articles, mediaDirectory) {
+  if (!articles.length) return null;
+  if (articles.length > 3) throw new Error('Publication batch exceeds three articles.');
+  const unique = [...baseline.articles];
+  const media = [];
+  for (const item of articles) {
+    if (duplicate(item, unique) || item.status !== 'source-verified' || item.reviewStatus !== 'approved' ||
+        !['HUMAN_APPROVED','AUTOMATED_VALIDATION'].includes(item.editorialApproval?.type)) {
+      throw new Error('Invalid publication candidate.');
+    }
+    const image = item.media?.[0];
+    const file = image?.imageUrl?.match(/^\/portal\/news-([a-f0-9]{16}-\d+\.webp)$/)?.[1];
+    const source = URL.canParse(image?.sourceUrl) ? new URL(image.sourceUrl) : null;
+    if (!file?.startsWith(item.id + '-') || image.licenseVerificationStatus !== 'verified' ||
+        image.licenseUrl !== 'https://pixabay.com/service/license-summary/' || !image.credit?.endsWith(' / Pixabay') ||
+        source?.protocol !== 'https:' || !['pixabay.com','www.pixabay.com'].includes(source.hostname) ||
+        source.username || source.password || source.port || source.search || source.hash || !source.pathname.startsWith('/photos/') ||
+        !image.altText?.tr || !image.altText?.en) throw new Error('Invalid publication media metadata.');
+    unique.push(item);
+    media.push({ file, path: image.imageUrl.slice(1) });
+  }
+  const next = { ...baseline, articles: unique };
+  const digest = fingerprint(next);
+  const root = new URL('publication-' + digest + '/', state);
+  await mkdir(new URL('portal/', root), { recursive: true });
+  for (const entry of media) await copyFile(new URL(entry.file, mediaDirectory), new URL(entry.path, root));
+  await writeFile(new URL('catalog.json', root), JSON.stringify(next, null, 2) + '\n');
+  const manifest = { base: fingerprint(baseline), digest, slugs: articles.map(item => item.slug),
+    media: await Promise.all(media.map(async entry=>({ path:entry.path,
+      digest:fingerprint((await readFile(new URL(entry.path,root))).toString('base64')) }))) };
+  await run(process.execPath, ['tools/site.mjs', '--build'], {
+    cwd: fileURLToPath(repo), timeout: 30000, env: { ...process.env, PORTAL_PUBLICATION_STAGE: fileURLToPath(root) }
+  });
+  await writeFile(new URL('manifest.json', root), JSON.stringify(manifest, null, 2) + '\n');
+  await save('validated-publication.json', { ...manifest, directory: 'publication-' + digest });
+  return manifest;
+}
+
+export async function prepareEdition(raw, baseline, { groq, pixabay, allowTextOnly = false, now = Date.now() }) {
+  const previous = await readJson(state, 'editorial-quarantine.json', { records: [] });
+  const quarantined = new Map(previous.records.map(item => [item.id,item]));
+  const cache = await readJson(state, 'editorial-validated-drafts.json', { records: [] });
+  const reusable = new Map(cache.records.map(record => [record.id,record]));
+  const digestFor = item => fingerprint([1,item.sourceUrl,item.publishedAt,item.title.en,item.evidence]);
+  const stats = { generationRequests:0, validationRequests:0, groqTokens:0, reusedDrafts:0, published:false, quarantined:0 };
+  const selected = [];
+  const reject = (item, reason, retry = false) => {
+    quarantined.set(item.id, { id:item.id, reason, fingerprint:fingerprint(item.evidence),
+      ...(retry ? { retryAfter:now + 6 * 3600000 } : {}) });
+    stats.quarantined++;
+  };
+  for (const item of [...raw].sort((a,b)=>priority(b)-priority(a)||Date.parse(b.publishedAt)-Date.parse(a.publishedAt))) {
+    if (selected.length === 3) break;
+    if (duplicate(item,[...baseline.articles,...selected])) continue;
+    const prior = quarantined.get(item.id);
+    if (prior?.fingerprint === fingerprint(item.evidence) && (!prior.retryAfter || prior.retryAfter > now)) continue;
+    const reason = sourceIssue(item, now);
+    if (reason) { reject(item,reason); continue; }
+    selected.push(item);
+  }
+  stats.selected=selected.map(item=>({id:item.id,source:item.sourceId,publishedAt:item.publishedAt}));
+  if (!groq || (!pixabay && !allowTextOnly)) return { ...stats, missingProvider:true, candidates:0 };
+  const parsed = new Map();
+  let groqCoolingDown = false;
+  for (const item of selected) {
+    const cached = reusable.get(item.id);
+    if (cached?.digest === digestFor(item) && !editorialIssue(item,cached.draft)) {
+      parsed.set(item.id,cached.draft);
+      stats.reusedDrafts++;
+      continue;
+    }
+    if (groqCoolingDown) { reject(item,'groq-rate-limit',true); continue; }
+    try {
+      stats.generationRequests++;
+      const [draft] = await draftBatch([item], { key:groq, confirmedFree:true, fullArticle:true,
+        onUsage: tokens => { stats.groqTokens += tokens; } });
+      const reason = editorialIssue(item,draft);
+      if (reason) { reject(item,reason); continue; }
+      stats.validationRequests++;
+      const verdict = await assessArticle(item,draft,groq);
+      stats.groqTokens += verdict.tokens;
+      if (!verdict.accepted) { reject(item,'factual-or-bilingual-review'); continue; }
+      parsed.set(item.id,draft);
+      reusable.set(item.id,{id:item.id,digest:digestFor(item),draft});
+    } catch (error) {
+      groqCoolingDown = /^HTTP 429$/.test(error.message);
+      reject(item,groqCoolingDown?'groq-rate-limit':'generation-or-validation-unavailable',true);
+    }
+  }
+  await save('editorial-validated-drafts.json',{records:[...reusable.values()].slice(-90)});
+  const usedImages = baseline.articles.flatMap(item => (item.media ?? []).flatMap(image => {
+    const id = image.imageUrl?.match(/^\/portal\/news-[a-f0-9]{16}-(\d+)\.webp$/)?.[1];
+    return id ? [Number(id)] : [];
+  }));
+  const imageResults = await pixabayMedia(selected.filter(item=>parsed.has(item.id)),pixabay,
+    { requireRelevance:true, excludedIds:usedImages });
+  const articles = [];
+  for (const item of selected.filter(candidate=>parsed.has(candidate.id))) {
+    const image = imageResults.selected.get(item.id);
+    if (!image) { reject(item,pixabay?'image-unavailable-or-irrelevant':'unattended-image-permission-required',true); continue; }
+    articles.push(draftArticle(item,parsed.get(item.id),image));
+    quarantined.delete(item.id);
+  }
+  await save('editorial-quarantine.json',{records:[...quarantined.values()].slice(-180)});
+  const manifest = await stageCatalog(baseline,articles,new URL('review-media/',state));
+  return { ...stats, validatedText:parsed.size, media:imageResults.stats, candidates:articles.length, manifest };
+}
+
+export async function applyPublication() {
+  if (process.env.PORTAL_ACTIVATION !== 'approved' ||
+      process.env.GITHUB_REF !== 'refs/heads/master' || process.env.GITHUB_ACTIONS !== 'true') {
+    throw new Error('Production publication activation is disabled.');
+  }
+  const manifest = await readJson(state,'validated-publication.json');
+  if (!/^[a-f0-9]{64}$/.test(manifest.digest) || manifest.directory !== 'publication-' + manifest.digest) {
+    throw new Error('Invalid publication manifest.');
+  }
+  const stage = new URL(manifest.directory+'/',state);
+  const baseline = await readJson(repo,approvedFile);
+  const next = await readJson(stage,'catalog.json');
+  if (fingerprint(baseline) !== manifest.base || fingerprint(next) !== manifest.digest ||
+      fingerprint(next.articles.slice(0,baseline.articles.length)) !== fingerprint(baseline.articles) ||
+      next.articles.length <= baseline.articles.length || fingerprint(await readJson(stage,'manifest.json')) !==
+        fingerprint(Object.fromEntries(Object.entries(manifest).filter(([key])=>key!=='directory')))) {
+    throw new Error('Publication baseline or validated manifest changed.');
+  }
+  for (const image of manifest.media) {
+    if (!/^portal\/news-[a-f0-9]{16}-\d+\.webp$/.test(image.path) ||
+        fingerprint((await readFile(new URL(image.path,stage))).toString('base64')) !== image.digest) {
+      throw new Error('Publication media failed its integrity check.');
+    }
+  }
+  for (const image of manifest.media) await copyFile(new URL(image.path,stage),new URL(image.path,repo));
+  const temporary = new URL('content/.approved-news.next',repo);
+  await writeFile(temporary,JSON.stringify(next,null,2)+'\n');
+  await rename(temporary,new URL(approvedFile,repo));
+  return manifest;
+}

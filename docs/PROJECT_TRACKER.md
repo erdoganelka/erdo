@@ -108,3 +108,21 @@ PR #3 açıldıktan sonra GitHub'da yalnız workflow dosyası görüldü. Worker
 ### Faz 03.2 · Bootstrap üretim olayı
 
 PR #3 master üzerinde d76666e04fb3e5cfdd141b4bfcdfdafd6ab63a70 ile birleşti. Sahip .github/workflows/** hariç tutmasına rağmen üretim build'inin tetiklendiğini bildirdi. Panel kanıtı Ready, 42 saniye, Worker sürüm kısaltması d7ac14dd. Canlı ana sayfa merge SHA ve build 472a5951-5cbb-4f66-9539-423159907e42 yayımlıyor. Önceki üretim SHA'sına göre master farkı yalnız workflow dosyasıdır. Cloudflare ayarları bu çalışmada değiştirilmedi.
+
+### Faz 03.2 · Gerçek sağlayıcı testi tamamlandı (5 Aralık 2026)
+
+Özellik dalı origin/phase-03/automation, doğrulanan çalışma SHA dfee430cf21d69daacc7c8ae89d07146cf8a78b4. Başarılı [Actions çalışması](https://github.com/erdoganelka/erdo/actions/runs/47435604279), job 145399854550, [artifact 15894516734](https://github.com/erdoganelka/erdo/actions/runs/47435604279/artifacts/15894516734). Groq üç HTTP 200 ve 3.983 token. Pixabay üç HTTP 200 arama, üç CDN indirmesi ve üç WebP. Başarılı job 30 saniye. Önceki iki doğrulama hatası ile toplam üç job, 94 runner saniyesi. Standart public runner ücreti yok.
+
+Onaylı altı kaydı içeren üretim dosyalarına değişiklik yazılmadı. Canlı ana sayfa, TV, projeler, LoopWords duyurusu, hakkımda, iletişim ve blog önceki üretim paketinin HTML içeriğiyle eşleşti (build meta ve UTF-8 BOM normalizasyonuyla). Master yalnız bootstrap merge SHA'sını içeriyor. Sağlayıcı değişiklikleri master'a birleştirilmedi; schedule ve otomatik yayın kapalı.
+
+[İnceleme](http://localhost:5109/_automation/) OpenAI, Cloudflare ve AWS için üç tam TR/EN iç makale ve üç yerel tematik görsel sunuyor. Ham Groq artifact'i değiştirilmedi. Üç taslaktaki kaynakça dışı iddialar yerel inceleme kopyasında düzeltildi. Üç makale, üç WebP ve onaylı ana sayfa yerelde HTTP 200. Sahip yayın onayı bekliyor.
+
+## Faz 03.2 kapanışı ve Faz 03.3/03.4
+
+**HUMAN_APPROVED / CLOSED.** Sahip, 03.2 gerçek makalelerinin düzeltilmiş TR/EN metinlerini, sunumunu ve üç Pixabay görselini onayladı. Kaynak artifact 15894516734, yerel olgu kontrolü sonrası düzeltmeler referanstır. Ham AI taslakları üretim kataloğuna alınmadı.
+
+Faz 03.3/03.4 yerel paket hazır. Önceki altı makale korundu, üç onaylı kayıt ve WebP eklendi. Arşiv, ana sayfa kategori akışı, ilgili makaleler, sitemap ve canonical adresler yerelde doğrulandı. Dört hedefli test başarılı. Yerel üretim tarzı inceleme http://localhost:5111/ ve /news/. Canlı Worker d76666e04fb3e5cfdd141b4bfcdfdafd6ab63a70 olarak doğrulandı. Commit, push, merge, canlı deploy ve schedule etkinleştirme yok. Bu fazda Groq/Pixabay çağrısı ve Actions kullanımı sıfır. Bkz. [Otomasyon ve aktivasyon koşulları](PORTAL_AUTOMATION.md).
+
+## Faz 03.5 · Checkpoint
+
+Faz 03.3 ve 03.4 sahibi tarafından TECHNICALLY_ACCEPTED / RELEASE_READY_LOCAL. Faz 03.2 HUMAN_APPROVED / CLOSED olarak kalır. Otomasyon dalı checkpoint'ine, üretim dışı bot push ve gerçek kaynak canary'si eklendi. Üretim işleri ve zamanlama devre dışıdır.

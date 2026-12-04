@@ -8,6 +8,7 @@ import { mediaSelection } from './automation/media-selection.mjs';
 import { githubRadar, statusRadar, videoRadar } from './automation/radars.mjs';
 import { canonicalUrl, fingerprint, readJson, repo, save, state } from './automation/state.mjs';
 import { publicationPlan } from './automation/publication.mjs';
+import { prepareEdition } from './automation/edition.mjs';
 
 const started=performance.now();
 const args=new Set(process.argv.slice(2));
@@ -24,6 +25,8 @@ const approvedStatus=await readJson(repo,'content/status-snapshot.json');
 const releaseFingerprint=fingerprint([baseline,approvedVideos,approvedStatus]);
 const initial=await readJson(state,'release-report-'+scope+'.json',{});
 const offline=args.has('--reuse-collection');
+const preparePublication=args.has('--prepare-publication');
+if (preparePublication && !core) throw Error('Publication preparation requires core or all scope.');
 const tasks={};
 const summary={scope,mode:'review-only',sources:{},providerFailures:[],productionBuild:'not-run'};
 const result=await readJson(state,'portal-news.json',{articles:[]});
@@ -82,7 +85,15 @@ if (confirmedFree && !fixture && !process.env.GROQ_API_KEY) summary.editorial.bl
 const pixabayRequested=args.has('--confirm-pixabay-free') && !fixture;
 const pixabayKey=pixabayRequested ? process.env.PIXABAY_API_KEY : undefined;
 summary.media={provider:'pixabay',enabled:Boolean(pixabayKey),requests:0,downloads:0};
-if (collectsNews && mode!=='disabled' && !offline) {
+if (preparePublication && !offline && !fixture) {
+  const collection = summary.sources.news;
+  const healthy=new Set(collection?.states.filter(line=>line.includes(': ok (')).map(line=>line.split(':')[0]));
+  summary.automatedEdition=collection?.ok && healthy.size
+    ? await prepareEdition(raw.articles.filter(item=>healthy.has(item.sourceId)),baseline,
+      {groq:confirmedFree?process.env.GROQ_API_KEY:undefined,pixabay:pixabayKey,
+        allowTextOnly:args.has('--canary-text-only')})
+    : {candidates:0,published:false,reason:'source-outage'};
+} else if (collectsNews && mode!=='disabled' && !offline) {
   const candidates=available.filter(item=>(scope!=='security'||item.category==='security')&&
     (!['news','news-videos'].includes(scope)||item.category!=='security')&&(fixture||item.evidence)&&
     byId.get(item.id)?.fingerprint!==digestFor(item)).slice(0,3);

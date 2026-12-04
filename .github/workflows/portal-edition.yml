@@ -1,0 +1,107 @@
+
+name: Portal edition publication
+on:
+  workflow_dispatch:
+  # Enable only after the Cloudflare bot-push canary and owner approval.
+  # schedule:
+  #   - cron: '17 */6 * * *'
+
+permissions:
+  contents: read
+concurrency:
+  group: portal-production-edition
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: ${{ vars.PORTAL_PUBLICATION_ACTIVATION == 'approved' && vars.PORTAL_PIXABAY_UNATTENDED == 'approved' && github.ref == 'refs/heads/master' && !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      directory: ${{ steps.edition.outputs.directory }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - uses: actions/cache@v4
+        with:
+          path: |
+            .wrangler/automation/pixabay-cache-*.json
+            .wrangler/automation/editorial-quarantine.json
+            .wrangler/automation/editorial-validated-drafts.json
+            .wrangler/automation/portal-news.json
+            .wrangler/automation/portal-status.json
+            .wrangler/automation/video-candidates.json
+            .wrangler/automation/github-radar.json
+            .wrangler/automation/status-radar.json
+          key: portal-edition-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: portal-edition-v1-
+      - name: Prepare WebP encoder
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 update
+            sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 install -y --no-install-recommends ffmpeg
+          fi
+      - name: Prepare and validate edition
+        id: edition
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # 00 and 12 UTC include video and GitHub data.
+          scope=core
+          case "$(date -u +%H)" in 00|12) scope=all ;; esac
+          node tools/automate.mjs "$scope" --prepare-publication --confirm-groq-free --confirm-pixabay-free
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const r = JSON.parse(fs.readFileSync(".wrangler/automation/release-report-" + process.argv[1] + ".json"));
+            const digest = r.automatedEdition?.manifest?.digest;
+            if (/^[a-f0-9]{64}$/.test(digest ?? "")) fs.appendFileSync(process.env.GITHUB_OUTPUT, "directory=publication-" + digest + "\n");
+          ' "$scope"
+      - uses: actions/upload-artifact@v4
+        if: steps.edition.outputs.directory != ''
+        with:
+          name: validated-edition-${{ github.run_attempt }}
+          include-hidden-files: true
+          retention-days: 3
+          if-no-files-found: error
+          path: |
+            .wrangler/automation/validated-publication.json
+            .wrangler/automation/${{ steps.edition.outputs.directory }}/catalog.json
+            .wrangler/automation/${{ steps.edition.outputs.directory }}/manifest.json
+            .wrangler/automation/${{ steps.edition.outputs.directory }}/portal/*.webp
+  publish:
+    needs: prepare
+    if: ${{ vars.PORTAL_PUBLICATION_ACTIVATION == 'approved' && vars.PORTAL_PIXABAY_UNATTENDED == 'approved' && github.ref == 'refs/heads/master' && needs.prepare.outputs.directory != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: write
+    env:
+      PORTAL_ACTIVATION: ${{ vars.PORTAL_PUBLICATION_ACTIVATION }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: validated-edition-${{ github.run_attempt }}
+          path: .wrangler/automation
+      - name: Preflight, publish and verify
+        run: |
+          set -euo pipefail
+          git fetch origin master
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/master)"
+          node tools/publish-edition.mjs verify-baseline "$(git rev-parse HEAD)"
+          node tools/publish-edition.mjs apply
+          node tools/site.mjs --build
+          git add -- content/approved-news.json 'portal/news-*.webp'
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish validated editorial edition'
+          git push origin HEAD:refs/heads/master
+          node tools/publish-edition.mjs verify "$(git rev-parse HEAD)"
