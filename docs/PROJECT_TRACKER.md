@@ -22,6 +22,30 @@ Faz 2 eki. Yatay manşetler, doğrulama kurallı Son Dakika şeridi, tarih ve ö
 
 Sahip üretim yayınını onayladı. Yayın öncesi uzak `master` SHA'sı `4ea8bf9b7c733b32f59fbbb3933b42bbd69d16fb`. Bu SHA'ya bağlı başarılı Cloudflare build kimliği `96965125-e5fc-4d59-8c0f-ea9e6417073d`. Bunlar önceki sürüm için Git ve build geri dönüş referanslarıdır. Önceki Worker version UUID'si Cloudflare Deployments ekranından doğrulanır. Üretim denetimi, yeni Worker'ın sunduğu build kimliği ve commit değerini GitHub master ile karşılaştırır.
 
+- **PRODUCTION_VERIFIED** — [PR #1](https://github.com/erdoganelka/erdo/pull/1), özellik commit'i `f1b9c50ae1d27fa76e0724bfebf16139a5818759`, master merge SHA'sı `2bb822566b7ab676f0f258e152549588094d43d9`.
+- Cloudflare PR build'i `2972eb8b-1d30-429d-bd4d-dd634a77adb0` başarılı. GitHub kontrolünde doğrudan Preview URL'si olmadığı için gerçek yayın paketi yerelde doğrulandı.
+- Üretim build'i `9257e561-2de9-4b27-a37f-6f2d346a7de8` başarılı. Canlı HTML, aynı build kimliğini ve tam merge SHA'sını sundu. [Canlı portal](https://erdoganozdemir.com/) HTTP 200 döndü. Chrome masaüstü ve mobil kontrolleri, manşet, altı haber, haber detayı, TR/EN, açık/koyu tema ve eski URL'ler geçti. DEMO, yatay taşma ve konsol hatası görülmedi.
+- `/loopwords/` HTTP 200. Sorgusuz `/loopwords` 307 ile `/loopwords/` adresine gider. Aynı yayın öncesi test sorgusuyla `/loopwords?phase022=baseline` iki kontrolde de 404 döndü. Routing ayarları değiştirilmedi.
+- Yayını engelleyen sorun kalmadı. Worker version UUID'leri panel erişimi olmadan görülmedi. Sahip, **Workers & Pages → erdoganozdemir → Deployments** ekranında yeni üretim ve önceki rollback version UUID'lerini ilgili build'lerle eşleştirebilir. Sıradaki görev Faz 03 otomatik haber yayını. Henüz başlatılmadı.
+
+## Faz 02.3 · Yayın sonrası editoryal deneyim
+
+**LOCAL_PREVIEW_READY** · Sahibin talep ettiği editoryal ve görsel iyileştirmeler. Yerel önizleme [localhost:5104](http://localhost:5104/). Altı onaylı yayın kalıcı `/news/<slug>/` adreslerinde. Projeler `/projects/`, Teknoloji Radarı `/radar/` altında. Projeler sayfası LoopWords’ün halka açık, oturum açılmamış ekranını ve Gubisoft’un geliştirme durumunu gösterir.
+
+Erdogan Ozdemir markası ve üç yerel logo seçeneği [logo önizlemesinde](http://localhost:5104/brand-preview/) bulunur. Piksel E geçici olarak etkin. Son logo ve görsel yön kullanıcı onayı bekler. Kapsam yerel önizlemedir. Faz 02.2 canlı yayın referansı `2bb8225`; Faz 03 otomasyon yol haritası korunur.
+
+## Faz 02.4 · Zengin medya ve editoryal düzen
+
+**LOCAL_PREVIEW_READY** · [Yerel portal](http://localhost:5105/). Sahip onaylı Devre logosu ve favicon etkin. Ana sayfa kompakt hale getirildi. Radar kısayolları ve [Teknoloji TV](http://localhost:5105/videos/) açıldı. İlk katalog Google, NVIDIA ve Apple'ın üç resmî yayınıdır. Oynatıcı kullanıcı tıklamasına kadar yüklenmez.
+
+LoopWords öğrenme alanları, ayrı ayrı yayın durumu atanmadan listelenir. Oturum içi ekran görüntüsü olmadığından proje sayfasında yerel temsili illüstrasyon kullanılır. Gubisoft geliştirme aşamasında. Görsel lisansları, ücretsiz sağlayıcı kotaları ve Faz 03 kurulum adımları [otomasyon planında](PORTAL_AUTOMATION.md). Yayın, Groq ve zamanlanmış işler bu fazın kapsamı dışındadır.
+
+Üretim build'i ve Wrangler kuru çalıştırması geçti. Üç videonun resmî kanal ve gömme bilgisi YouTube oEmbed üzerinden doğrulandı. Chrome'da dış oynatıcı yalnız tıklamadan sonra yüklendi. Headless Chrome'da video akışının ilerlemesi ve kesin süreler doğrulanamadı. Video kartlarında resmî YouTube bağlantısı bulunur.
+
+## Faz 02.5 · Editoryal sürüm
+
+Faz 02.3 ve 02.4 görsel geliştirmesi **HUMAN_APPROVED / CLOSED**. Sahip Devre logosunu ve mevcut tasarımı onayladı. Yayın öncesi geri dönüş referansı master `2bb822566b7ab676f0f258e152549588094d43d9` ve Cloudflare build `9257e561-2de9-4b27-a37f-6f2d346a7de8`. Faz 03 henüz başlatılmadı.
+
 ## Tarihsel geçiş kayıtları · Görev 1.1
 
 | Faz | Durum | Sonuç |

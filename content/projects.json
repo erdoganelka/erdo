@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "projects": [
+    {
+      "id": "loopwords",
+      "name": "LoopWords",
+      "status": "live",
+      "url": "/loopwords/",
+      "description": {
+        "tr": "LoopWords, İngilizceyi etkileşimli alıştırmalarla öğrenmeye ve düzenli pratik yapmaya odaklanan bir platformdur.",
+        "en": "LoopWords is an interactive platform for learning English and building a regular practice routine."
+      },
+      "media": [
+        {
+          "mediaType": "editorial-illustration",
+          "imageUrl": "/portal/loopwords-illustration.svg",
+          "altText": {
+            "tr": "LoopWords için kelime, dinleme ve ilerleme simgelerinden oluşan temsili illüstrasyon",
+            "en": "Editorial LoopWords illustration with vocabulary, listening and progress symbols"
+          },
+          "credit": "Erdogan Ozdemir",
+          "sourceUrl": "https://erdoganozdemir.com/projects/",
+          "license": "Original editorial SVG · project use",
+          "licenseVerificationStatus": "first-party"
+        }
+      ],
+      "capabilities": [
+        {
+          "tr": "Kelime öğrenme",
+          "en": "Vocabulary learning"
+        },
+        {
+          "tr": "Yazma pratiği",
+          "en": "Writing practice"
+        },
+        {
+          "tr": "Dinleme ve dikte",
+          "en": "Listening and dictation"
+        },
+        {
+          "tr": "Konuşma pratiği",
+          "en": "Speaking practice"
+        },
+        {
+          "tr": "Dilbilgisi",
+          "en": "Grammar"
+        },
+        {
+          "tr": "Zamanlar",
+          "en": "Tenses"
+        },
+        {
+          "tr": "Eğitici oyunlar",
+          "en": "Educational games"
+        },
+        {
+          "tr": "Öğrenme ilerlemesi",
+          "en": "Learning progress"
+        }
+      ]
+    },
+    {
+      "id": "gubisoft",
+      "name": "Gubisoft",
+      "status": "development",
+      "description": {
+        "tr": "Gubisoft AI Content Studio, yapay zekâ destekli içerik geliştirme projesi.",
+        "en": "Gubisoft AI Content Studio is an AI-assisted content development project."
+      }
+    }
+  ]
+}

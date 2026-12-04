@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "videos": [
+    {
+      "id": "google-io-2025",
+      "provider": "youtube",
+      "publisher": "Google",
+      "channelUrl": "https://www.youtube.com/@Google",
+      "publishedAt": "2025-05-20",
+      "category": "ai",
+      "title": {
+        "tr": "Google I/O ’25 ana sunumu",
+        "en": "Google I/O '25 Keynote"
+      },
+      "sourceUrl": "https://www.youtube.com/watch?v=o8NiE3XMPrM",
+      "videoEmbedUrl": "https://www.youtube-nocookie.com/embed/o8NiE3XMPrM",
+      "license": "Publisher-enabled YouTube embedded playback only",
+      "licenseVerificationStatus": "verified",
+      "thumbnail": {
+        "mediaType": "editorial-illustration",
+        "imageUrl": "/portal/video-google.svg",
+        "altText": {
+          "tr": "Yörünge çizgileriyle Google I/O için temsili illüstrasyon",
+          "en": "Orbital editorial illustration for Google I/O"
+        },
+        "credit": "Erdogan Ozdemir",
+        "sourceUrl": "https://erdoganozdemir.com/videos/",
+        "license": "Original editorial SVG · project use",
+        "licenseVerificationStatus": "first-party"
+      }
+    },
+    {
+      "id": "nvidia-gtc-2025",
+      "provider": "youtube",
+      "publisher": "NVIDIA",
+      "channelUrl": "https://www.youtube.com/@NVIDIA",
+      "publishedAt": "2025-03-18",
+      "category": "ai",
+      "title": {
+        "tr": "NVIDIA GTC Mart 2025 ana sunumu",
+        "en": "GTC March 2025 Keynote with NVIDIA CEO Jensen Huang"
+      },
+      "sourceUrl": "https://www.youtube.com/watch?v=_waPvOwL9Z8",
+      "videoEmbedUrl": "https://www.youtube-nocookie.com/embed/_waPvOwL9Z8",
+      "license": "Publisher-enabled YouTube embedded playback only",
+      "licenseVerificationStatus": "verified",
+      "thumbnail": {
+        "mediaType": "editorial-illustration",
+        "imageUrl": "/portal/video-nvidia.svg",
+        "altText": {
+          "tr": "NVIDIA GTC için temsili işlemci illüstrasyonu",
+          "en": "Editorial processor illustration for NVIDIA GTC"
+        },
+        "credit": "Erdogan Ozdemir",
+        "sourceUrl": "https://erdoganozdemir.com/videos/",
+        "license": "Original editorial SVG · project use",
+        "licenseVerificationStatus": "first-party"
+      }
+    },
+    {
+      "id": "apple-wwdc-2024",
+      "provider": "youtube",
+      "publisher": "Apple",
+      "channelUrl": "https://www.youtube.com/@Apple",
+      "publishedAt": "2024-06-10",
+      "category": "cloud",
+      "title": {
+        "tr": "Apple WWDC 2024 ana sunumu",
+        "en": "WWDC 2024 — June 10 | Apple"
+      },
+      "sourceUrl": "https://www.youtube.com/watch?v=RXeOiIDNNek",
+      "videoEmbedUrl": "https://www.youtube-nocookie.com/embed/RXeOiIDNNek",
+      "license": "Publisher-enabled YouTube embedded playback only",
+      "licenseVerificationStatus": "verified",
+      "thumbnail": {
+        "mediaType": "editorial-illustration",
+        "imageUrl": "/portal/video-apple.svg",
+        "altText": {
+          "tr": "WWDC için temsili cihaz ve arayüz illüstrasyonu",
+          "en": "Editorial device and interface illustration for WWDC"
+        },
+        "credit": "Erdogan Ozdemir",
+        "sourceUrl": "https://erdoganozdemir.com/videos/",
+        "license": "Original editorial SVG · project use",
+        "licenseVerificationStatus": "first-party"
+      }
+    }
+  ]
+}

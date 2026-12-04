@@ -337,3 +337,5 @@ footer { border-top: 1px solid var(--border); padding: 2rem 2.5rem; display: fle
   .post-wrap { padding-left: 1.2rem; padding-right: 1.2rem; }
   .post-nav { grid-template-columns: 1fr; }
 }
+
+.nav-logo{display:inline-flex;align-items:center;gap:8px}.nav-logo img{display:block}

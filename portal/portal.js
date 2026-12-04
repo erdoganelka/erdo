@@ -1,15 +1,15 @@
+import { updateVideoLabels } from './media-player.js';
+
 const doc = document.documentElement;
 const themeButton = document.querySelector('#theme');
 const languageButton = document.querySelector('#language');
 const searchButton = document.querySelector('#open-search');
 const searchDialog = document.querySelector('#search-dialog');
-const storyDialog = document.querySelector('#story-dialog');
 const searchInput = document.querySelector('#search-input');
 const searchResults = document.querySelector('#search-results');
 const filters = Array.from(document.querySelectorAll('.filters button'));
 const cards = Array.from(document.querySelectorAll('.news-card'));
 const newsSort = document.querySelector('#news-sort');
-const stories = new Map(cards.map(card => [card.id.slice(6), card]));
 const localized = document.querySelectorAll('[data-tr][data-en]');
 const preferredTheme = matchMedia('(prefers-color-scheme: light)');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -32,11 +32,11 @@ function preference(key, value) {
 
 let language = preference('portal-language') === 'en' ? 'en' : 'tr';
 let category = 'all';
-let storyOpener;
 let activeHeadline = 0;
 let manuallyPaused = false;
 let hovering = false;
 let autoTimer;
+let programmaticTarget = null;
 
 function translate(tr, en) {
   return language === 'en' ? en : tr;
@@ -72,7 +72,8 @@ function updateHeadline(index) {
 
 function moveHeadline(index) {
   const target = Math.min(slides.length - 1, Math.max(0, index));
-  headlineTrack.scrollLeft = target * headlineTrack.clientWidth;
+  programmaticTarget = target;
+  headlineTrack.scrollTo({ left: target * headlineTrack.clientWidth, behavior: reducedMotion.matches ? "instant" : "smooth" });
   updateHeadline(target);
 }
 
@@ -116,7 +117,7 @@ headlines.addEventListener('focusin', scheduleHeadline);
 headlines.addEventListener('focusout', () => queueMicrotask(scheduleHeadline));
 document.addEventListener('visibilitychange', scheduleHeadline);
 reducedMotion.addEventListener('change', scheduleHeadline);
-headlineTrack.addEventListener('pointerdown', pauseHeadline);
+headlineTrack.addEventListener('pointerdown', () => { programmaticTarget = null; pauseHeadline(); });
 headlineTrack.addEventListener('wheel', event => {
   if (event.deltaX || event.shiftKey) pauseHeadline();
 }, { passive: true });
@@ -130,6 +131,10 @@ headlineTrack.addEventListener('keydown', event => {
 });
 headlineTrack.addEventListener('scroll', () => {
   const index = Math.min(slides.length - 1, Math.max(0, Math.round(headlineTrack.scrollLeft / headlineTrack.clientWidth)));
+  if (programmaticTarget !== null) {
+    if (index === programmaticTarget) programmaticTarget = null;
+    return;
+  }
   if (index !== activeHeadline) updateHeadline(index);
 }, { passive: true });
 newsSort.addEventListener('change', sortCards);
@@ -143,11 +148,12 @@ function setTheme(theme) {
 function setLanguage(value) {
   language = value;
   doc.lang = value;
+  updateVideoLabels(value);
   localized.forEach(element => { element.textContent = element.dataset[value]; });
   languageButton.textContent = translate('EN', 'TR');
   languageButton.lang = translate('en', 'tr');
   languageButton.setAttribute('aria-label', translate('Switch to English', 'Türkçeye geç'));
-  document.title = translate('Teknoloji Gündemi | Erdoğan Özdemir', 'Technology Briefing | Erdoğan Özdemir');
+  document.title = translate('Teknoloji Gündemi | Erdogan Ozdemir', 'Technology Briefing | Erdogan Ozdemir');
   searchButton.title = translate('Ara', 'Search');
   searchButton.setAttribute('aria-label', searchButton.title);
   themeButton.title = translate('Temayı değiştir', 'Toggle theme');
@@ -165,6 +171,7 @@ function setLanguage(value) {
     ['.footer-inner nav', 'Alt menü', 'Footer navigation']
   ];
   labels.forEach(([selector, tr, en]) => document.querySelector(selector).setAttribute('aria-label', translate(tr, en)));
+  document.querySelectorAll("[data-alt-tr]").forEach(image => { image.alt = image.dataset[value === "en" ? "altEn" : "altTr"]; });
   filterCards();
   scheduleHeadline();
 }
@@ -182,8 +189,7 @@ function updateSearch() {
   });
   const links = matches.map(card => {
     const anchor = document.createElement('a');
-    anchor.href = '#' + card.id;
-    anchor.dataset.story = card.id.slice(6);
+    anchor.href = card.querySelector("h3 a").href;
     anchor.textContent = card.querySelector('h3 span').textContent;
     return anchor;
   });
@@ -191,37 +197,6 @@ function updateSearch() {
   if (!links.length) searchResults.textContent = translate('Sonuç bulunamadı.', 'No results found.');
 }
 
-document.addEventListener('click', (event) => {
-  const trigger = event.target.closest('a[data-story]');
-  if (!trigger || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  const story = stories.get(trigger.dataset.story);
-  if (!story) return;
-  event.preventDefault();
-  storyOpener = searchDialog.open ? searchButton : trigger;
-  if (searchDialog.open) searchDialog.close();
-  const title = document.querySelector('#story-title');
-  const headline = story.querySelector('h3 span');
-  title.textContent = headline.textContent;
-  title.lang = headline.lang || language;
-  const summary = document.querySelector('#story-summary');
-  const storySummary = story.querySelector('.card-copy > p[data-tr]');
-  summary.textContent = storySummary?.textContent ?? '';
-  summary.hidden = !storySummary;
-  const publication = document.querySelector('#story-publication');
-  const source = story.querySelector('[data-story-source]');
-  const facts = story.querySelector('.security-facts');
-  publication.hidden = !source;
-  publication.replaceChildren();
-  if (source) {
-    const original = source.cloneNode(true);
-    original.textContent = translate('Kaynağı aç', 'Read the original') + ' · ' + source.textContent;
-    publication.append(original, story.querySelector('time').cloneNode(true));
-    if (facts) publication.append(facts.textContent);
-  }
-  storyDialog.showModal();
-});
-
-storyDialog.addEventListener('close', () => storyOpener?.focus());
 document.querySelectorAll('.close-dialog').forEach(button =>
   button.addEventListener('click', () => button.closest('dialog').close()));
 searchButton.addEventListener('click', () => {

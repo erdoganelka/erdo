@@ -19,7 +19,30 @@
         "tr": "LoopWords 4 Aralık 2026’da yayımlandı. Projeye resmi yayın adresinden ulaşabilirsiniz.",
         "en": "LoopWords launched on December 4, 2026. Visit the project at its official address."
       },
-      "reviewStatus": "approved"
+      "reviewStatus": "approved",
+      "slug": "loopwords-launch",
+      "body": {
+        "tr": [
+          "LoopWords’un herkese açık giriş ekranı, projenin kendi adresinde erişime açık. Uygulamaya erişim ve kayıt işlemleri bu adres üzerinden başlatılıyor."
+        ],
+        "en": [
+          "LoopWords’ public sign-in screen is available at the project’s own address. Access and registration start there."
+        ]
+      },
+      "media": [
+        {
+          "mediaType": "editorial-illustration",
+          "imageUrl": "/portal/loopwords-illustration.svg",
+          "altText": {
+            "tr": "LoopWords için kelime, dinleme ve ilerleme simgelerinden oluşan temsili illüstrasyon",
+            "en": "Editorial LoopWords illustration with vocabulary, listening and progress symbols"
+          },
+          "credit": "Erdogan Ozdemir",
+          "sourceUrl": "https://erdoganozdemir.com/projects/",
+          "license": "Original editorial SVG · project use",
+          "licenseVerificationStatus": "first-party"
+        }
+      ]
     },
     {
       "id": "945434b71ed25cba",
@@ -38,7 +61,32 @@
         "tr": "OpenAI, model davranışını değerlendirmek için statik testleri, kullanım sırasında izlemeyi ve sınırları zorlayan denetimleri nasıl bir araya getirdiğini anlatıyor.",
         "en": "OpenAI explains how it combines static evaluations, monitoring during deployment and adversarial audits to assess model behavior."
       },
-      "reviewStatus": "approved"
+      "reviewStatus": "approved",
+      "slug": "openai-model-alignment",
+      "body": {
+        "tr": [
+          "OpenAI bu yöntemlerin farklı sorulara yanıt verdiğini belirtiyor. Tekrarlanabilir testler zaman içindeki değişimleri izlemek için kullanılırken, üretim gözlemleri ve kontrollü denetimler başka davranış örüntülerini ortaya çıkarabiliyor."
+        ],
+        "en": [
+          "OpenAI describes the methods as complementary. Repeatable evaluations track changes over time, while deployment observations and controlled audits can expose other behavior patterns."
+        ]
+      },
+      "media": [
+        {
+          "mediaType": "editorial-illustration",
+          "imageUrl": "/portal/hero.jpg",
+          "thumbnail": "/portal/hero-small.jpg",
+          "altText": {
+            "tr": "Mor ve mavi ışıkla aydınlatılmış bir işlemcinin temsili görseli",
+            "en": "Editorial illustration of a processor lit in purple and blue"
+          },
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/",
+          "license": "Original project asset · editorial display",
+          "licenseVerificationStatus": "first-party",
+          "width": 1180
+        }
+      ]
     },
     {
       "id": "385ff0ab5a78d155",
@@ -57,7 +105,32 @@
         "tr": "Microsoft’un Aralık derlemesi, güvenlik sinyallerinin incelenmesini ve Defender, Intune ve Entra’daki yeni kabiliyetleri ele alıyor.",
         "en": "Microsoft’s December roundup covers security investigations and new capabilities across Defender, Intune and Entra."
       },
-      "reviewStatus": "approved"
+      "reviewStatus": "approved",
+      "slug": "microsoft-security-december-2026",
+      "body": {
+        "tr": [
+          "Derleme; uyarıların incelenmesi, uç nokta bulgularının ilkelere yansıtılması ve yapay zekâ ajanlarının erişimlerinin yönetilmesi gibi farklı güvenlik iş akışlarını ele alıyor. Microsoft, desteklenen senaryoları yazının ilgili ürün bölümlerinde açıklıyor."
+        ],
+        "en": [
+          "The roundup covers workflows such as investigating alerts, turning endpoint findings into policy and governing AI agent access. The relevant sections describe the supported scenarios."
+        ]
+      },
+      "media": [
+        {
+          "mediaType": "editorial-illustration",
+          "imageUrl": "/portal/security.jpg",
+          "thumbnail": "/portal/security-small.jpg",
+          "altText": {
+            "tr": "Yeşil tonlu ağ güvenliği ekranının temsili görseli",
+            "en": "Editorial illustration of a green network security display"
+          },
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/",
+          "license": "Original project asset · editorial display",
+          "licenseVerificationStatus": "first-party",
+          "width": 600
+        }
+      ]
     },
     {
       "id": "b2a9f69be3ab9fb0",
@@ -76,7 +149,32 @@
         "tr": "AWS, re:Invent’ta yazılım tedarik zinciri, uyumluluk kanıtları ve yapay zekâ hizmetlerinin korunmasına yönelik duyurularını özetliyor.",
         "en": "AWS recaps re:Invent security announcements covering software supply chains, compliance evidence and protection for AI services."
       },
-      "reviewStatus": "approved"
+      "reviewStatus": "approved",
+      "slug": "aws-reinvent-security-tools",
+      "body": {
+        "tr": [
+          "AWS yazısında yazılım yaşam döngüsünü, uyumluluk kanıtlarını ve ajan güvenliğini ayrı başlıklarda ele alıyor. Okurlar her ürünün kullanılabilirlik durumunu kaynak duyuruda kontrol edebilir."
+        ],
+        "en": [
+          "AWS organizes the announcements around the software lifecycle, compliance evidence and agent security. Availability details are listed in the source announcement."
+        ]
+      },
+      "media": [
+        {
+          "mediaType": "editorial-illustration",
+          "imageUrl": "/portal/cloud.jpg",
+          "thumbnail": "/portal/cloud-small.jpg",
+          "altText": {
+            "tr": "Mavi ışıklı veri merkezi koridoru temsili görseli",
+            "en": "Editorial illustration of a blue-lit data center aisle"
+          },
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/",
+          "license": "Original project asset · editorial display",
+          "licenseVerificationStatus": "first-party",
+          "width": 600
+        }
+      ]
     },
     {
       "id": "0f341b9a40a31001",
@@ -95,7 +193,30 @@
         "tr": "Sürüm notları, geçici dosya oluşturmak için mkstemp() işlevini ve alt süreçlerde zaman aşımını denetlemek için subprocess.timedOut özelliğini içeriyor.",
         "en": "The release notes include mkstemp() for creating temporary files and subprocess.timedOut for checking whether a child process timed out."
       },
-      "reviewStatus": "approved"
+      "reviewStatus": "approved",
+      "slug": "nodejs-26-14-lithium",
+      "body": {
+        "tr": [
+          "Bu yayın, Node.js’in 26.x LTS serisine ait. Proje deposundaki sürüm notları öne çıkan değişiklikleri, ilgili geliştirme kayıtlarını ve dağıtım dosyalarını bir arada sunuyor."
+        ],
+        "en": [
+          "This release belongs to the Node.js 26.x LTS line. The release page brings together the notable changes, associated development records and distribution files."
+        ]
+      },
+      "media": [
+        {
+          "mediaType": "editorial-illustration",
+          "imageUrl": "/portal/article-node-lts.svg",
+          "altText": {
+            "tr": "Node.js sürümü için temsili kod ve çalışma zamanı illüstrasyonu",
+            "en": "Editorial code and runtime illustration for the Node.js release"
+          },
+          "credit": "Erdogan Ozdemir",
+          "sourceUrl": "https://erdoganozdemir.com/news/nodejs-26-14-lithium/",
+          "license": "Original editorial SVG · project use",
+          "licenseVerificationStatus": "first-party"
+        }
+      ]
     },
     {
       "id": "67082b5da79db574",
@@ -114,7 +235,16 @@
         "tr": "AWS Architecture Blog, Country Road Group’un eski entegrasyon altyapısını buluta taşıma yaklaşımını ve paylaştığı açık kaynak AWS CDK kütüphanesini anlatıyor.",
         "en": "The AWS Architecture Blog explains Country Road Group’s migration from legacy integration middleware and the open-source AWS CDK library shared with the post."
       },
-      "reviewStatus": "approved"
+      "reviewStatus": "approved",
+      "slug": "country-road-group-aws-integration",
+      "body": {
+        "tr": [
+          "Yazı, eski ara katmanın yerine AWS servisleriyle kurulan entegrasyon düzenini Country Road Group örneği üzerinden inceliyor. Ekip, örnekte kullanılan kalıpları kodla uygulamaya yardımcı olan bir CDK kütüphanesi de yayımladı."
+        ],
+        "en": [
+          "The write-up uses Country Road Group’s migration to explain how it replaced legacy middleware with AWS services. The team also shared a CDK library for applying the integration patterns in code."
+        ]
+      }
     }
   ]
 }
