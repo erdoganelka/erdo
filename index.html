@@ -22,7 +22,7 @@
       <nav class="site-nav" aria-label="Ana menü">
         <a class="current" href="/" aria-current="page" data-tr="Gündem" data-en="News">Gündem</a>
         <a href="/blog/" data-tr="Rehberler" data-en="Guides">Rehberler</a>
-        <a href="#projects" data-tr="Projeler" data-en="Projects">Projeler</a>
+        <a href="/projects/" data-tr="Projeler" data-en="Projects">Projeler</a>
         <a href="/about.html" data-tr="Hakkımda" data-en="About">Hakkımda</a>
       </nav>
       <div class="actions">
@@ -45,8 +45,9 @@
       <p data-tr="Yapay zekâdan altyapıya, teknolojinin öne çıkan başlıkları." data-en="From AI to infrastructure, the stories shaping technology.">Yapay zekâdan altyapıya, teknolojinin öne çıkan başlıkları.</p>
     </section>
     <section class="lead" aria-label="Öne çıkan haberler"><!-- featured --><!-- brief --></section>
+    <!-- radar-strip -->
     <section id="latest" class="news-section" aria-labelledby="latest-title">
-      <div class="section-heading"><div><span class="eyebrow" data-tr="HABER AKIŞI" data-en="NEWS FEED">HABER AKIŞI</span><h2 id="latest-title" data-tr="Son Haberler" data-en="Latest Stories">Son Haberler</h2></div><a class="demo-note" href="#status" data-tr="Sistem durumu" data-en="System status">Sistem durumu</a></div>
+      <div class="section-heading"><div><span class="eyebrow" data-tr="HABER AKIŞI" data-en="NEWS FEED">HABER AKIŞI</span><h2 id="latest-title" data-tr="Son Haberler" data-en="Latest Stories">Son Haberler</h2></div><a class="radar-jump" href="/radar/#status" data-tr="Sistem durumu" data-en="System status">Sistem durumu</a></div>
       <label class="news-sort"><span data-tr="Sırala" data-en="Sort by">Sırala</span>
         <select id="news-sort">
           <option value="date" data-tr="En yeni" data-en="Newest">En yeni</option>
@@ -58,20 +59,9 @@
       <p id="no-results" class="empty" hidden data-tr="Sonuç bulunamadı." data-en="No results found.">Sonuç bulunamadı.</p>
       <div class="news-grid"><!-- cards --></div>
     </section>
-    <section id="status" class="news-section" aria-labelledby="status-title">
-      <div class="section-heading"><h2 id="status-title" data-tr="Sistem Durumu" data-en="System Status">Sistem Durumu</h2></div>
-      <p class="status-note" data-tr="Resmî sağlayıcı kayıtları · Periyodik kontrol etkin değil" data-en="Official provider snapshots · Scheduled checks are disabled">Resmî sağlayıcı kayıtları · Periyodik kontrol etkin değil</p>
-      <div class="status-grid"><!-- status --></div>
-    </section>
-    <section id="projects" class="projects" aria-labelledby="project-title">
-      <div class="section-heading"><div><span class="eyebrow" data-tr="GELİŞTİRME" data-en="DEVELOPMENT">GELİŞTİRME</span><h2 id="project-title" data-tr="Projeler" data-en="Projects">Projeler</h2></div></div>
-      <div class="project-grid">
-        <article class="project"><span class="project-mark" aria-hidden="true">L</span><h3>LoopWords</h3><a href="https://erdoganozdemir.com/loopwords/"><code>/loopwords/</code></a></article>
-        <article class="project"><span class="project-mark" aria-hidden="true">G</span><h3>Gubisoft AI Content Studio</h3><p data-tr="Yapay zekâ destekli içerik geliştirme projesi." data-en="An AI-assisted content creation project.">Yapay zekâ destekli içerik geliştirme projesi.</p></article>
-      </div>
-    </section>
-  </main>
-  <footer><div class="wrap footer-inner"><a class="brand" href="/">erdoğan<span class="accent">.</span>özdemir</a><nav aria-label="Alt menü"><a href="/blog/" data-tr="Arşiv" data-en="Archive">Arşiv</a><a href="/about.html" data-tr="Hakkımda" data-en="About">Hakkımda</a><a href="/contact.html" data-tr="İletişim" data-en="Contact">İletişim</a></nav></div></footer>
+    <!-- video-strip -->
+    </main>
+  <footer><div class="wrap footer-inner"><a class="brand" href="/">Erdogan Ozdemir</a><nav aria-label="Alt menü"><a href="/about.html" data-tr="Hakkımda" data-en="About">Hakkımda</a><a href="/contact.html" data-tr="İletişim" data-en="Contact">İletişim</a></nav></div></footer>
   <dialog id="search-dialog" aria-labelledby="search-title">
     <form id="search-form">
       <div class="dialog-heading"><h2 id="search-title" data-tr="Haberlerde ara" data-en="Search stories">Haberlerde ara</h2><button type="button" class="icon-button close-dialog" aria-label="Kapat">×</button></div>
@@ -80,10 +70,5 @@
       <div class="search-results" id="search-results" aria-live="polite"></div>
     </form>
   </dialog>
-  <dialog id="story-dialog" aria-labelledby="story-title">
-    <div class="dialog-heading"><button type="button" class="icon-button close-dialog" aria-label="Kapat">×</button></div>
-    <h2 id="story-title"></h2><p id="story-summary"></p>
-    <p id="story-publication" class="publication" hidden></p>
-  </dialog>
-</body>
+  </body>
 </html>
