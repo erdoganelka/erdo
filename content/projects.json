@@ -12,15 +12,15 @@
       },
       "media": [
         {
-          "mediaType": "editorial-illustration",
-          "imageUrl": "/portal/loopwords-illustration.svg",
+          "mediaType": "project-logo",
+          "imageUrl": "/portal/loopwords-logo2.png",
           "altText": {
-            "tr": "LoopWords için kelime, dinleme ve ilerleme simgelerinden oluşan temsili illüstrasyon",
-            "en": "Editorial LoopWords illustration with vocabulary, listening and progress symbols"
+            "tr": "LoopWords Logo2 marka görseli",
+            "en": "LoopWords Logo2 brand artwork"
           },
-          "credit": "Erdogan Ozdemir",
-          "sourceUrl": "https://erdoganozdemir.com/projects/",
-          "license": "Original editorial SVG · project use",
+          "credit": "LoopWords / Erdogan Ozdemir",
+          "sourceUrl": "https://erdoganozdemir.com/loopwords/",
+          "license": "First-party brand artwork / owner-authorized portal display",
           "licenseVerificationStatus": "first-party"
         }
       ],

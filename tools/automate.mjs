@@ -1,0 +1,125 @@
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { fileURLToPath } from 'node:url';
+import { draftBatch } from './draft-news.mjs';
+import { mediaSelection } from './automation/media-selection.mjs';
+import { githubRadar, statusRadar, videoRadar } from './automation/radars.mjs';
+import { canonicalUrl, fingerprint, readJson, repo, save, state } from './automation/state.mjs';
+import { publicationPlan } from './automation/publication.mjs';
+
+const started=performance.now();
+const args=new Set(process.argv.slice(2));
+const scope=process.argv[2]??'all';
+if (!['all','news','news-videos','security','system','github','videos'].includes(scope)) throw Error('Unsupported automation scope.');
+const full=scope==='all';
+const collectsNews=full||['news','news-videos','security'].includes(scope);
+const run=promisify(execFile);
+const baseline=await readJson(repo,'content/approved-news.json');
+const approvedVideos=await readJson(repo,'content/videos.json');
+const approvedStatus=await readJson(repo,'content/status-snapshot.json');
+const releaseFingerprint=fingerprint([baseline,approvedVideos,approvedStatus]);
+const initial=await readJson(state,'release-report-'+scope+'.json',{});
+const offline=args.has('--reuse-collection');
+const tasks={};
+const summary={scope,mode:'review-only',sources:{},providerFailures:[],productionBuild:'not-run'};
+const result=await readJson(state,'portal-news.json',{articles:[]});
+
+async function collector(file, options=[]) {
+  try {
+    const response=await run(process.execPath,[file,...options],{
+      cwd:fileURLToPath(repo),env:{...process.env,PORTAL_AUTOMATION_STATE:fileURLToPath(state)},
+      timeout:45000, maxBuffer:300000
+    });
+    const states=response.stdout.trim().split(/\r?\n/).filter(line=>/^[a-zA-Z0-9 ._/-]+: [a-zA-Z0-9 ()-]+$/.test(line));
+    return {ok:true,states};
+  }catch{return {ok:false,states:['Collector failed; existing archive preserved']};}
+}
+
+if (!offline) {
+  if(collectsNews){
+    tasks.news=args.has('--reuse-news')?Promise.resolve({ok:result.articles.length>0,states:[]}):
+      collector('tools/collect-news.mjs',[full?'all':scope==='security'?'security':'general']);
+  }
+  if(full||scope==='system')tasks.status=collector('tools/collect-status.mjs').then(async result=>({ ...result,providers:await statusRadar() }));
+  if(full||scope==='github')tasks.github=githubRadar().then(data=>({ok:data.results.some(item=>item.state!=='unavailable'),repositories:data.results}));
+  if(full||scope==='videos'||scope==='news-videos')tasks.videos=videoRadar({youtube:args.has('--confirm-youtube-free')}).then(data=>({
+    ok:data.results.some(item=>item.state==='ok'),approved:data.approved,candidates:data.newCandidates,channels:data.results
+  }));
+  for(const [key,task] of Object.entries(tasks)) task.catch(()=>{});
+  for(const [key,task] of Object.entries(tasks)){
+    try{const value=await task;summary.sources[key]=value;if(!value.ok)summary.providerFailures.push(key);}
+    catch{summary.providerFailures.push(key);summary.sources[key]={ok:false};}
+  }
+}
+const raw=await readJson(state,'portal-news.json',{articles:[]});
+if (collectsNews && !offline && raw.articles.length) {
+  const groups = {
+    security: raw.articles.filter(item => item.category === 'security'),
+    ai: raw.articles.filter(item => item.category === 'ai'),
+    cloud: raw.articles.filter(item => ['cloud','guides'].includes(item.category))
+  };
+  await save('editorial-radar.json', {asOf:raw.collectedAt, reviewStatus:'pending-review',groups});
+  summary.editorialRadar=Object.fromEntries(Object.entries(groups).map(([name,records])=>[name,records.length]));
+}
+const published=new Set(baseline.articles.map(item=>canonicalUrl(item.sourceUrl)));
+const publishedIds=new Set(baseline.articles.map(item=>item.id));
+const cves=new Set(baseline.articles.flatMap(item=>item.cve?[item.cve]:[]));
+const available=raw.articles.filter(item=>!publishedIds.has(item.id)&&!published.has(canonicalUrl(item.sourceUrl))&&!cves.has(item.cve));
+const cached=await readJson(state,'editorial-drafts.json',{records:[]});
+const fixture=args.has('--fixture');
+const confirmedFree=args.has('--confirm-groq-free');
+const mode=fixture?'fixture':confirmedFree&&process.env.GROQ_API_KEY?'groq-draft':'disabled';
+const byId=new Map(cached.records.map(item=>[item.id,item]));
+const digestFor=item=>fingerprint([mode,item.sourceUrl,item.publishedAt,item.title.en,item.evidence,item.cve,item.severity,item.exploited]);
+summary.editorial={mode,sourceRecords:raw.articles.length,unpublished:available.length,attempted:0,drafts:0,requests:0};
+if (confirmedFree && !fixture && !process.env.GROQ_API_KEY) summary.editorial.blocker='GROQ_API_KEY is not configured';
+if (args.has('--confirm-pexels-free') && !process.env.PEXELS_API_KEY) summary.media={pexels:'missing-key',requests:0};
+if (args.has('--confirm-youtube-free') && !process.env.YOUTUBE_DATA_API_KEY) summary.youtubeMetadata='missing-key';
+if (collectsNews && mode!=='disabled' && !offline) {
+  const candidates=available.filter(item=>(scope!=='security'||item.category==='security')&&
+    (!['news','news-videos'].includes(scope)||item.category!=='security')&&(fixture||item.evidence)&&
+    byId.get(item.id)?.fingerprint!==digestFor(item)).slice(0,3);
+  if(candidates.length){
+    summary.editorial.attempted=candidates.length;
+    try{
+      if(!fixture)summary.editorial.requests=1;
+      const drafts=await draftBatch(candidates,{fixture,confirmedFree,key:process.env.GROQ_API_KEY,
+        onUsage:tokens=>{summary.editorial.totalTokens=tokens;}});
+      const media=await mediaSelection(candidates,baseline.articles,args.has('--confirm-pexels-free'));
+      summary.media={selected:media.selected.length,pexels:media.pexels,
+        requests:media.requests,matches:media.matches,failures:media.failures};
+      for(const [i,item] of candidates.entries()){
+        const draft=drafts.find(entry=>entry.id===item.id);
+        const asset=media.selected[i];
+        const {reviewCandidate,...display}=asset;
+        const {evidence,...facts}=item;
+        const saved={
+          fingerprint:digestFor(item),origin:mode,reviewStatus:'pending-review',id:item.id,
+          sourceFacts:{...facts,evidence},
+          article:{...facts,origin:mode,reviewStatus:'pending-review',slug:'source-'+item.id,
+            title:{tr:draft.titleTr,en:item.title.en},summary:{tr:draft.summaryTr,en:draft.summaryEn},
+            body:{tr:draft.bodyTr,en:draft.bodyEn},media:[display]},
+          reviewCandidate:reviewCandidate??null
+        };
+        byId.set(item.id,saved);
+      }
+      summary.editorial.drafts=drafts.length;
+      await save('editorial-drafts.json',{records:[...byId.values()].slice(-90)});
+    }catch(error){summary.editorial.failed=true;summary.providerFailures.push('editorial');}
+  }
+}
+
+const {approved,...proposal}=publicationPlan(baseline,[...byId.values()],initial.publication?.fingerprint);
+summary.publication={approvedBaseline:baseline.articles.length,...proposal,fixturesEligible:0,writeProduction:false};
+if (proposal.change==='review-required') await save('publication-proposal.json',{
+  base: releaseFingerprint, digest: proposal.fingerprint, records: approved
+});
+if(full||args.has('--build')){
+  await run(process.execPath,['tools/site.mjs','--build'],{cwd:fileURLToPath(repo),timeout:30000,maxBuffer:200000});
+  summary.productionBuild='pass';
+}
+const beforeWrite=fingerprint(await Promise.all(['approved-news.json','videos.json','status-snapshot.json'].map(path=>readJson(repo,'content/'+path))));
+if(beforeWrite!==releaseFingerprint)throw Error('Production content changed during dry run.');
+summary.elapsedMs=Math.round(performance.now()-started);
+await save('release-report-'+scope+'.json',summary);
+console.log(JSON.stringify(summary,null,2));

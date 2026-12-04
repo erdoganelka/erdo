@@ -1,0 +1,108 @@
+name: Phase 03 editorial dry run
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Collection scope
+        type: choice
+        options: [all, news, news-videos, security, system, github, videos]
+        default: all
+      editorial:
+        description: Editorial mode
+        type: choice
+        options: [fixture, disabled, verified-groq-free]
+        default: fixture
+      pexels_free:
+        description: Optional Pexels with confirmed free conditions
+        type: boolean
+        default: false
+      youtube_free:
+        description: Optional official video metadata with confirmed free project quota
+        type: boolean
+        default: false
+
+concurrency:
+  group: portal-editorial-dry-run
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  dry-run:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - uses: actions/cache@v4
+        with:
+          path: |
+            .wrangler/automation/portal-news.json
+            .wrangler/automation/portal-status.json
+            .wrangler/automation/status-radar.json
+            .wrangler/automation/github-radar.json
+            .wrangler/automation/video-candidates.json
+            .wrangler/automation/editorial-drafts.json
+          key: portal-editorial-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: portal-editorial-v1-
+      - name: Collect and validate review artifacts
+        env:
+          SCOPE: ${{ inputs.scope }}
+          EDITORIAL_MODE: ${{ inputs.editorial }}
+          PEXELS_FREE: ${{ inputs.pexels_free }}
+          YOUTUBE_FREE: ${{ inputs.youtube_free }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          YOUTUBE_DATA_API_KEY: ${{ secrets.YOUTUBE_DATA_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          flags=()
+          case "$EDITORIAL_MODE" in
+            fixture) flags+=(--fixture) ;;
+            verified-groq-free) flags+=(--confirm-groq-free) ;;
+          esac
+          if [[ "$PEXELS_FREE" == true ]]; then flags+=(--confirm-pexels-free); fi
+          if [[ "$YOUTUBE_FREE" == true ]]; then flags+=(--confirm-youtube-free); fi
+          node tools/automate.mjs "$SCOPE" "${flags[@]}"
+      - name: Summarize result
+        if: always()
+        env:
+          SCOPE: ${{ inputs.scope }}
+        shell: bash
+        run: |
+          report=".wrangler/automation/release-report-$SCOPE.json"
+          {
+            echo "### Editorial review dry run"
+            if [[ -f "$report" ]]; then
+              echo '~~~json'
+              cat "$report"
+              echo '~~~'
+            else
+              echo 'No report was produced. Prior cached data remains the recovery source.'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portal-review-${{ github.run_id }}
+          path: |
+            .wrangler/automation/release-report-*.json
+            .wrangler/automation/publication-proposal.json
+            .wrangler/automation/editorial-drafts.json
+            .wrangler/automation/video-candidates.json
+            .wrangler/automation/github-radar.json
+            .wrangler/automation/status-radar.json
+            .wrangler/automation/portal-news.json
+            .wrangler/automation/portal-status.json
+            .wrangler/automation/editorial-radar.json
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 3

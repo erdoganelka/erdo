@@ -39,7 +39,7 @@ function approvedNews(root) {
   const urls = new Set();
   const cves = new Set();
   for (const story of articles) {
-    if (story.status !== 'source-verified' || story.reviewStatus !== 'approved' ||
+    if (story.origin === 'fixture' || story.status !== 'source-verified' || story.reviewStatus !== 'approved' ||
         typeof story.id !== 'string' || !/^[a-z0-9-]+$/.test(story.id) ||
         !Object.hasOwn(marks, story.category) || !safeUrl(story.sourceUrl) ||
         !Number.isFinite(Date.parse(story.publishedAt)) ||
@@ -395,4 +395,31 @@ export function renderPages(root, useLocalStatus = false) {
     ['/videos/index.html', videosPage(officialVideos(root))],
     ...stories.map(story => [articleUrl(story) + 'index.html', articlePage(story, stories)])
   ]);
+}
+
+export function renderReviewPages(root, drafts, editorialIndex = false) {
+  const published = approvedNews(root);
+  const candidates = drafts.filter(item => /^[a-z0-9-]+$/.test(item.article?.slug ?? ''));
+  const pages = new Map(candidates
+    .map(item => {
+      const article = item.article;
+      const path = '/_automation/news/' + article.slug + '/';
+      const html = articlePage(article, published)
+        .replace('<main id="main" class="wrap editorial-page">',
+          '<main id="main" class="wrap editorial-page"><p class="status-note">LOCAL REVIEW ONLY · ' +
+          (item.origin === 'fixture' ? 'TEST FIXTURE · YAYIMLANAMAZ' : 'EDITORIAL REVIEW PENDING') + '</p>');
+      return [path, html];
+    }));
+  if (editorialIndex) {
+    const path = '/_automation/';
+    const videos = officialVideos(root, 'content/video-review.json');
+    const news = candidates.length
+      ? '<ul>' + candidates.map(({ article }) => '<li><a href="/_automation/news/' + article.slug + '/">' +
+        copy(article.title.tr, article.title.en) + '</a></li>').join('') + '</ul>'
+      : '<p>' + copy('Groq haber adayı yok.', 'No Groq news candidates.') + '</p>';
+    pages.set(path, page(path, ['Editoryal inceleme', 'Editorial review'], 'Local editorial review',
+      '<section class="page-intro"><h1>' + copy('Yerel editoryal inceleme', 'Local editorial review') +
+      '</h1>' + news + '</section><div class="video-grid">' + videos.map(videoCard).join('') + '</div>'));
+  }
+  return pages;
 }

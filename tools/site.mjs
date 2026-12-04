@@ -1,8 +1,8 @@
 import { createServer } from 'node:http';
-import { copyFileSync, lstatSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { extname, join, relative, sep, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { brandLegacyPage, renderPages } from './render-portal.mjs';
+import { brandLegacyPage, renderPages, renderReviewPages } from './render-portal.mjs';
 
 const root = new URL('../', import.meta.url);
 const output = new URL('.cloudflare-assets/', root);
@@ -12,7 +12,7 @@ const articles = readdirSync(new URL('blog/', root), { withFileTypes: true })
 const portalAssets = ['portal.css', 'portal.js', 'contact.js', 'media-player.js', 'icon.svg',
   ...['ai', 'security', 'cloud', 'oss', 'guides', 'projects'].map(category => 'category-' + category + '.svg'),
   ...['hero', 'security', 'cloud'].flatMap(name => [name + '.jpg', name + '-small.jpg']),
-  'video-google.svg', 'video-nvidia.svg', 'video-apple.svg', 'loopwords-illustration.svg', 'article-node-lts.svg']
+  'video-google.svg', 'video-nvidia.svg', 'video-apple.svg', 'loopwords-illustration.svg', 'loopwords-logo2.png', 'article-node-lts.svg']
   .map(file => '/portal/' + file);
 const shipping = process.argv.includes('--build');
 const pages = renderPages(root, !shipping && (process.argv.includes('--live-status') || process.argv.includes('--real-news')));
@@ -74,6 +74,13 @@ if (shipping) {
   ];
   writeFileSync(new URL('_redirects', output), rules.join('\n') + '\n');
 } else {
+  const draftFile = new URL('.wrangler/automation/editorial-drafts.json', root);
+  const drafts = (process.argv.includes('--automation-preview') || process.argv.includes('--editorial-review')) && existsSync(draftFile)
+    ? JSON.parse(readFileSync(draftFile, 'utf8')).records : [];
+  const reviews = process.argv.includes('--editorial-review')
+    ? renderReviewPages(root, drafts.filter(item => item.origin === 'groq-draft'), true)
+    : process.argv.includes('--automation-preview') ? renderReviewPages(root, drafts)
+    : new Map();
   const contentTypes = {
     '.html': 'text/html; charset=utf-8',
     '.css': 'text/css; charset=utf-8',
@@ -97,13 +104,14 @@ if (shipping) {
     }
 
     const file = rewrites.get(url.pathname) ?? url.pathname;
-    if (!files.includes(file)) {
+    if (!files.includes(file) && !reviews.has(file)) {
       response.writeHead(404).end('Not found');
       return;
     }
 
     const source = new URL(file.slice(1), root);
-    const rendered = pages.has(file) ? Buffer.from(pages.get(file)) : null;
+    const generated = pages.get(file) ?? reviews.get(file);
+    const rendered = generated ? Buffer.from(generated) : null;
     response.writeHead(200, {
       'Content-Type': rendered ? 'text/html; charset=utf-8' : contentTypes[extname(file)],
       'Content-Length': rendered ? rendered.length : statSync(source).size,

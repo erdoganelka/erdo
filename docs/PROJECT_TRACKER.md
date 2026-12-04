@@ -46,6 +46,20 @@ LoopWords öğrenme alanları, ayrı ayrı yayın durumu atanmadan listelenir. O
 
 Faz 02.3 ve 02.4 görsel geliştirmesi **HUMAN_APPROVED / CLOSED**. Sahip Devre logosunu ve mevcut tasarımı onayladı. Yayın öncesi geri dönüş referansı master `2bb822566b7ab676f0f258e152549588094d43d9` ve Cloudflare build `9257e561-2de9-4b27-a37f-6f2d346a7de8`. Faz 03 henüz başlatılmadı.
 
+**PRODUCTION_VERIFIED · 5 Aralık 2026 (Dubai)**. [PR #2](https://github.com/erdoganelka/erdo/pull/2) özellik SHA'sı `7d5dd2393026fe9529e2676c38d0488c630da813`, merge SHA'sı `5b43c8a8ffd680b65415e7f7e519fc3d55aebfa6`. PR build'i `a128f17a-bf0f-4c4d-8b92-7c7de377a623` başarılı. Üretim build'i `b17d3e47-4e44-4582-b40e-1720c3df87aa` başarılı. [Canlı HTML](https://erdoganozdemir.com/), aynı merge SHA ve build kimliğini sundu.
+
+Chrome’da Devre logosu ve favicon dosyası, altı iç makale, üç video kartı, tıklamayla YouTube oynatıcısının yüklenmesi, Projeler, Radar, TR/EN, aydınlık/koyu tema, carousel, mobil yerleşim ve eski adresler doğrulandı. `/loopwords/` HTTP 200. Video akışının ilerlemesi headless Chrome’da doğrulanmadı. Worker version UUID’leri panel erişimi olmadan doğrulanmadı. Geri dönüş gerektiğinde **Workers & Pages → erdoganozdemir → Deployments** bölümünden yukarıdaki önceki build ile eşleşen Worker sürümü seçilir.
+
+## Faz 03 · Otomasyon
+
+**AUTOMATION_READY_LOCAL**. Dal `phase-03/automation`, üretim tabanı `5b43c8a8ffd680b65415e7f7e519fc3d55aebfa6`. Önceki üretim belgeleri korundu. Faz 02.5 görsel kapsamı kapalıdır.
+
+İlk tam çalıştırma 33 ham haber ve 12 video adayı üretti. Odaklı GitHub Security Advisories ve NVIDIA yeniden doğrulamasıyla toplam 36 ham haber ve 16 video adayına ulaşıldı. Üç GitHub deposu, altı servis kaynağı ve mevcut üç onaylı video korunuyor. Apple Newsroom ve MSRC uçları beklenen RSS biçimini vermedi. AWS, Azure ve Microsoft 365/Teams için genel sağlık durumu çıkarılmadı.
+
+Üç izolasyon taslağı, üç yerel medya seçimi, sıfır Groq/Pexels/YouTube Data API çağrısı. Kaynak hata simülasyonunda arşiv aynı kaldı. Değişikliksiz çalıştırma yayın önerisi üretmedi. Üretim build'i altı mevcut kaydı korudu. [Yerel önizleme](http://localhost:5106/) ve [etiketli test makalesi](http://localhost:5106/_automation/news/source-3df09f08c1c75e9e/) hazır.
+
+Manuel GitHub Actions tanımı yerelde. Hosted çalıştırma, anahtarlarla sağlayıcı doğrulaması, editoryal kabul ve zamanlama seçimi sonraki açık onayı bekliyor. Commit, push, merge veya deploy yapılmadı.
+
 ## Tarihsel geçiş kayıtları · Görev 1.1
 
 | Faz | Durum | Sonuç |
@@ -72,3 +86,9 @@ Faz 02.3 ve 02.4 görsel geliştirmesi **HUMAN_APPROVED / CLOSED**. Sahip Devre 
 
 - Netlify panelindeki bağlı GitHub uygulaması, üretim commit'i, yayın kökü, plan, Pretty URLs seçeneği ve varsa panel kuralları sahibin doğrulamasını bekliyor.
 - Tüm canlı makale takma adları, www davranışı, DNS sağlayıcısı, DNSSEC, e-posta kayıtları ve Cloudflare TLS/rollback staging geçiş kapısında doğrulanacak.
+
+### Faz 03.1 · Sağlayıcı doğrulama checkpoint'i
+
+Faz 03 yerel otomasyonu sahibi tarafından teknik olarak kabul edildi. Önceki yerel test kanıtı korundu. Faz 03.1 dalı phase-03/automation. Üretim referansı 5b43c8a8ffd680b65415e7f7e519fc3d55aebfa6, Cloudflare build b17d3e47-4e44-4582-b40e-1720c3df87aa.
+
+Yerel inceleme üç doğrulanmış resmi YouTube adayını ve LoopWords Logo2'yi gösterir. 36 gerçek kaynak kaydı yeniden kullanıldı. Groq ve Pexels kimlik bilgileri mevcut olmadığından yeni haber veya medya adayı üretilmedi. Varsayılan dalda workflow kaydı bulunmadığından Actions runner ölçümü bekliyor. İlk plan 600 iş/30 gün. [Sağlayıcı ve kota ayrıntıları](PORTAL_AUTOMATION.md)
