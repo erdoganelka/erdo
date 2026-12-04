@@ -1,0 +1,21 @@
+[
+  {
+    "id": "loopwords-launch",
+    "status": "source-verified",
+    "category": "projects",
+    "kind": "announcement",
+    "sourceName": "LoopWords",
+    "sourceUrl": "https://erdoganozdemir.com/loopwords/",
+    "publishedAt": "2026-12-04",
+    "dateKind": "published",
+    "priority": 1,
+    "title": {
+      "tr": "LoopWords resmen yayında!",
+      "en": "LoopWords is officially live!"
+    },
+    "summary": {
+      "tr": null,
+      "en": null
+    }
+  }
+]

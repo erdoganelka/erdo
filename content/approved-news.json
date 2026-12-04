@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "articles": [
+    {
+      "id": "loopwords-launch",
+      "status": "source-verified",
+      "category": "projects",
+      "kind": "announcement",
+      "sourceName": "LoopWords",
+      "sourceUrl": "https://erdoganozdemir.com/loopwords/",
+      "publishedAt": "2026-12-04",
+      "dateKind": "published",
+      "priority": 1,
+      "title": {
+        "tr": "LoopWords resmen yayında!",
+        "en": "LoopWords is officially live!"
+      },
+      "summary": {
+        "tr": "LoopWords 4 Aralık 2026’da yayımlandı. Projeye resmi yayın adresinden ulaşabilirsiniz.",
+        "en": "LoopWords launched on December 4, 2026. Visit the project at its official address."
+      },
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "945434b71ed25cba",
+      "status": "source-verified",
+      "category": "ai",
+      "sourceId": "openai",
+      "sourceName": "OpenAI",
+      "sourceUrl": "https://openai.com/index/how-we-measure-alignment",
+      "publishedAt": "2026-12-03T12:00:00.000Z",
+      "dateKind": "published",
+      "title": {
+        "en": "How we measure alignment",
+        "tr": "OpenAI, model uyumunu nasıl ölçtüğünü açıkladı"
+      },
+      "summary": {
+        "tr": "OpenAI, model davranışını değerlendirmek için statik testleri, kullanım sırasında izlemeyi ve sınırları zorlayan denetimleri nasıl bir araya getirdiğini anlatıyor.",
+        "en": "OpenAI explains how it combines static evaluations, monitoring during deployment and adversarial audits to assess model behavior."
+      },
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "385ff0ab5a78d155",
+      "status": "source-verified",
+      "category": "security",
+      "sourceId": "microsoft",
+      "sourceName": "Microsoft Security Blog",
+      "sourceUrl": "https://www.microsoft.com/en-us/security/blog/2026/12/03/whats-new-in-microsoft-security-december-2026/",
+      "publishedAt": "2026-12-03T17:00:00.000Z",
+      "dateKind": "published",
+      "title": {
+        "en": "What’s new in Microsoft Security: December 2026",
+        "tr": "Microsoft Security’de Aralık 2026 yenilikleri"
+      },
+      "summary": {
+        "tr": "Microsoft’un Aralık derlemesi, güvenlik sinyallerinin incelenmesini ve Defender, Intune ve Entra’daki yeni kabiliyetleri ele alıyor.",
+        "en": "Microsoft’s December roundup covers security investigations and new capabilities across Defender, Intune and Entra."
+      },
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "b2a9f69be3ab9fb0",
+      "status": "source-verified",
+      "category": "cloud",
+      "sourceId": "aws",
+      "sourceName": "AWS News Blog",
+      "sourceUrl": "https://aws.amazon.com/blogs/aws/aws-is-making-a-higher-standard-of-security-possible/",
+      "publishedAt": "2026-12-01T16:32:44.000Z",
+      "dateKind": "published",
+      "title": {
+        "en": "AWS is making a higher standard of security possible",
+        "tr": "AWS, bulut güvenliği için yeni araçlarını duyurdu"
+      },
+      "summary": {
+        "tr": "AWS, re:Invent’ta yazılım tedarik zinciri, uyumluluk kanıtları ve yapay zekâ hizmetlerinin korunmasına yönelik duyurularını özetliyor.",
+        "en": "AWS recaps re:Invent security announcements covering software supply chains, compliance evidence and protection for AI services."
+      },
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "0f341b9a40a31001",
+      "status": "source-verified",
+      "category": "oss",
+      "sourceId": "node",
+      "sourceName": "Node.js Releases",
+      "sourceUrl": "https://github.com/nodejs/node/releases/tag/v26.14.0",
+      "publishedAt": "2026-11-30T23:07:33.000Z",
+      "dateKind": "published",
+      "title": {
+        "en": "2026-11-30, Version 26.14.0 'Lithium' (LTS), @aduh95",
+        "tr": "Node.js 26.14.0 ‘Lithium’ LTS yayımlandı"
+      },
+      "summary": {
+        "tr": "Sürüm notları, geçici dosya oluşturmak için mkstemp() işlevini ve alt süreçlerde zaman aşımını denetlemek için subprocess.timedOut özelliğini içeriyor.",
+        "en": "The release notes include mkstemp() for creating temporary files and subprocess.timedOut for checking whether a child process timed out."
+      },
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "67082b5da79db574",
+      "status": "source-verified",
+      "category": "guides",
+      "sourceId": "aws-architecture",
+      "sourceName": "AWS Architecture Blog",
+      "sourceUrl": "https://aws.amazon.com/blogs/architecture/how-country-road-group-built-a-pattern-driven-integration-solution-on-aws/",
+      "publishedAt": "2026-11-19T23:07:30.000Z",
+      "dateKind": "published",
+      "title": {
+        "en": "How Country Road Group built a pattern-driven integration solution on AWS",
+        "tr": "Country Road Group, AWS üzerinde entegrasyon altyapısını nasıl yeniledi?"
+      },
+      "summary": {
+        "tr": "AWS Architecture Blog, Country Road Group’un eski entegrasyon altyapısını buluta taşıma yaklaşımını ve paylaştığı açık kaynak AWS CDK kütüphanesini anlatıyor.",
+        "en": "The AWS Architecture Blog explains Country Road Group’s migration from legacy integration middleware and the open-source AWS CDK library shared with the post."
+      },
+      "reviewStatus": "approved"
+    }
+  ]
+}

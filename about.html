@@ -1,245 +1,52 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About — Erdoğan Özdemir</title>
-<meta name="description" content="IT Infrastructure & Cyber Security professional with 10+ years of experience. Based in Dubai, UAE.">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Erdoğan Özdemir’in IT altyapısı, siber güvenlik ve bulut teknolojileri alanındaki profesyonel profili.">
+  <meta name="color-scheme" content="dark light">
+  <title>Hakkımda | Erdoğan Özdemir</title>
+  <link rel="canonical" href="https://erdoganozdemir.com/about.html">
+  <link rel="icon" href="/portal/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/portal/portal.css">
+  <script type="module" src="/portal/contact.js"></script>
 </head>
-<body>
-
-<nav>
-  <a href="index.html" class="nav-logo">Erdoğan <span>Özdemir</span></a>
-  <ul class="nav-center">
-    <li><a href="blog/index.html" data-en="Blog" data-tr="Blog">Blog</a></li>
-    <li><a href="about.html" class="active" data-en="About" data-tr="Hakkımda">About</a></li>
-    <li><a href="#contact" data-en="Contact" data-tr="İletişim">Contact</a></li>
-  </ul>
-  <div class="nav-right">
-    <div class="lang-wrap">
-      <button class="lang-btn active" onclick="setLang('en')">EN</button>
-      <button class="lang-btn" onclick="setLang('tr')">TR</button>
-    </div>
-  </div>
-</nav>
-
-<section class="about-hero">
-  <div class="about-hero-top reveal">
-    <div class="about-photo-wrap">
-      <img class="about-photo" src="erdo_guncel.png" alt="Erdoğan Özdemir">
-    </div>
-    <div>
-      <div class="about-name">Erdoğan Özdemir</div>
-      <div class="about-role" data-en="IT Infrastructure & Cyber Security · Dubai, UAE 🇦🇪" data-tr="IT Altyapısı & Siber Güvenlik · Dubai, BAE 🇦🇪">IT Infrastructure & Cyber Security · Dubai, UAE 🇦🇪</div>
-      <div class="about-badges">
-        <span class="about-badge">MSc Cyber Security</span>
-        <span class="about-badge">10+ Years</span>
-        <span class="about-badge">ITIL 4</span>
-        <span class="about-badge">VMware</span>
-        <span class="about-badge">AWS</span>
+<body data-title-en="About | Erdoğan Özdemir">
+  <a class="skip" href="#main" data-en="Skip to content">İçeriğe geç</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="/" aria-label="Erdoğan Özdemir"><img src="/portal/icon.svg" width="36" height="36" alt=""><span>erdoğan<span class="accent">.</span>özdemir</span></a>
+      <nav class="site-nav" aria-label="Ana menü">
+        <a href="/" data-en="News">Gündem</a>
+        <a href="/blog/" data-en="Guides">Rehberler</a>
+        <a href="/#projects" data-en="Projects">Projeler</a>
+        <a class="current" href="/about.html" aria-current="page" data-en="About">Hakkımda</a>
+      </nav>
+      <div class="actions">
+        <button class="icon-button" id="theme" type="button" aria-label="Temayı değiştir" title="Temayı değiştir"><span aria-hidden="true">☼</span></button>
+        <button class="lang-toggle" id="language" type="button" aria-label="Switch to English" lang="en">EN</button>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="about-bio-section">
-  <div class="section-eyebrow reveal" data-en="About Me" data-tr="Hakkımda">About Me</div>
-  <div class="about-bio-text reveal">
-    <p data-en="I'm Erdoğan — an IT infrastructure and cybersecurity professional with 10+ years of hands-on experience across some of Turkey's largest enterprises. I currently live and work in Dubai, UAE, where I'm focused on building my career in the region's fast-growing tech ecosystem." data-tr="Ben Erdoğan — Türkiye'nin en büyük kurumsal şirketlerinden bazılarında 10+ yıl uygulamalı deneyime sahip bir IT altyapısı ve siber güvenlik uzmanıyım. Şu an Dubai, BAE'de yaşıyor ve çalışıyorum; bölgenin hızla büyüyen teknoloji ekosistemine odaklanıyorum.">
-      I'm Erdoğan — an IT infrastructure and cybersecurity professional with <strong>10+ years of hands-on experience</strong> across some of Turkey's largest enterprises. I currently live and work in <span class="hl">Dubai, UAE</span>, where I'm focused on building my career in the region's fast-growing tech ecosystem.
-    </p>
-    <p data-en="My background spans on-premises and cloud infrastructure, virtualization, SIEM operations, privileged access control, and disaster recovery. I've worked across banking, aviation, and conglomerates — environments where systems can't go down and security isn't optional. I hold an MSc in Cyber Security from Marmara University." data-tr="Geçmişim; on-prem ve cloud altyapısı, sanallaştırma, SIEM operasyonları, ayrıcalıklı erişim kontrolü ve felaket kurtarmayı kapsıyor. Bankacılık, havacılık ve holding yapılarında çalıştım — sistemlerin duramayacağı ve güvenliğin zorunlu olduğu ortamlarda. Marmara Üniversitesi'nden Siber Güvenlik Yüksek Lisansı sahibiyim.">
-      My background spans on-premises and cloud infrastructure, virtualization, SIEM operations, privileged access control, and disaster recovery. I've worked across banking, aviation, and conglomerates — environments where systems can't go down and security isn't optional. I hold an <strong>MSc in Cyber Security</strong> from Marmara University.
-    </p>
-    <p data-en="Outside of work, I'm into mobile app development, blogging, and exploring what Dubai has to offer. This site is where I share what I've learned — not polished theory, but real notes from real deployments." data-tr="İş dışında mobil uygulama geliştirme, blog yazarlığı ve Dubai'nin sunduklarını keşfetmekle ilgileniyorum. Bu site öğrendiklerimi paylaştığım yer — cilalı teori değil, gerçek dağıtımlardan gerçek notlar.">
-      Outside of work, I'm into mobile app development, blogging, and exploring what Dubai has to offer. This site is where I share what I've learned — not polished theory, but <strong>real notes from real deployments</strong>.
-    </p>
-  </div>
-</section>
-
-<section class="skills-section">
-  <div class="section-eyebrow reveal" data-en="Technical Skills" data-tr="Teknik Yetkinlikler">Technical Skills</div>
-  <div class="skills-groups">
-    <div class="skills-row reveal">
-      <div class="skills-row-label" data-en="Infrastructure" data-tr="Altyapı">Infrastructure</div>
-      <div class="skills-row-pills">
-        <span class="skill-pill">VMware vSphere</span>
-        <span class="skill-pill">Windows Server</span>
-        <span class="skill-pill">Linux</span>
-        <span class="skill-pill">Active Directory</span>
-        <span class="skill-pill">SCCM</span>
-        <span class="skill-pill">MDM</span>
-      </div>
+  </header>
+  <main id="main" class="wrap profile">
+    <h1>Erdoğan Özdemir</h1>
+    <p class="profile-role">IT Infrastructure, Cybersecurity &amp; Cloud Technologies</p>
+    <p class="profile-location">Dubai, United Arab Emirates</p>
+    <div class="profile-bio">
+      <p data-en="I am a technology professional with over 10 years of experience in enterprise IT, specializing in IT infrastructure, cybersecurity, and cloud technologies.">Kurumsal bilgi teknolojileri alanında 10 yılı aşkın deneyime sahip, IT altyapısı, siber güvenlik ve bulut teknolojileri üzerine uzmanlaşmış bir teknoloji profesyoneliyim.</p>
+      <p data-en="Throughout my career, I have worked across a range of industries in enterprise IT infrastructure management, information security, virtualization, business continuity, disaster recovery, and technology operations. I focus on combining technical expertise with strategic IT management, operational efficiency, and sustainable technology solutions.">Kariyerim boyunca farklı sektörlerde kurumsal IT altyapılarının yönetimi, bilgi güvenliği, sanallaştırma, iş sürekliliği, felaket kurtarma ve teknoloji operasyonları alanlarında görev aldım. Teknik uzmanlığımı stratejik IT yönetimi, operasyonel verimlilik ve sürdürülebilir teknoloji çözümleriyle birleştirmeye odaklanıyorum.</p>
+      <p data-en="Alongside my master's studies in cybersecurity, I work on artificial intelligence, intelligent automation systems, software development, and open-source technologies. I develop projects that explore how emerging technologies can be applied to both individual and enterprise workflows.">Siber güvenlik alanındaki yüksek lisans eğitimimin yanı sıra yapay zekâ, akıllı otomasyon sistemleri, yazılım geliştirme ve açık kaynak teknolojileri üzerine çalışmalar yürütüyorum. Yeni nesil teknolojilerin hem bireysel hem de kurumsal süreçlerde uygulanabilirliği üzerine projeler geliştiriyorum.</p>
+      <p data-en="I am developing this platform to follow developments in technology, share technical knowledge and experience, showcase my innovative projects, and build a reliable source of information for technology professionals.">Bu platformu; teknoloji dünyasındaki gelişmeleri takip etmek, teknik bilgi ve deneyimlerimi paylaşmak, yenilikçi projelerimi tanıtmak ve teknoloji profesyonelleri için güvenilir bir bilgi kaynağı oluşturmak amacıyla geliştiriyorum.</p>
     </div>
-    <div class="skills-row reveal">
-      <div class="skills-row-label">Cloud & DR</div>
-      <div class="skills-row-pills">
-        <span class="skill-pill">Huawei Cloud</span>
-        <span class="skill-pill">AWS</span>
-        <span class="skill-pill">Veeam</span>
-        <span class="skill-pill">Zerto</span>
-        <span class="skill-pill">BCP/DR</span>
-        <span class="skill-pill">DC Migration</span>
-      </div>
-    </div>
-    <div class="skills-row reveal">
-      <div class="skills-row-label" data-en="Security" data-tr="Güvenlik">Security</div>
-      <div class="skills-row-pills">
-        <span class="skill-pill">SIEM</span>
-        <span class="skill-pill">Zero Trust</span>
-        <span class="skill-pill">IAM / PAM</span>
-        <span class="skill-pill">Bastion Host</span>
-        <span class="skill-pill">Incident Response</span>
-        <span class="skill-pill">Risk Assessment</span>
-      </div>
-    </div>
-    <div class="skills-row reveal">
-      <div class="skills-row-label">ITSM</div>
-      <div class="skills-row-pills">
-        <span class="skill-pill">ITIL 4</span>
-        <span class="skill-pill">ISO/IEC 20000</span>
-        <span class="skill-pill">Vendor Management</span>
-        <span class="skill-pill">Audit & Compliance</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="exp-section">
-  <div class="section-eyebrow reveal" data-en="Work Experience" data-tr="İş Deneyimi">Work Experience</div>
-  <div class="exp-list">
-    <div class="exp-row reveal">
-      <div>
-        <div class="exp-period">11/2024 – Present</div>
-        <div class="exp-co">Anadolu Group</div>
-      </div>
-      <div>
-        <div class="exp-pos" data-en="IT Infrastructure & Cyber Security Executive" data-tr="IT Altyapısı & Siber Güvenlik Yöneticisi">IT Infrastructure & Cyber Security Executive</div>
-        <ul class="exp-pts">
-          <li data-en="Enterprise IT infrastructure and cybersecurity across group companies" data-tr="Grup şirketleri genelinde kurumsal IT altyapısı ve siber güvenlik">Enterprise IT infrastructure and cybersecurity across group companies</li>
-          <li data-en="On-prem & cloud infrastructure, virtualization and backup/DR management" data-tr="On-prem & cloud altyapı, sanallaştırma ve yedekleme/DR yönetimi">On-prem & cloud infrastructure, virtualization and backup/DR management</li>
-          <li data-en="SIEM monitoring, supplier access control and audit-focused security" data-tr="SIEM izleme, tedarikçi erişim kontrolü ve denetim odaklı güvenlik">SIEM monitoring, supplier access control and audit-focused security</li>
-        </ul>
-      </div>
-    </div>
-    <div class="exp-row reveal">
-      <div>
-        <div class="exp-period">01/2024 – 11/2024</div>
-        <div class="exp-co">Arya-IT · Dubai</div>
-      </div>
-      <div>
-        <div class="exp-pos" data-en="System Administrator Consultant" data-tr="Sistem Yöneticisi Danışmanı">System Administrator Consultant</div>
-        <ul class="exp-pts">
-          <li data-en="VMware vSphere and virtual machine lifecycle management" data-tr="VMware vSphere ve sanal makine yaşam döngüsü yönetimi">VMware vSphere and virtual machine lifecycle management</li>
-          <li data-en="DC–DR backup and replication with Veeam and Zerto" data-tr="Veeam ve Zerto ile DC–DR yedekleme ve replikasyon">DC–DR backup and replication with Veeam and Zerto</li>
-        </ul>
-      </div>
-    </div>
-    <div class="exp-row reveal">
-      <div>
-        <div class="exp-period">02/2022 – 01/2024</div>
-        <div class="exp-co">Fibabank</div>
-      </div>
-      <div>
-        <div class="exp-pos" data-en="Expert System Administrator" data-tr="Uzman Sistem Yöneticisi">Expert System Administrator</div>
-        <ul class="exp-pts">
-          <li data-en="Enterprise system and image management operations" data-tr="Kurumsal sistem ve görüntü yönetimi operasyonları">Enterprise system and image management operations</li>
-          <li data-en="ITSM processes aligned with ITIL practices" data-tr="ITIL pratikleriyle uyumlu ITSM süreçleri">ITSM processes aligned with ITIL practices</li>
-        </ul>
-      </div>
-    </div>
-    <div class="exp-row reveal">
-      <div>
-        <div class="exp-period">08/2017 – 03/2022</div>
-        <div class="exp-co">Onur Air</div>
-      </div>
-      <div>
-        <div class="exp-pos" data-en="Network and System Specialist" data-tr="Ağ ve Sistem Uzmanı">Network and System Specialist</div>
-        <ul class="exp-pts">
-          <li data-en="Virtualization, backup and Active Directory management" data-tr="Sanallaştırma, yedekleme ve Active Directory yönetimi">Virtualization, backup and Active Directory management</li>
-          <li data-en="24/7 system monitoring and operational support" data-tr="7/24 sistem izleme ve operasyonel destek">24/7 system monitoring and operational support</li>
-        </ul>
-      </div>
-    </div>
-    <div class="exp-row reveal">
-      <div>
-        <div class="exp-period">08/2015 – 10/2016</div>
-        <div class="exp-co">Eczacıbaşı Bilişim</div>
-      </div>
-      <div>
-        <div class="exp-pos" data-en="Information Technology Specialist" data-tr="Bilgi Teknolojileri Uzmanı">Information Technology Specialist</div>
-        <ul class="exp-pts">
-          <li data-en="IT infrastructure support and operations" data-tr="IT altyapı destek ve operasyon hizmetleri">IT infrastructure support and operations</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="reveal">
-    <h2 class="contact-heading">Let's <span class="accent">talk.</span></h2>
-    <p class="contact-sub" data-en="Open to IT projects, cybersecurity consulting, or just a good conversation about tech in Dubai." data-tr="IT projeleri, siber güvenlik danışmanlığı veya Dubai'de teknoloji üzerine güzel bir sohbet için buradayım.">
-      Open to IT projects, cybersecurity consulting, or just a good conversation about tech in Dubai.
-    </p>
-  </div>
-  <div class="contact-grid">
-    <div class="contact-info reveal">
-      <a href="mailto:info@erdoganozdemir.com" class="contact-row">
-        <span class="contact-row-icon">✉</span> info@erdoganozdemir.com
-      </a>
-      <a href="tel:+971585205739" class="contact-row">
-        <span class="contact-row-icon">📞</span> +971 58 520 5739
-      </a>
-      <a href="https://www.linkedin.com/in/erdogan-ozdemir-b90668179" target="_blank" rel="noopener" class="contact-row">
-        <span class="contact-row-icon">🔗</span> LinkedIn
-      </a>
-      <a href="https://github.com/erdoganelka" target="_blank" rel="noopener" class="contact-row">
-        <span class="contact-row-icon">💻</span> github.com/erdoganelka
-      </a>
-    </div>
-    <form class="form-wrap reveal" onsubmit="handleSubmit(event)">
-      <div><label class="f-label" data-en="Name" data-tr="Ad Soyad">Name</label><input type="text" class="f-inp" placeholder="John Doe"></div>
-      <div><label class="f-label" data-en="Email" data-tr="E-posta">Email</label><input type="email" class="f-inp" placeholder="john@example.com"></div>
-      <div><label class="f-label" data-en="Message" data-tr="Mesaj">Message</label><textarea class="f-txt" placeholder="Your message..."></textarea></div>
-      <button type="submit" class="f-submit" data-en="Send message →" data-tr="Gönder →">Send message →</button>
-    </form>
-  </div>
-</section>
-
-<footer>
-  <a href="index.html" class="footer-logo">erdoganozdemir<span>.</span>com</a>
-  <div class="footer-copy">© 2025 · Dubai 🇦🇪</div>
-  <div class="footer-links">
-    <a href="https://github.com/erdoganelka" target="_blank" rel="noopener">GitHub</a>
-    <a href="https://www.linkedin.com/in/erdogan-ozdemir-b90668179" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="mailto:info@erdoganozdemir.com">Email</a>
-  </div>
-</footer>
-
-<script>
-let lang = 'en';
-function setLang(l) {
-  lang = l;
-  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-  document.querySelector(`.lang-btn[onclick="setLang('${l}')"]`).classList.add('active');
-  document.querySelectorAll('[data-en][data-tr]').forEach(el => {
-    el.textContent = el.getAttribute('data-' + l);
-  });
-}
-const obs = new IntersectionObserver(e => { e.forEach(x => { if (x.isIntersecting) x.target.classList.add('visible'); }); }, { threshold: 0.08 });
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-function handleSubmit(e) {
-  e.preventDefault();
-  const btn = e.target.querySelector('.f-submit');
-  btn.textContent = lang === 'tr' ? '✓ Gönderildi!' : '✓ Sent!';
-  btn.style.background = '#16a34a';
-  setTimeout(() => {
-    btn.textContent = lang === 'tr' ? 'Gönder →' : 'Send message →';
-    btn.style.background = '';
-  }, 3000);
-}
-</script>
+    <section id="contact" class="profile-contact" aria-labelledby="contact-title">
+      <h2 id="contact-title" data-en="Contact">İletişim</h2>
+      <ul>
+        <li><a class="story-link" href="mailto:info@erdoganozdemir.com">info@erdoganozdemir.com</a></li>
+        <li><a class="story-link" href="tel:+971585205739">+971 58 520 5739</a></li>
+        <li><a class="story-link" href="https://www.linkedin.com/in/erdogan-ozdemir-b90668179">LinkedIn</a></li>
+        <li><a class="story-link" href="https://github.com/erdoganelka">GitHub</a></li>
+      </ul>
+    </section>
+  </main>
 </body>
 </html>
