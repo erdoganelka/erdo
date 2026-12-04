@@ -1,0 +1,337 @@
+{
+  "checkedAt": "2026-12-04T16:45:11.705Z",
+  "results": [
+    {
+      "source": "Cloudflare Status",
+      "ok": true,
+      "incidents": [
+        {
+          "id": "9g6zesv79jq6",
+          "category": "status",
+          "kind": "incident",
+          "status": "source-verified",
+          "sourceName": "Cloudflare Status",
+          "sourceUrl": "https://www.cloudflarestatus.com/incidents/9g6zesv79jq6",
+          "publishedAt": "2026-12-04T15:36:29.188Z",
+          "dateKind": "started",
+          "title": {
+            "tr": null,
+            "en": "Elevated R2 latency for North America region"
+          },
+          "summary": {
+            "tr": null,
+            "en": null
+          },
+          "incident": {
+            "startedAt": "2026-12-04T15:36:29.188Z",
+            "updatedAt": "2026-12-04T15:44:46.500Z",
+            "resolvedAt": null,
+            "services": [
+              "R2"
+            ],
+            "state": "investigating",
+            "impact": "minor",
+            "resolved": false
+          }
+        },
+        {
+          "id": "d8gph0w0uzdx",
+          "category": "status",
+          "kind": "incident",
+          "status": "source-verified",
+          "sourceName": "Cloudflare Status",
+          "sourceUrl": "https://www.cloudflarestatus.com/incidents/d8gph0w0uzdx",
+          "publishedAt": "2026-12-04T12:52:37.861Z",
+          "dateKind": "started",
+          "title": {
+            "tr": null,
+            "en": "Cloudflare Observability Dashboard / API"
+          },
+          "summary": {
+            "tr": null,
+            "en": null
+          },
+          "incident": {
+            "startedAt": "2026-12-04T12:52:37.861Z",
+            "updatedAt": "2026-12-04T15:29:24.963Z",
+            "resolvedAt": "2026-12-04T15:29:24.963Z",
+            "services": [
+              "Dashboard",
+              "API"
+            ],
+            "state": "resolved",
+            "impact": "minor",
+            "resolved": true
+          }
+        },
+        {
+          "id": "7a387ufsxmo3",
+          "category": "status",
+          "kind": "incident",
+          "status": "source-verified",
+          "sourceName": "Cloudflare Status",
+          "sourceUrl": "https://www.cloudflarestatus.com/incidents/7a387ufsxmo3",
+          "publishedAt": "2026-12-04T10:30:00.000Z",
+          "dateKind": "started",
+          "title": {
+            "tr": null,
+            "en": "Network Performance Issues in Western North America"
+          },
+          "summary": {
+            "tr": null,
+            "en": null
+          },
+          "incident": {
+            "startedAt": "2026-12-04T10:30:00.000Z",
+            "updatedAt": "2026-12-04T12:59:53.241Z",
+            "resolvedAt": "2026-12-04T10:45:00.000Z",
+            "services": [
+              "Network"
+            ],
+            "state": "resolved",
+            "impact": "minor",
+            "resolved": true
+          }
+        }
+      ]
+    },
+    {
+      "source": "GitHub Status",
+      "ok": true,
+      "incidents": [
+        {
+          "id": "v78mpshn6902",
+          "category": "status",
+          "kind": "incident",
+          "status": "source-verified",
+          "sourceName": "GitHub Status",
+          "sourceUrl": "https://stspg.io/ty2lj8g7ps5q",
+          "publishedAt": "2026-12-04T01:00:28.078Z",
+          "dateKind": "started",
+          "title": {
+            "tr": null,
+            "en": "Incident with Actions"
+          },
+          "summary": {
+            "tr": null,
+            "en": null
+          },
+          "incident": {
+            "startedAt": "2026-12-04T01:00:28.078Z",
+            "updatedAt": "2026-12-04T02:30:11.534Z",
+            "resolvedAt": "2026-12-04T02:30:11.506Z",
+            "services": [
+              "Actions"
+            ],
+            "state": "resolved",
+            "impact": "minor",
+            "resolved": true
+          }
+        },
+        {
+          "id": "4vb3myg6142y",
+          "category": "status",
+          "kind": "incident",
+          "status": "source-verified",
+          "sourceName": "GitHub Status",
+          "sourceUrl": "https://stspg.io/pf9wn8kj0jh1",
+          "publishedAt": "2026-12-02T12:37:44.458Z",
+          "dateKind": "started",
+          "title": {
+            "tr": null,
+            "en": "Disruption with some GitHub services"
+          },
+          "summary": {
+            "tr": null,
+            "en": null
+          },
+          "incident": {
+            "startedAt": "2026-12-02T12:37:44.458Z",
+            "updatedAt": "2026-12-03T21:31:35.373Z",
+            "resolvedAt": "2026-12-02T12:53:24.370Z",
+            "services": [
+              "Copilot AI Model Providers"
+            ],
+            "state": "resolved",
+            "impact": "minor",
+            "resolved": true
+          }
+        },
+        {
+          "id": "0fj57jwq889s",
+          "category": "status",
+          "kind": "incident",
+          "status": "source-verified",
+          "sourceName": "GitHub Status",
+          "sourceUrl": "https://stspg.io/16fzv2z31r0q",
+          "publishedAt": "2026-11-29T03:22:08.204Z",
+          "dateKind": "started",
+          "title": {
+            "tr": null,
+            "en": "Incident with Actions"
+          },
+          "summary": {
+            "tr": null,
+            "en": null
+          },
+          "incident": {
+            "startedAt": "2026-11-29T03:22:08.204Z",
+            "updatedAt": "2026-12-03T14:50:00.276Z",
+            "resolvedAt": "2026-11-29T03:48:17.022Z",
+            "services": [
+              "Actions"
+            ],
+            "state": "resolved",
+            "impact": "minor",
+            "resolved": true
+          }
+        }
+      ]
+    },
+    {
+      "source": "Google Cloud Service Health",
+      "ok": true,
+      "incidents": [
+        {
+          "id": "Xs2XTHzAVC9YnafnPyzj",
+          "category": "status",
+          "kind": "incident",
+          "status": "source-verified",
+          "sourceName": "Google Cloud Service Health",
+          "sourceUrl": "https://status.cloud.google.com/incidents/Xs2XTHzAVC9YnafnPyzj",
+          "publishedAt": "2026-10-20T06:00:00.000Z",
+          "dateKind": "started",
+          "title": {
+            "tr": null,
+            "en": "Multiple services were experiencing issues in the europe-west2 region."
+          },
+          "summary": {
+            "tr": null,
+            "en": null
+          },
+          "incident": {
+            "startedAt": "2026-10-20T06:00:00.000Z",
+            "updatedAt": "2026-11-05T06:17:42.000Z",
+            "resolvedAt": "2026-10-20T12:08:00.000Z",
+            "services": [
+              "AlloyDB for PostgreSQL",
+              "Apigee",
+              "BigQuery Data Transfer Service",
+              "Cloud Data Fusion",
+              "Cloud Filestore",
+              "Cloud Firestore",
+              "Cloud Load Balancing",
+              "Cloud Memorystore",
+              "Cloud NAT",
+              "Cloud Run",
+              "Cloud Spanner",
+              "Cloud Workstations",
+              "Datastream",
+              "Google App Engine",
+              "Google BigQuery",
+              "Google Cloud Bigtable",
+              "Google Cloud Dataflow",
+              "Google Cloud Dataproc",
+              "Google Cloud NetApp Volumes",
+              "Google Cloud Pub/Sub",
+              "Google Cloud SQL",
+              "Google Cloud Storage",
+              "Google Compute Engine",
+              "Google Kubernetes Engine",
+              "Looker (Google Cloud core)",
+              "Google Cloud Composer",
+              "Managed Service for Apache Kafka",
+              "Memorystore for Memcached",
+              "Memorystore for Redis",
+              "Memorystore for Redis Cluster",
+              "Memorystore for Valkey",
+              "Network Connectivity Center",
+              "Persistent Disk",
+              "Private Service Connect",
+              "Speech-to-Text",
+              "Storage Transfer Service",
+              "VMWare engine",
+              "Virtual Private Cloud (VPC)"
+            ],
+            "state": "AVAILABLE",
+            "impact": "medium",
+            "resolved": true
+          }
+        },
+        {
+          "id": "J5ia5t9p3g9Q5Wi7r8Ev",
+          "category": "status",
+          "kind": "incident",
+          "status": "source-verified",
+          "sourceName": "Google Cloud Service Health",
+          "sourceUrl": "https://status.cloud.google.com/incidents/J5ia5t9p3g9Q5Wi7r8Ev",
+          "publishedAt": "2026-09-01T14:42:00.000Z",
+          "dateKind": "started",
+          "title": {
+            "tr": null,
+            "en": "Multiple products in us-central1-b are experiencing network service degradation."
+          },
+          "summary": {
+            "tr": null,
+            "en": null
+          },
+          "incident": {
+            "startedAt": "2026-09-01T14:42:00.000Z",
+            "updatedAt": "2026-10-17T21:49:14.000Z",
+            "resolvedAt": "2026-09-01T18:52:00.000Z",
+            "services": [
+              "AlloyDB for PostgreSQL",
+              "Apigee",
+              "Cloud Filestore",
+              "Cloud Firestore",
+              "Cloud Run",
+              "Cloud Spanner",
+              "Google App Engine",
+              "Google BigQuery",
+              "Google Cloud Bigtable",
+              "Google Cloud Dataflow",
+              "Google Cloud SQL",
+              "Google Compute Engine",
+              "Google Kubernetes Engine",
+              "Hybrid Connectivity",
+              "Looker (Google Cloud core)",
+              "Virtual Private Cloud (VPC)"
+            ],
+            "state": "AVAILABLE",
+            "impact": "medium",
+            "resolved": true
+          }
+        },
+        {
+          "id": "mSFVt6PiP557bjRyYsut",
+          "category": "status",
+          "kind": "incident",
+          "status": "source-verified",
+          "sourceName": "Google Cloud Service Health",
+          "sourceUrl": "https://status.cloud.google.com/incidents/mSFVt6PiP557bjRyYsut",
+          "publishedAt": "2026-10-08T11:00:00.000Z",
+          "dateKind": "started",
+          "title": {
+            "tr": null,
+            "en": "Google Cloud Storage (GCS) customers experienced elevated latencies and error rates when performing upload or write operations."
+          },
+          "summary": {
+            "tr": null,
+            "en": null
+          },
+          "incident": {
+            "startedAt": "2026-10-08T11:00:00.000Z",
+            "updatedAt": "2026-10-14T07:24:12.000Z",
+            "resolvedAt": "2026-10-09T16:46:00.000Z",
+            "services": [
+              "Google Cloud Storage"
+            ],
+            "state": "AVAILABLE",
+            "impact": "medium",
+            "resolved": true
+          }
+        }
+      ]
+    }
+  ]
+}

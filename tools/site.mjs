@@ -9,7 +9,7 @@ const output = new URL('.cloudflare-assets/', root);
 const articles = readdirSync(new URL('blog/', root), { withFileTypes: true })
   .filter(entry => entry.isFile() && /^[a-z0-9-]+\.html$/.test(entry.name))
   .map(entry => '/blog/' + entry.name);
-const portalAssets = ['portal.css', 'portal.js', 'contact.js', 'icon.svg', 'hero.jpg', 'security.jpg', 'cloud.jpg', 'open.jpg']
+const portalAssets = ['portal.css', 'portal.js', 'contact.js', 'icon.svg']
   .map(file => '/portal/' + file);
 const directories = new Set(['/blog', '/portal']);
 const files = ['/index.html', '/about.html', '/contact.html', '/style.css', '/erdo_guncel.png', ...articles, ...portalAssets];
@@ -20,6 +20,13 @@ const rewrites = new Map([
 ]);
 
 if (process.argv.includes('--build')) {
+  const commit = process.env.WORKERS_CI_COMMIT_SHA;
+  const build = process.env.WORKERS_CI_BUILD_UUID;
+  const provenance = [
+    /^[a-f0-9]{40}$/i.test(commit ?? '') ? `  <meta name="portal-build-commit" content="${commit}">\n` : '',
+    /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(build ?? '') ? `  <meta name="portal-build-id" content="${build}">\n` : ''
+  ].join('');
+  const homepage = renderPortal(root).replace('</head>', provenance + '</head>');
   const outputPath = fileURLToPath(new URL('.cloudflare-assets', root));
   mkdirSync(outputPath, { recursive: true });
   if (!lstatSync(outputPath).isDirectory()) {
@@ -40,7 +47,7 @@ if (process.argv.includes('--build')) {
   for (const file of files) {
     const destination = new URL(file.slice(1), output);
     if (file === '/index.html') {
-      writeFileSync(destination, renderPortal(root));
+      writeFileSync(destination, homepage);
     } else {
       copyFileSync(new URL(file.slice(1), root), destination);
     }
@@ -48,6 +55,8 @@ if (process.argv.includes('--build')) {
   const rules = ['/blog /blog/ 301', ...Array.from(rewrites, ([from, to]) => from + ' ' + to + ' 200')];
   writeFileSync(new URL('_redirects', output), rules.join('\n') + '\n');
 } else {
+  const localStatus = process.argv.includes('--live-status') || process.argv.includes('--real-news');
+  renderPortal(root, localStatus);
   const contentTypes = {
     '.html': 'text/html; charset=utf-8',
     '.css': 'text/css; charset=utf-8',
@@ -77,10 +86,19 @@ if (process.argv.includes('--build')) {
     }
 
     const source = new URL(file.slice(1), root);
-    const rendered = file === '/index.html' ? Buffer.from(renderPortal(root)) : undefined;
+    let rendered;
+    if (file === '/index.html') {
+      try {
+        rendered = Buffer.from(renderPortal(root, localStatus));
+      } catch {
+        response.writeHead(503).end('News preview unavailable');
+        return;
+      }
+    }
     response.writeHead(200, {
       'Content-Type': contentTypes[extname(file)],
-      'Content-Length': rendered ? rendered.length : statSync(source).size
+      'Content-Length': rendered ? rendered.length : statSync(source).size,
+      'X-Robots-Tag': 'noindex'
     });
     response.end(request.method === 'HEAD' ? undefined : (rendered ?? readFileSync(source)));
   }).listen(port, 'localhost', () => console.log('http://localhost:' + port + '/'));

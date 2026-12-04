@@ -32,9 +32,9 @@
       </div>
     </div>
   </header>
-  <aside class="bulletin" aria-label="Son gelişmeler">
+  <aside class="bulletin" aria-label="Son dakika">
     <div class="wrap bulletin-inner">
-      <span class="bulletin-label"><i></i><span data-tr="SON GELİŞMELER" data-en="LATEST UPDATES">SON GELİŞMELER</span></span>
+      <span class="bulletin-label"><i></i><span data-tr="SON DAKİKA" data-en="BREAKING">SON DAKİKA</span></span>
       <div class="bulletin-items"><!-- ticker --></div>
     </div>
   </aside>
@@ -44,18 +44,29 @@
       <h1 id="page-title" data-tr="Teknoloji Gündemi" data-en="Technology Briefing">Teknoloji Gündemi</h1>
       <p data-tr="Yapay zekâdan altyapıya, teknolojinin öne çıkan başlıkları." data-en="From AI to infrastructure, the stories shaping technology.">Yapay zekâdan altyapıya, teknolojinin öne çıkan başlıkları.</p>
     </section>
-    <section class="lead" aria-label="Öne çıkan DEMO içerik"><!-- featured --><!-- brief --></section>
+    <section class="lead" aria-label="Öne çıkan haberler"><!-- featured --><!-- brief --></section>
     <section id="latest" class="news-section" aria-labelledby="latest-title">
-      <div class="section-heading"><div><span class="eyebrow" data-tr="HABER AKIŞI" data-en="NEWS FEED">HABER AKIŞI</span><h2 id="latest-title" data-tr="Son Haberler" data-en="Latest Stories">Son Haberler</h2></div><span class="demo-note" data-tr="DEMO · Örnek içerik" data-en="DEMO · Sample content">DEMO · Örnek içerik</span></div>
+      <div class="section-heading"><div><span class="eyebrow" data-tr="HABER AKIŞI" data-en="NEWS FEED">HABER AKIŞI</span><h2 id="latest-title" data-tr="Son Haberler" data-en="Latest Stories">Son Haberler</h2></div><a class="demo-note" href="#status" data-tr="Sistem durumu" data-en="System status">Sistem durumu</a></div>
+      <label class="news-sort"><span data-tr="Sırala" data-en="Sort by">Sırala</span>
+        <select id="news-sort">
+          <option value="date" data-tr="En yeni" data-en="Newest">En yeni</option>
+          <option value="priority" data-tr="Önem" data-en="Importance">Önem</option>
+        </select>
+      </label>
       <div class="filters" role="group" aria-label="Kategoriler"><!-- filters --></div>
       <p id="result-count" class="sr-only" role="status"></p>
       <p id="no-results" class="empty" hidden data-tr="Sonuç bulunamadı." data-en="No results found.">Sonuç bulunamadı.</p>
       <div class="news-grid"><!-- cards --></div>
     </section>
+    <section id="status" class="news-section" aria-labelledby="status-title">
+      <div class="section-heading"><h2 id="status-title" data-tr="Sistem Durumu" data-en="System Status">Sistem Durumu</h2></div>
+      <p class="status-note" data-tr="Resmî sağlayıcı kayıtları · Periyodik kontrol etkin değil" data-en="Official provider snapshots · Scheduled checks are disabled">Resmî sağlayıcı kayıtları · Periyodik kontrol etkin değil</p>
+      <div class="status-grid"><!-- status --></div>
+    </section>
     <section id="projects" class="projects" aria-labelledby="project-title">
       <div class="section-heading"><div><span class="eyebrow" data-tr="GELİŞTİRME" data-en="DEVELOPMENT">GELİŞTİRME</span><h2 id="project-title" data-tr="Projeler" data-en="Projects">Projeler</h2></div></div>
       <div class="project-grid">
-        <article class="project"><span class="project-mark" aria-hidden="true">L</span><h3>LoopWords</h3><p data-tr="Planlanan yayın adresi" data-en="Planned launch path">Planlanan yayın adresi</p><a href="/loopwords/"><code>/loopwords/</code></a></article>
+        <article class="project"><span class="project-mark" aria-hidden="true">L</span><h3>LoopWords</h3><a href="https://erdoganozdemir.com/loopwords/"><code>/loopwords/</code></a></article>
         <article class="project"><span class="project-mark" aria-hidden="true">G</span><h3>Gubisoft AI Content Studio</h3><p data-tr="Yapay zekâ destekli içerik geliştirme projesi." data-en="An AI-assisted content creation project.">Yapay zekâ destekli içerik geliştirme projesi.</p></article>
       </div>
     </section>
@@ -70,8 +81,9 @@
     </form>
   </dialog>
   <dialog id="story-dialog" aria-labelledby="story-title">
-    <div class="dialog-heading"><span class="badge">DEMO</span><button type="button" class="icon-button close-dialog" aria-label="Kapat">×</button></div>
-    <h2 id="story-title"></h2><p id="story-summary"></p><p class="demo-note" data-tr="Bu örnek, editoryal tasarımı göstermek için hazırlanmıştır." data-en="This sample illustrates the editorial design.">Bu örnek, editoryal tasarımı göstermek için hazırlanmıştır.</p>
+    <div class="dialog-heading"><button type="button" class="icon-button close-dialog" aria-label="Kapat">×</button></div>
+    <h2 id="story-title"></h2><p id="story-summary"></p>
+    <p id="story-publication" class="publication" hidden></p>
   </dialog>
 </body>
 </html>
