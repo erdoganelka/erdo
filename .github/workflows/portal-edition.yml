@@ -2,9 +2,16 @@
 name: Portal edition publication
 on:
   workflow_dispatch:
-  # Enable only after the Cloudflare bot-push canary and owner approval.
+    inputs:
+      collection_scope:
+        description: Choose what to collect during the controlled edition
+        type: choice
+        options: [core, all]
+        default: core
+  # Enable only after separate owner activation.
   # schedule:
-  #   - cron: '17 */6 * * *'
+  #   - cron: '17 0,12 * * *'
+  #   - cron: '17 6,18 * * *'
 
 permissions:
   contents: read
@@ -49,15 +56,17 @@ jobs:
       - name: Prepare and validate edition
         id: edition
         env:
+          COLLECTION_SCOPE: ${{ inputs.collection_scope }}
+          TRIGGER_SCHEDULE: ${{ github.event.schedule }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           PEXELS_API_KEY: ${{ vars.PORTAL_PEXELS_UNATTENDED == 'approved' && secrets.PEXEL || '' }}
           PIXABAY_API_KEY: ${{ vars.PORTAL_PIXABAY_UNATTENDED == 'approved' && secrets.PIXABAY_API_KEY || '' }}
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          # 00 and 12 UTC include video and GitHub data.
-          scope=core
-          case "$(date -u +%H)" in 00|12) scope=all ;; esac
+          # Use the trigger's expression even if GitHub queues a scheduled run late.
+          scope="${COLLECTION_SCOPE:-core}"
+          if [[ "$TRIGGER_SCHEDULE" == '17 0,12 * * *' ]]; then scope=all; fi
           node tools/automate.mjs "$scope" --prepare-publication --confirm-groq-free --confirm-pexels-free --confirm-pixabay-free
           node --input-type=module -e '
             import fs from "node:fs";
