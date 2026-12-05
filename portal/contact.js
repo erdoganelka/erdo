@@ -1,3 +1,4 @@
+import './navigation.js';
 import { updateVideoLabels } from './media-player.js';
 
 const root = document.documentElement;

@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { approvedMedia, embedSource, mediaAsset, officialVideos } from './media.mjs';
 import { homepageTools, renderToolPages } from './render-tools.mjs';
+import { homepageSecurity, renderSecurity } from './render-security.mjs';
 
 const categories = {
   all: ['Tümü', 'All'], ai: ['Yapay Zekâ', 'AI'], security: ['Siber Güvenlik', 'Cybersecurity'],
@@ -221,26 +222,27 @@ export function renderPortal(root, useLocalStatus = false, stories = approvedNew
     <div class="card-copy">${meta(story)}<h3>${link(story, copy(story.title.tr, story.title.en))}</h3>${publication(story)}${details(story)}
     <div class="story-link">${link(story, readStory)}</div></div></article>`).join('');
   const sections = { featured: featuredHtml, brief, ticker: status.ticker, filters, cards,
-    'video-strip': videoStrip(videos), 'radar-strip': radarStrip(), 'tools-strip': homepageTools() };
+    'video-strip': videoStrip(videos), 'radar-strip': radarStrip(), 'tools-strip': homepageTools(), 'security-strip': homepageSecurity() };
   return replaceHeader(readFileSync(new URL('index.html', root), 'utf8'), '/')
     .replace('<aside class="bulletin"', `<aside class="bulletin"${status.ticker ? '' : ' hidden'}`)
     .replace('<body>', `<body data-status-expires="${status.expires}">`)
-    .replace(/<!-- (featured|brief|ticker|filters|cards|video-strip|radar-strip|tools-strip) -->/g, (_, section) => sections[section]);
+    .replace(/<!-- (featured|brief|ticker|filters|cards|video-strip|radar-strip|tools-strip|security-strip) -->/g, (_, section) => sections[section]);
 }
 
 function header(current) {
   const items = [
     ['/', 'Gündem', 'News'], ['/radar/', 'Teknoloji Radarı', 'Tech Radar'],
     ['/videos/', 'Videolar', 'Videos'], ['/tools/', 'Teknoloji Araçları', 'Technology Tools'],
-    ['/projects/', 'Projeler', 'Projects'], ['/about.html', 'Hakkımda', 'About']
+    ['/security/', 'Siber Güvenlik', 'Cyber Security'], ['/projects/', 'Projeler', 'Projects'], ['/about.html', 'Hakkımda', 'About']
   ];
   return `<header class="masthead"><div class="wrap masthead-inner">
     <a class="brand" href="/"><img src="/portal/icon.svg" width="36" height="36" alt="">Erdogan Ozdemir</a>
-    <nav class="site-nav" aria-label="Ana menü">${items.map(([href, tr, en]) =>
-      `<a href="${href}"${current === href ? ' class="current" aria-current="page"' : href === '/tools/' && current.startsWith(href) ? ' class="current" aria-current="location"' : ''}>${copy(tr, en)}</a>`).join('')}</nav>
+    <nav class="site-nav" id="portal-navigation" aria-label="Ana menü">${items.map(([href, tr, en]) =>
+      `<a href="${href}"${current === href ? ' class="current" aria-current="page"' : ['/tools/','/security/'].includes(href) && current.startsWith(href) ? ' class="current" aria-current="location"' : ''}>${copy(tr, en)}</a>`).join('')}</nav>
     <div class="actions">${current === '/' ? '<button class="icon-button" id="open-search" type="button" aria-label="Ara"><span class="search-icon" aria-hidden="true"></span></button>' : ''}
       <button class="icon-button" id="theme" type="button" aria-label="Temayı değiştir"><span aria-hidden="true">☼</span></button>
-      <button class="lang-toggle" id="language" type="button" aria-label="Switch to English" lang="en">EN</button></div>
+      <button class="lang-toggle" id="language" type="button" aria-label="Switch to English" lang="en">EN</button>
+      <button class="icon-button portal-menu-toggle" id="portal-menu-toggle" type="button" aria-controls="portal-navigation" aria-expanded="false">${copy('Menü','Menu')}</button></div>
     </div></header>`;
 }
 
@@ -403,6 +405,7 @@ export function renderPages(root, useLocalStatus = false, catalog) {
     ['/radar/index.html', radarPage(root, stories, useLocalStatus)],
     ['/videos/index.html', videosPage(officialVideos(root))],
     ...renderToolPages(page),
+    ...renderSecurity(root,page),
     ['/news/index.html', page('/news/', ['Haber Arşivi', 'News Archive'], 'Teknoloji haberleri arşivi.',
       `<section class="page-intro"><h1>${copy('Haber Arşivi', 'News Archive')}</h1></section>
       <ul>${stories.map(story => `<li>${timestamp(story.publishedAt)} · ${copy(...categories[story.category])} · ${link(story, copy(story.title.tr, story.title.en))}</li>`).join('')}</ul>`)],
