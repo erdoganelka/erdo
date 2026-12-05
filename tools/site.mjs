@@ -3,6 +3,7 @@ import { copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSy
 import { extname, join, relative, resolve, sep, posix } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { brandLegacyPage, renderPages, renderReviewPages } from './render-portal.mjs';
+import { toolIllustrations } from './render-tools.mjs';
 import { approvedMedia } from './media.mjs';
 import { safeEditorialSvg } from './automation/editorial-illustration.mjs';
 
@@ -15,6 +16,7 @@ const articles = readdirSync(new URL('blog/', root), { withFileTypes: true })
   .filter(entry => entry.isFile() && /^[a-z0-9-]+\.html$/.test(entry.name))
   .map(entry => '/blog/' + entry.name);
 const portalAssets = ['portal.css', 'portal.js', 'contact.js', 'media-player.js', 'icon.svg',
+  'tools-center.css', 'tools-center.js', 'tool-logic.mjs', ...toolIllustrations,
   ...['ai', 'security', 'cloud', 'oss', 'guides', 'projects'].map(category => 'category-' + category + '.svg'),
   ...['hero', 'security', 'cloud'].flatMap(name => [name + '.jpg', name + '-small.jpg']),
   'video-google.svg', 'video-nvidia.svg', 'video-apple.svg', 'loopwords-illustration.svg', 'loopwords-logo2.png', 'article-node-lts.svg']
@@ -127,7 +129,8 @@ if (shipping) {
     '.jpg': 'image/jpeg',
     '.webp': 'image/webp',
     '.svg': 'image/svg+xml',
-    '.js': 'text/javascript; charset=utf-8'
+    '.js': 'text/javascript; charset=utf-8',
+    '.mjs': 'text/javascript; charset=utf-8'
   };
   const port = Number(process.env.PORTAL_PREVIEW_PORT || 5100);
 

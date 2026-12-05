@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 104" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="face" x2=".85" y2="1"><stop stop-color="#426d8b"/><stop offset="1" stop-color="#162638"/></linearGradient>
+    <linearGradient id="steel" x2=".8" y2="1"><stop stop-color="#b9e9ff"/><stop offset="1" stop-color="#568aad"/></linearGradient>
+  </defs>
+  <ellipse cx="56" cy="94" rx="43" ry="7" fill="#23465f" opacity=".22"/>
+  <path d="M56 42v16m0-5L23 70m33-17 34 17M23 70v4m67-4v4" fill="none" stroke="#a6ddff" stroke-width="2"/><g transform="translate(39 19)"><path d="M0 9 16 1 34 9v13l-18 9L0 22Z" fill="#263e53" stroke="#a6ddff" stroke-width="2"/><path d="M0 9l16 8 18-8M16 17v14" fill="none" stroke="#a6ddff" stroke-width="2"/><circle cx="8" cy="17" r="2" fill="#b8e7ff"/></g><g transform="translate(6 66)"><path d="M0 9 16 1 34 9v13l-18 9L0 22Z" fill="#263e53" stroke="#a6ddff" stroke-width="2"/><path d="M0 9l16 8 18-8M16 17v14" fill="none" stroke="#a6ddff" stroke-width="2"/><circle cx="8" cy="17" r="2" fill="#b8e7ff"/></g><g transform="translate(73 66)"><path d="M0 9 16 1 34 9v13l-18 9L0 22Z" fill="#263e53" stroke="#a6ddff" stroke-width="2"/><path d="M0 9l16 8 18-8M16 17v14" fill="none" stroke="#a6ddff" stroke-width="2"/><circle cx="8" cy="17" r="2" fill="#b8e7ff"/></g><circle cx="56" cy="54" r="4" fill="#b8e7ff"/>
+</svg>
