@@ -34,7 +34,7 @@ permissions:
 
 jobs:
   dry-run:
-    if: ${{ github.event.repository.private == false && !inputs.deployment_canary && !inputs.pexels_test }}
+    if: ${{ github.ref != 'refs/heads/master' && github.event.repository.private == false && !inputs.deployment_canary && !inputs.pexels_test }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

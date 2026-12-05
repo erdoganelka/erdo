@@ -136,3 +136,9 @@ Faz 03.3 ve 03.4 sahibi tarafından TECHNICALLY_ACCEPTED / RELEASE_READY_LOCAL. 
 ## Faz 03.6 · Sürüm hazırlığı
 
 Groq Free **OWNER_VERIFIED**. Dokuz onaylı TR/EN makale ve mevcut WebP görselleri sürüm kapsamındadır. Phase 03.5 canary tekrarlanmadı. Pexels secret adı PEXEL. Otomasyon anahtarı ve zamanlama kapalı. [Sağlayıcı ve aktivasyon koşulları](PORTAL_AUTOMATION.md)
+
+### Faz 03.6 · Doğrulama sonucu
+
+Sürüm commit'i 6bea3bf5f6280e10bef425640938ea2845cf0c4d uzak phase-03/automation ile eşleşti. [PR #4](https://github.com/erdoganelka/erdo/pull/4) açık ve merge edilmedi. Cloudflare preview build 6595b851-dd53-4090-96e8-df314b99ce62 başarılı ve aynı SHA'ya bağlı. Erişilebilir HTTP preview adresi kontrol çıktısında yok. Canlı üretim d76666e04fb3e5cfdd141b4bfcdfdafd6ab63a70.
+
+[Actions 47441876805](https://github.com/erdoganelka/erdo/actions/runs/47441876805) Pexels ilk testi başarılı: 22 sn runner, 1 arama (HTTP 200), 1 indirme, 0 Groq/Pixabay. Faz 03.5'ten 2 metin geçerli bulundu, birinin görseli minimum test kapsamında işlendi. [Ayrı yerel aday](http://localhost:5112/news/source-b7bcbd75411bbe93/) ve iki WebP HTTP 200. Dokuz onaylı makalenin release paketi ayrı ve değişmeden kaldı. Gözetimsiz Pexels için yazılı kapsam teyidi bekliyor.
