@@ -458,6 +458,169 @@
           "width": 960
         }
       ]
+    },
+    {
+      "id": "4f74d0be62886077",
+      "slug": "source-4f74d0be62886077",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "ai",
+      "sourceName": "OpenAI",
+      "sourceUrl": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+      "sourceHeadline": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-05T09:00:00.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "OpenAI ve Anthropic, Şifreleme Zayıflıklarını Vurguluyor, Hızlı Post‑Quantum Standartlara Geçişi Öneriyor",
+        "en": "OpenAI and Anthropic Highlight Cryptography Weaknesses, Urge Quick Shift to Post‑Quantum Standards"
+      },
+      "summary": {
+        "tr": "OpenAI ve Anthropic, mevcut çevrimiçi şifrelemedeki açıkları ortaya koydu ve NIST’in post‑quantum standartlarının güvenli olduğunu belirterek hızlı benimsenmesini önerdi.",
+        "en": "OpenAI and Anthropic revealed vulnerabilities in current online cryptography and called for rapid adoption of NIST’s post‑quantum standards, which remain secure."
+      },
+      "body": {
+        "tr": [
+          "Bir ortak açıklamada, OpenAI ve Anthropic, çevrimiçi yaygın olarak kullanılan bazı şifreleme yöntemlerinin yeni tehditlere karşı savunmasız olduğunu duyurdu. Bu açıkların birden fazla platformda veri güvenliğini tehlikeye atabileceğini vurguladılar.",
+          "Her iki kuruluş da etkili algoritmaların kuantum tabanlı saldırılara karşı savunmasız olduğunu belirtti; bu saldırılar şifrelemeyi klasik bilgisayarlardan çok daha hızlı kırabilir. NIST’in post‑quantum şifreleme standartlarına geçiş yapılmasını önerdiler.",
+          "Bu açıklama, mevcut şifreleme protokollerine dayanan sektörlerin güvenlik önlemlerini güncellemeleri gerektiğini vurguluyor. Post‑quantum standartlara geçiş hâlâ devam ederken, henüz yükseltme yapılmamış sistemler için anlık risk önemli kalıyor."
+        ],
+        "en": [
+          "In a joint statement, OpenAI and Anthropic announced that certain cryptographic methods widely used online are vulnerable to emerging threats. They emphasized that these weaknesses could compromise data security across multiple platforms.",
+          "Both organizations highlighted that the affected algorithms are susceptible to quantum‑based attacks, which can break encryption faster than classical computers. They recommend transitioning to NIST’s post‑quantum cryptographic standards, which are designed to resist such attacks.",
+          "The announcement underscores the urgency for industries relying on current cryptographic protocols to update their security measures. While the shift to post‑quantum standards is still in progress, the immediate risk remains significant for systems not yet upgraded."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-4f74d0be62886077-0.svg",
+          "mediaType": "editorial-illustration",
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/news/source-4f74d0be62886077/",
+          "license": "First-party editorial illustration",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Kalkan ve doğrulama işareti: OpenAI ve Anthropic, Şifreleme Zayıflıklarını Vurguluyor, Hızlı Post‑Quantum Standartlara Geçişi Öneriyor",
+            "en": "Shield and verification mark: OpenAI and Anthropic Highlight Cryptography Weaknesses, Urge Quick Shift to Post‑Quantum Standards"
+          },
+          "approvedLocal": true
+        }
+      ]
+    },
+    {
+      "id": "d5586bff1aad9fb6",
+      "slug": "source-d5586bff1aad9fb6",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "ai",
+      "sourceName": "OpenAI",
+      "sourceUrl": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+      "sourceHeadline": "Sierra completes 3 months of work in 2 days with Codex",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-04T00:00:00.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Sierra, Codex ile AI Platformu Geliştirmeyi Hızlandırdı",
+        "en": "Sierra Accelerates AI Platform Development with Codex"
+      },
+      "summary": {
+        "tr": "Sierra, Codex kullanarak çalışanların cevap bulmasını, toplantı hazırlığı yapmasını ve kod göndermesini sağlayan dahili bir AI platformunu hızla geliştirdi.",
+        "en": "Sierra used Codex to rapidly build an internal AI platform, enabling employees to find answers, prepare for meetings, and ship code efficiently."
+      },
+      "body": {
+        "tr": [
+          "Sierra, Codex'i kullanarak üç aylık geliştirme sürecini sadece iki gün içinde tamamladı. Platform, çalışanların bilgi bulmasını, toplantı hazırlığı yapmasını ve kod göndermesini destekliyor.",
+          "Codex, Sierra'nın kod üretimi ve dokümantasyon görevlerini otomatikleştirmesini sağladı. AI platformu, mevcut araçlarla entegre olarak iş akışını hızlandırır ve manuel çabayı azaltır.",
+          "Platform, Sierra’nın ekiplerinde üretkenliği artırarak bilgiye daha hızlı erişim ve kod dağıtımını hızlandırıyor. Ayrıca çalışanların rutin görevlerde harcadığı süreyi azaltıyor."
+        ],
+        "en": [
+          "Sierra completed three months of development work in just two days by leveraging Codex. The platform assists staff in locating information, preparing for meetings, and shipping code.",
+          "Codex enabled Sierra to automate code generation and documentation tasks. The AI platform integrates with existing tools to streamline workflow and reduce manual effort.",
+          "The platform has increased productivity across Sierra’s teams, allowing faster access to information and quicker code deployment. It also reduces the time employees spend on routine tasks."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-d5586bff1aad9fb6-0.svg",
+          "mediaType": "editorial-illustration",
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/news/source-d5586bff1aad9fb6/",
+          "license": "First-party editorial illustration",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Birbirine bağlı düğümler: Sierra, Codex ile AI Platformu Geliştirmeyi Hızlandırdı",
+            "en": "Interconnected nodes: Sierra Accelerates AI Platform Development with Codex"
+          },
+          "approvedLocal": true
+        }
+      ]
+    },
+    {
+      "id": "343a6f28f0dcc919",
+      "slug": "source-343a6f28f0dcc919",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "security",
+      "sourceName": "Microsoft Security Blog",
+      "sourceUrl": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor",
+      "sourceHeadline": "Unpacking the SoftwareOK attack chain: A Python RAT and native backdoor",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-03T02:34:26.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Microsoft, Q-Dir ve DesktopOK Kurulumlarında Python RAT’ı İnceliyor",
+        "en": "Microsoft Investigates Python RAT in Q-Dir and DesktopOK Installers"
+      },
+      "summary": {
+        "tr": "Microsoft, Q-Dir ve DesktopOK kurulumlarında yer alan Python tabanlı RAT’ı inceleyerek Windows cihazlarına kalıcı uzaktan erişim sağlamasını araştırıyor.",
+        "en": "Microsoft is examining tampered Q-Dir and DesktopOK installers that embedded a Python-based RAT, allowing persistent remote access to Windows devices."
+      },
+      "body": {
+        "tr": [
+          "Microsoft, Q-Dir ve DesktopOK kurulumlarını Python tabanlı bir uzaktan erişim trojanı (RAT) içerecek şekilde değiştirilmiş olarak incelemeye aldı. Bu kötü amaçlı kod, saldırganların Windows sistemleri üzerinde kalıcı kontrol elde etmesini sağladı.",
+          "RAT, Python betikleri kullanarak geri kapı oluşturacak şekilde değiştirilen kurulum ikili dosyaları aracılığıyla dağıtıldı. Çalıştırıldığında, Python kodu komut‑ve‑kontrol sunucularına bağlanarak uzaktan komutlar ve veri sızdırma için kalıcı bir kanal oluşturdu.",
+          "Microsoft’un güvenlik ekibi, geri kapının yeniden başlatmalarda ve güncellemelerde aktif kalabileceğini, uzun vadeli casusluk için imkan sağladığını doğruladı. Araştırma devam etmektedir ve kullanıcılar kurulumdan önce kurulum bütünlüğünü doğrulamaları önerilmektedir."
+        ],
+        "en": [
+          "Microsoft has opened an investigation into Q-Dir and DesktopOK installers that were altered to include a Python-based remote access trojan (RAT). The malicious code enabled attackers to maintain persistent control over compromised Windows systems.",
+          "The RAT was delivered through modified installer binaries that leveraged Python scripts to establish a backdoor. Once executed, the Python code connected to command‑and‑control servers, creating a persistent channel for remote commands and data exfiltration.",
+          "Microsoft’s security team confirmed that the backdoor could remain active across reboots and updates, enabling long‑term espionage. The investigation is ongoing, and users are advised to verify installer integrity before installation."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-343a6f28f0dcc919-0.svg",
+          "mediaType": "editorial-illustration",
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/news/source-343a6f28f0dcc919/",
+          "license": "First-party editorial illustration",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Kalkan ve doğrulama işareti: Microsoft, Q-Dir ve DesktopOK Kurulumlarında Python RAT’ı İnceliyor",
+            "en": "Shield and verification mark: Microsoft Investigates Python RAT in Q-Dir and DesktopOK Installers"
+          },
+          "approvedLocal": true
+        }
+      ]
     }
-  ]
+  ],
+  "editorialFreshness": {
+    "sourceCheckAt": "2026-12-05T20:28:00.358Z",
+    "publishedAt": "2026-12-05T20:28:23.555Z"
+  }
 }
