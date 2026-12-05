@@ -1,5 +1,17 @@
 # Teknoloji portalı otomasyon planı
 
+## Faz 03.9A · Güncel üretim işletimi
+
+Ana edisyonlar UTC 00:17, 06:17, 12:17, 18:17. Dubai 04:17, 10:17, 16:17, 22:17. Aynı saatlerin 47. dakikasında bir kurtarma tetiklemesi vardır. Edisyon anahtarı iki tetiklemede aynıdır ve iki saat sonra geçersiz olur. Üretim concurrency grubu ve üç gün saklanan claim artifact aynı edisyon için ikinci kaynak veya AI çalışmasını önler. Claim alındıktan sonraki hatalar otomatik olarak aynı edisyonda yeniden AI isteği başlatmaz. 00:17 ve 12:17 edisyonlarına TV ve GitHub toplaması dahildir. Mevcut editoryal onay ve yayın kapsamı geçerlidir.
+
+Üretim tabanı ve güncel master, sağlayıcı erişiminden önce doğrulanır. Yayın işi Git karşılaştırmasını tekrar yapar, normal push kullanır ve canlı SHA ile Cloudflare build kimliğini raporlar. Edisyon özeti, zaman aralığını, zaman damgasını, kaynak sonuçlarını, adayları, redleri ve sağlayıcı kullanımını kaydeder. Arşiv yalnız dağıtıma ulaşan son edisyonun kaynak kontrolü ve yayın zamanını gösterir. İçeriksiz edisyonlar Actions geçmişinde kalır ve dağıtım çıkarmaz.
+
+TÜBİTAK'ın resmî duyuru RSS akışı etkin. Yalnız tarihli ve doğrulanabilir duyurular değerlendirilir. Kaynak metni ve görseli yayımlanmaz. 24 saat içindeki adaylara öncelik verilir ve 72 saat sınırı uygulanır. Webtekno, DonanımHaber, Technopat ve Webrazzi akışları erişilebilirdi ancak bu çalışmada otomatik editoryal işleme kapsamı doğrulanmadı. ShiftDelete.Net'in yeniden kullanım şartı değiştirilmemiş tam kopyaya dayanıyor. AA web haberi kullanımı için abonelik belirtiyor. USOM güvenlik yayınlarının Siber Güvenlik Başkanlığı'na geçtiğini duyurdu ve eski RSS adayı XML döndürmedi. Bu kaynaklar pasif. Uluslararası kaynaklar korunur.
+
+Birincil zamanlayıcı GitHub Actions. GitHub-hosted standard runner herkese açık depoda ücretsiz. Workers Free hesap başına beş Cron Trigger destekler. Zamanlanmış çalıştırma hâlâ oluşmazsa ayrı, HTTP rotası olmayan Worker'da tek `17 0,6,12,18 * * *` tetiklemesi değerlendirilebilir. Geçişte GitHub cron kaldırılır. GitHub tarafında yalnız bu depo için Actions: Read and write yetkili süreli fine-grained token kullanılır ve Worker secret olarak saklanır. GitHub workflow'a edisyon anahtarını doğrulayan dispatch girdisi eklenmeden haricî dispatch etkinleştirilmez. Bu seçenek şu an devrede değildir.
+
+Acil durdurma için GitHub → Settings → Secrets and variables → Actions → Variables → `PORTAL_PUBLICATION_ACTIVATION` değerini `paused` yapın ve devam eden Portal edition publication çalışmasını iptal edin. Acil geri dönüş referansı hotfix öncesi `ae173e6`, Cloudflare build `e67a8abc-11d3-4e4f-a00a-9112c5564332`. Kalıcı geri dönüş için güncel master'dan hotfix merge commit'ini revert eden PR açılır.
+
 ## Faz 1
 
 Portal, Node ile önceden oluşturulan HTML ve bağımlılıksız CSS/JavaScript ile mevcut Cloudflare Workers Static Assets dağıtımını kullanır. `portal/stories.json` örnek içerik kaynağıdır ve yayın paketinin dışında kalır. `tools/render-portal.mjs` bu kayıtları HTML'e dönüştürür. Arama ve kategori filtreleri tarayıcıda çalışır. Portal metinleri TR ve EN alanlarına ayrılmıştır. Dil seçimi tarayıcıda saklanır. Ayrı dil URL'leri ve hreflang, iki dilde kalıcı makale adresleri hazır olduğunda eklenir.
@@ -254,3 +266,7 @@ Groq Free sahibi tarafından doğrulandı. PORTAL_PEXELS_UNATTENDED ve PORTAL_PI
 Zamanlama: 00:17, 06:17, 12:17, 18:17 UTC, Dubai 04:17, 10:17, 16:17, 22:17. Video/GitHub 00:17 ve 12:17 UTC. Başarılı kontrollü yayından sonra tek seferlik dispatch alanı kaldırıldı. PORTAL_PUBLICATION_ACTIVATION=approved her iki job için zorunlu. Başarısız editoryal aday karantinaya gider, boş edisyon commit veya Cloudflare deploy oluşturmaz. Pexels ve Pixabay gözetimsiz değişkenleri tanımsızdır; PEXEL eşlemesi yalnız ilgili izin kapısı açılırsa kullanılır. Geçerli makale için yerel özgün SVG üretimi stok sağlayıcıdan bağımsız çalışır.
 
 30 günlük plan: 120 hazırlık, en çok 120 yayın işi, en çok 360 Groq üretim + 360 denetim, mevcut sağlayıcı politikasıyla 0 stok araması. Üretim işi 62 sn örneğinde yuvarlanınca 2 dakika, bir dakikalık hazırlık varsayımıyla 120–360 eşdeğer dakika. Standart public runner kullanılıyor, diğer hesap tüketimi ve Workers Builds dakika toplamı ölçülmedi. Acil durdurma için GitHub Settings → Secrets and variables → Actions → Variables altında PORTAL_PUBLICATION_ACTIVATION silinir veya approved dışına alınır; Actions → Portal edition publication workflow devre dışı bırakılır ve açık koşular iptal edilir. Gerekirse Cloudflare'da son doğrulanmış sürüme dönülür ve sorunlu bot SHA'sı ayrı revert ile geri alınır.
+
+### Faz 03.9 · Etkinleştirme kanıtı
+
+[PR #7](https://github.com/erdoganelka/erdo/pull/7) kontroller sonrası birleşti. Canlı master 51972cf36a9410a77e1bec990d799800503163c5, Cloudflare build dd722dd5-166a-41f8-8988-e441471cbfb2. GitHub workflow active ve PORTAL_PUBLICATION_ACTIVATION=approved doğrulandı. Pexels ve Pixabay gözetimsiz kapıları kapalı. İlk cron koşusu bu oturumda gözlemlenmedi. Önceki doğrulanmış 10 makalelik rollback noktası 055224215017438d7b91c07f90b88800bf957979 / 3d2d0cdc-2d0c-412f-aa93-bf08cfa01db2. Rollback öncesi yayın kapatılır.

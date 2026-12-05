@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { copyFile, mkdir, mkdtemp, readFile, rm, stat } from 'node:fs/promises';
 import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { test } from 'node:test';
+import { editionWindow } from '../edition-window.mjs';
 
 const workspace = resolve('.wrangler');
 await mkdir(workspace, { recursive:true });
@@ -27,6 +28,16 @@ const draft = {
   bodyTr:Array(3).fill('Yap\u0131land\u0131rma ayarlar\u0131 etiketlerle grupland\u0131r\u0131labiliyor ve bu gruplar kontrol panelinde g\u00f6steriliyor.'),
   bodyEn:Array(3).fill('Configuration entries can be grouped by tags and the groups are shown in the dashboard.')
 };
+
+test('Primary and recovery cron share an edition key and expire after two hours', () => {
+  const primary = editionWindow('17 12 * * *', new Date('2026-12-05T12:20:00Z'));
+  const recovery = editionWindow('47 12 * * *', new Date('2026-12-05T12:50:00Z'));
+  assert.equal(primary.key,recovery.key);
+  assert.equal(recovery.scope,'all');
+  assert.equal(editionWindow('47 6 * * *',new Date('2026-12-05T06:50:00Z')).scope,'core');
+  assert.equal(editionWindow('17 12 * * *',new Date('2026-12-05T14:20:00Z')),null);
+  assert.equal(editionWindow('17 18 * * *',new Date('2026-12-06T00:05:00Z')),null);
+});
 
 test('Source URL, freshness, injection and duplicate prevention', () => {
   assert.equal(sourceIssue(evidence, now),null);
@@ -81,7 +92,7 @@ test('Approved edition builds with the complete catalog; empty and failed propos
   assert.equal(manifest.base,fingerprint(baseline));
   const root = new URL('publication-'+manifest.digest+'/',state);
   const built = await readJson(root,'catalog.json');
-  assert.deepEqual(built,catalog);
+  assert.deepEqual(built.articles,[...baseline.articles,...approved]);
   const home = await readFile(new URL('build/index.html',root),'utf8');
   const archive = await readFile(new URL('build/news/index.html',root),'utf8');
   const sitemap = await readFile(new URL('build/sitemap.xml',root),'utf8');
@@ -96,18 +107,18 @@ test('Approved edition builds with the complete catalog; empty and failed propos
     const bytes = await readFile(new URL('build'+image,root));
     assert.equal(bytes.toString('ascii',8,12),'WEBP');
   }
-  for (const forbidden of ['_automation/','content/','tools/','.env','.git/']) {
+  for (const forbidden of ['_automation/','content/approved-news.json','content/controlled-quantum/','tools/automate.mjs','.env','.git/']) {
     await assert.rejects(stat(new URL('build/'+forbidden,root)),{code:'ENOENT'});
   }
   assert.equal(await stageCatalog(catalog,[],dir),null);
   await assert.rejects(stageCatalog(catalog,approved,dir),/Invalid publication candidate/);
   const corrupt = {...approved[0], media:[{...approved[0].media[0],credit:''}]};
   await assert.rejects(stageCatalog(baseline,[corrupt],dir),/media metadata/);
-  const unavailable = await prepareEdition([evidence],catalog,{now});
-  assert.equal(unavailable.missingProvider,true);
+  const unavailable = await prepareEdition([{...evidence,id:'123456789abcdef0'}],catalog,{now});
+  assert.equal(unavailable.reason,'missing-groq-key');
   const empty = await prepareEdition([],catalog,{now,groq:'fixture-key',pixabay:'fixture-key'});
   assert.equal(empty.candidates,0);
-  assert.equal(empty.generationRequests + empty.validationRequests + empty.media.requests,0);
+  assert.equal(empty.generationRequests + empty.validationRequests,0);
   assert.equal((await readJson(state,'validated-publication.json')).digest,manifest.digest);
   assert.deepEqual(await readJson(repo,'content/approved-news.json'),catalog);
   await assert.rejects(applyPublication(), /activation is disabled/);

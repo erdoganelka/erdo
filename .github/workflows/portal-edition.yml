@@ -9,8 +9,15 @@ on:
         options: [core, all]
         default: core
   schedule:
-    - cron: '17 0,12 * * *'
-    - cron: '17 6,18 * * *'
+    - cron: '17 0 * * *'
+    - cron: '17 6 * * *'
+    - cron: '17 12 * * *'
+    - cron: '17 18 * * *'
+    # One recovery trigger per window. An existing claim skips all source/provider work.
+    - cron: '47 0 * * *'
+    - cron: '47 6 * * *'
+    - cron: '47 12 * * *'
+    - cron: '47 18 * * *'
 
 permissions:
   contents: read
@@ -23,16 +30,45 @@ jobs:
     if: ${{ vars.PORTAL_PUBLICATION_ACTIVATION == 'approved' && github.ref == 'refs/heads/master' && !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
     outputs:
       directory: ${{ steps.edition.outputs.directory }}
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
+      - name: Identify edition and check claim
+        id: window
+        env:
+          COLLECTION_SCOPE: ${{ inputs.collection_scope }}
+          TRIGGER_SCHEDULE: ${{ github.event.schedule }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node tools/edition-window.mjs
+      - name: Check live baseline before provider calls
+        if: steps.window.outputs.key != ''
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/master | cut -f1)"
+          live=$(node tools/publish-edition.mjs live-sha)
+          git merge-base --is-ancestor "$live" HEAD
+          git diff --quiet "$live" HEAD -- . ':(exclude).github/workflows/**' ':(exclude)docs/**'
+          echo "Verified live baseline: $live" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: steps.window.outputs.key != ''
+        with:
+          name: ${{ steps.window.outputs.key }}
+          path: .wrangler/edition/claim.json
+          include-hidden-files: true
+          retention-days: 3
+          if-no-files-found: error
       - uses: actions/cache@v4
+        if: steps.window.outputs.key != ''
         with:
           path: |
             .wrangler/automation/pexels-cache-*.json
@@ -47,33 +83,34 @@ jobs:
           key: portal-edition-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: portal-edition-v1-
       - name: Prepare WebP encoder
-        if: ${{ vars.PORTAL_PEXELS_UNATTENDED == 'approved' || vars.PORTAL_PIXABAY_UNATTENDED == 'approved' }}
+        if: ${{ steps.window.outputs.key != '' && (vars.PORTAL_PEXELS_UNATTENDED == 'approved' || vars.PORTAL_PIXABAY_UNATTENDED == 'approved') }}
         run: |
           if ! command -v ffmpeg >/dev/null; then
             sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 update
             sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 install -y --no-install-recommends ffmpeg
           fi
       - name: Prepare and validate edition
+        if: steps.window.outputs.key != ''
         id: edition
         env:
-          COLLECTION_SCOPE: ${{ inputs.collection_scope }}
-          TRIGGER_SCHEDULE: ${{ github.event.schedule }}
+          COLLECTION_SCOPE: ${{ steps.window.outputs.scope }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           PEXELS_API_KEY: ${{ vars.PORTAL_PEXELS_UNATTENDED == 'approved' && secrets.PEXEL || '' }}
           PIXABAY_API_KEY: ${{ vars.PORTAL_PIXABAY_UNATTENDED == 'approved' && secrets.PIXABAY_API_KEY || '' }}
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          # Use the trigger's expression even if GitHub queues a scheduled run late.
-          scope="${COLLECTION_SCOPE:-core}"
-          if [[ "$TRIGGER_SCHEDULE" == '17 0,12 * * *' ]]; then scope=all; fi
-          node tools/automate.mjs "$scope" --prepare-publication --confirm-groq-free --confirm-pexels-free --confirm-pixabay-free
+          node tools/automate.mjs "$COLLECTION_SCOPE" --prepare-publication --confirm-groq-free --confirm-pexels-free --confirm-pixabay-free
           node --input-type=module -e '
             import fs from "node:fs";
             const r = JSON.parse(fs.readFileSync(".wrangler/automation/release-report-" + process.argv[1] + ".json"));
             const digest = r.automatedEdition?.manifest?.digest;
             if (/^[a-f0-9]{64}$/.test(digest ?? "")) fs.appendFileSync(process.env.GITHUB_OUTPUT, "directory=publication-" + digest + "\n");
-          ' "$scope"
+            const claim = JSON.parse(fs.readFileSync(".wrangler/edition/claim.json"));
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, ["### Editorial preparation", "", "~~~json",
+              JSON.stringify({ ...claim, sources: r.sources.news, discovered: r.editorial.sourceRecords, edition: r.automatedEdition }, null, 2),
+              "~~~", ""].join("\n"));
+          ' "$COLLECTION_SCOPE"
       - uses: actions/upload-artifact@v4
         if: steps.edition.outputs.directory != ''
         with:
@@ -121,4 +158,8 @@ jobs:
           git add -- content/approved-news.json portal/
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish validated editorial edition'
           git push origin HEAD:refs/heads/master
-          node tools/publish-edition.mjs verify "$(git rev-parse HEAD)"
+          sha=$(git rev-parse HEAD)
+          echo "Publication commit: $sha" >> "$GITHUB_STEP_SUMMARY"
+          result=$(node tools/publish-edition.mjs verify "$sha")
+          echo "$result"
+          echo "$result" >> "$GITHUB_STEP_SUMMARY"
