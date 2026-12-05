@@ -19,7 +19,7 @@ const articles = readdirSync(new URL('blog/', root), { withFileTypes: true })
   .map(entry => '/blog/' + entry.name);
 const portalAssets = ['portal.css', 'portal.js', 'contact.js', 'media-player.js', 'icon.svg',
   'tools-center.css', 'tools-center.js', 'tool-logic.mjs', ...toolIllustrations,
-  'security.css', 'security.js', 'security-format.mjs', 'security-brands.mjs', 'security-intel.svg', 'navigation.js', ...vendorAssets,
+  'security.css', 'security.js', 'security-format.mjs', 'security-brands.mjs', 'security-intel.svg', 'navigation.js', 'advisories.js', ...vendorAssets,
   ...['ai', 'security', 'cloud', 'oss', 'guides', 'projects'].map(category => 'category-' + category + '.svg'),
   ...['hero', 'security', 'cloud'].flatMap(name => [name + '.jpg', name + '-small.jpg']),
   'video-google.svg', 'video-nvidia.svg', 'video-apple.svg', 'loopwords-illustration.svg', 'loopwords-logo2.png', 'article-node-lts.svg']
@@ -92,24 +92,24 @@ if (shipping) {
   }
 
   const publicPaths = new Set([...directories, '/_redirects', '/_headers', ...files]);
-  const expiredCves = [];
+  const expiredSecurityDetails = [];
   for (const entry of readdirSync(outputPath, { recursive: true, withFileTypes: true })) {
     const path = '/' + relative(outputPath, join(entry.parentPath, entry.name)).split(sep).join('/');
-    if (!publicPaths.has(path) && entry.isDirectory() && /^\/security\/cve\/CVE-\d{4}-\d{4,}$/.test(path)) {
+    if (!publicPaths.has(path) && entry.isDirectory() && /^\/security\/(?:cve\/CVE-\d{4}-\d{4,}|advisories\/(?:microsoft|red_hat|ubuntu)-[a-z0-9-]+)$/.test(path)) {
       const directory = join(entry.parentPath, entry.name);
       const children = readdirSync(directory,{withFileTypes:true});
       if (children.length === 1 && children[0].name === 'index.html' && children[0].isFile() &&
           readFileSync(join(directory,'index.html'),'utf8').includes('https://erdoganozdemir.com'+path+'/')) {
-        expiredCves.push(directory);
+        expiredSecurityDetails.push(directory);
         continue;
       }
     }
-    if (entry.isFile() && entry.name === 'index.html' && expiredCves.includes(entry.parentPath)) continue;
+    if (entry.isFile() && entry.name === 'index.html' && expiredSecurityDetails.includes(entry.parentPath)) continue;
     if (!publicPaths.has(path) || (directories.has(path) ? !entry.isDirectory() : !entry.isFile())) {
       throw new Error('Unexpected entry in .cloudflare-assets. Use a clean output directory.');
     }
   }
-  for (const directory of expiredCves) {
+  for (const directory of expiredSecurityDetails) {
     unlinkSync(join(directory,'index.html'));
     rmdirSync(directory);
   }
