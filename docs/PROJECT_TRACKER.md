@@ -152,3 +152,9 @@ Quantum Leap, 3 Aralık tarihli resmî duyuru ve mevcut Pexels görseliyle ayrı
 ## Faz 03.8 / 03.9 · Kontrollü yayın ve otomasyon
 
 PR #5 master a4a08e7 ile birleşti. İlk kontrolde canlı dokuz kayıt 5a1901f / df3e34de-9cac-4604-8665-83940002e608 üzerinden servis ediliyordu. Sahip Quantum Leap paketini kontrollü yayın için onayladı. Paketin önkoşulları ve iki yerel WebP özeti doğrulandı. Pexels ve Pixabay gözetimsiz çağrıları kapalı; makaleye özgü yerel SVG yedeği derleme testinden geçti. Cron yalnız başarılı Actions yayını ve canlı doğrulamadan sonra ayrı değişiklikle açılır.
+
+### Kontrollü yayın sonucu
+
+[Actions 47493790240](https://github.com/erdoganelka/erdo/actions/runs/47493790240) başarılı. İlk kontrollü yayın 055224215017438d7b91c07f90b88800bf957979, Cloudflare build 3d2d0cdc-2d0c-412f-aa93-bf08cfa01db2. [Quantum Leap](https://erdoganozdemir.com/news/source-b7bcbd75411bbe93/) canlı, dokuz eski makale ile toplam 10 kayıt. İki WebP, iki dilli metin, kaynak, atıf, arşiv ve sitemap doğrulandı. Groq/Pexels/Pixabay 0 çağrı. Actions 7 sn hazırlık ve 62 sn yayın, 74 sn duvar süresi.
+
+Zamanlama 00:17, 06:17, 12:17, 18:17 UTC (Dubai 04:17, 10:17, 16:17, 22:17). Video/GitHub 00:17 ve 12:17 UTC. Gözetimsiz stok sağlayıcı değişkenleri kapalı tutulur ve özgün yerel SVG yedeği kullanılır. Her iki job PORTAL_PUBLICATION_ACTIVATION=approved gerektirir.
