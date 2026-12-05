@@ -1,9 +1,11 @@
 import { createServer } from 'node:http';
-import { copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, rmdirSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { extname, join, relative, resolve, sep, posix } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { brandLegacyPage, renderPages, renderReviewPages } from './render-portal.mjs';
 import { toolIllustrations } from './render-tools.mjs';
+import { vendorAssets } from './render-security.mjs';
 import { approvedMedia } from './media.mjs';
 import { safeEditorialSvg } from './automation/editorial-illustration.mjs';
 
@@ -17,6 +19,7 @@ const articles = readdirSync(new URL('blog/', root), { withFileTypes: true })
   .map(entry => '/blog/' + entry.name);
 const portalAssets = ['portal.css', 'portal.js', 'contact.js', 'media-player.js', 'icon.svg',
   'tools-center.css', 'tools-center.js', 'tool-logic.mjs', ...toolIllustrations,
+  'security.css', 'security.js', 'security-format.mjs', 'security-brands.mjs', 'security-intel.svg', 'navigation.js', ...vendorAssets,
   ...['ai', 'security', 'cloud', 'oss', 'guides', 'projects'].map(category => 'category-' + category + '.svg'),
   ...['hero', 'security', 'cloud'].flatMap(name => [name + '.jpg', name + '-small.jpg']),
   'video-google.svg', 'video-nvidia.svg', 'video-apple.svg', 'loopwords-illustration.svg', 'loopwords-logo2.png', 'article-node-lts.svg']
@@ -40,7 +43,7 @@ const newsAssets = new Map(catalog.articles.flatMap(story => approvedMedia(story
   return [[asset, source]];
 }))));
 const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  [...pages.keys()].map(path => '<url><loc>https://erdoganozdemir.com' + path.replace(/index\.html$/, '') + '</loc></url>').join('\n') +
+  [...pages.keys()].filter(path => path.endsWith('.html')).map(path => '<url><loc>https://erdoganozdemir.com' + path.replace(/index\.html$/, '') + '</loc></url>').join('\n') +
   '\n</urlset>\n';
 pages.set('/sitemap.xml', sitemap);
 const files = [...pages.keys(), '/style.css', '/erdo_guncel.png', ...portalAssets, ...newsAssets.keys()];
@@ -61,6 +64,19 @@ for (const file of pages.keys()) {
   canonical.set(directory.slice(0, -1), directory);
 }
 
+const scriptHash = code => "'sha256-"+createHash('sha256').update(code.replace(/\r\n?/g,'\n')).digest('base64')+"'";
+const scripts = new Set([...pages].filter(([path])=>path.endsWith('.html')).flatMap(([,html])=>
+  [...html.matchAll(/<script\b(?![^>]*\bsrc\s*=)[^>]*>([\s\S]*?)<\/script>/gi)].map(([,code])=>scriptHash(code))));
+const securityHeaders = {
+  'Content-Security-Policy': ["default-src 'none'", "base-uri 'none'", "object-src 'none'", "frame-ancestors 'none'", "form-action 'self'",
+    "script-src 'self' https://static.cloudflareinsights.com " + [...scripts].join(' '),
+    "script-src-attr 'unsafe-hashes' " + ["setLang('en')","setLang('tr')"].map(scriptHash).join(' '),
+    "style-src 'self' https://fonts.googleapis.com", "style-src-attr 'unsafe-inline'", "font-src 'self' https://fonts.gstatic.com",
+    "img-src 'self' data: https://images.unsplash.com", "connect-src 'self'", "frame-src https://www.youtube-nocookie.com"].join('; '),
+  'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()'
+};
 if (shipping) {
   const commit = process.env.WORKERS_CI_COMMIT_SHA;
   const build = process.env.WORKERS_CI_BUILD_UUID;
@@ -75,12 +91,27 @@ if (shipping) {
     throw new Error('The Cloudflare output path must be a real directory.');
   }
 
-  const publicPaths = new Set([...directories, '/_redirects', ...files]);
+  const publicPaths = new Set([...directories, '/_redirects', '/_headers', ...files]);
+  const expiredCves = [];
   for (const entry of readdirSync(outputPath, { recursive: true, withFileTypes: true })) {
     const path = '/' + relative(outputPath, join(entry.parentPath, entry.name)).split(sep).join('/');
+    if (!publicPaths.has(path) && entry.isDirectory() && /^\/security\/cve\/CVE-\d{4}-\d{4,}$/.test(path)) {
+      const directory = join(entry.parentPath, entry.name);
+      const children = readdirSync(directory,{withFileTypes:true});
+      if (children.length === 1 && children[0].name === 'index.html' && children[0].isFile() &&
+          readFileSync(join(directory,'index.html'),'utf8').includes('https://erdoganozdemir.com'+path+'/')) {
+        expiredCves.push(directory);
+        continue;
+      }
+    }
+    if (entry.isFile() && entry.name === 'index.html' && expiredCves.includes(entry.parentPath)) continue;
     if (!publicPaths.has(path) || (directories.has(path) ? !entry.isDirectory() : !entry.isFile())) {
       throw new Error('Unexpected entry in .cloudflare-assets. Use a clean output directory.');
     }
+  }
+  for (const directory of expiredCves) {
+    unlinkSync(join(directory,'index.html'));
+    rmdirSync(directory);
   }
 
   for (const directory of directories) {
@@ -94,11 +125,15 @@ if (shipping) {
       copyFileSync(newsAssets.get(file) ?? new URL(file.slice(1), root), destination);
     }
   }
+  const cvePath = /^\/security\/cve\/CVE-/;
   const rules = [
-    ...Array.from(canonical, ([from, to]) => from + ' ' + to + ' 301'),
-    ...Array.from(rewrites, ([from, to]) => from + ' ' + to + ' 200')
+    ...Array.from(canonical, ([from, to]) => cvePath.test(from) ? null : from + ' ' + to + ' 301').filter(Boolean),
+    ...Array.from(rewrites, ([from, to]) => cvePath.test(from) ? null : from + ' ' + to + ' 200').filter(Boolean),
+    '/security/cve/:id /security/cve/:id/ 301',
+    '/security/cve/:id/ /security/cve/:id/index.html 200'
   ];
   writeFileSync(new URL('_redirects', output), rules.join('\n') + '\n');
+  writeFileSync(new URL('_headers', output), '/*\n'+Object.entries(securityHeaders).map(([key,value])=>'  '+key+': '+value).join('\n')+'\n');
 } else {
   const draftFile = new URL('.wrangler/automation/editorial-drafts.json', root);
   const drafts = (process.argv.includes('--automation-preview') || process.argv.includes('--editorial-review')) && existsSync(draftFile)
@@ -123,6 +158,7 @@ if (shipping) {
     : new Map();
   const contentTypes = {
     '.html': 'text/html; charset=utf-8',
+    '.json': 'application/json; charset=utf-8',
     '.xml': 'application/xml; charset=utf-8',
     '.css': 'text/css; charset=utf-8',
     '.png': 'image/png',
@@ -156,6 +192,7 @@ if (shipping) {
     const generated = pages.get(file) ?? reviews.get(file);
     const rendered = generated ? Buffer.from(generated) : null;
     response.writeHead(200, {
+      ...securityHeaders,
       'Content-Type': contentTypes[extname(file)] ?? 'text/html; charset=utf-8',
       'Content-Length': rendered ? rendered.length : statSync(source).size,
       'X-Robots-Tag': 'noindex'

@@ -29,3 +29,7 @@ Workers Free başlatmak için kredi kartı gerekmez. GitHub entegrasyonu, üreti
 portal/tool-logic.mjs hesaplamaları ve dönüşümleri, portal/tools-center.js form, sonuç, kopyalama ve indirme davranışını, portal/tools-center.css görünümü taşır. Girdiler tarayıcı belleğinde kalır. Form alanlarının sunucuya gönderilen adları yoktur. Girdi veya sonuç için telemetry, ağ isteği ve depolama kullanılmaz. Sayfadan ayrılma form ve sonuçları temizler. Kullanıcının açıkça yaptığı kopyalama/indirme tarayıcının yerel işlevidir. JSON çıktısı metin olarak gösterilir ve sayı yazımı korunur. Yeni bağımlılık veya CSP değişikliği yoktur.
 
 SHA yerel dosya sınırı 16 MiB. JSON dosyaları 256 KiB UTF-8 ile sınırlı. Parola gücü sezgiseldir. IP sınıflandırması kayıt tabanlıdır ve ağ erişimini ölçmez. RAID ve yedekleme tahminleri üreticiye özel kapasiteyi veya performansı garanti etmez. Parola üretimi, UUID üretimi, SHA ve pano için modern tarayıcı ile güvenli bağlam (HTTPS veya localhost) gerekir. [IANA IPv4](https://www.iana.org/assignments/iana-ipv4-special-registry) · [IANA IPv6](https://www.iana.org/assignments/iana-ipv6-special-registry)
+
+## Faz 05.1 · Siber Güvenlik Merkezi
+
+Toplayıcı resmi NVD, CISA ve FIRST verisini CVE kimliğiyle birleştirir. Statik derleme dört merkez sayfasını, CVE detaylarını, yerel keşif indeksini ve portal HTTP başlıklarını üretir. Editoryal build aynı giriş noktasını kullandığından güvenlik rotaları editoryal içeriğin yanında kalır. Kaynaklar, kullanım ve çalışma sınırları [SECURITY_INTELLIGENCE.md](SECURITY_INTELLIGENCE.md) dosyasındadır.

@@ -169,12 +169,24 @@ Yerel inceleme hazır. Dal phase-04/technology-tools, başlangıç master 51972c
 
 Alt ağ, IP analizi, parola üretimi ve gücü, SHA, JSON, Base64, UUID, URL, RAID, yedekleme ve bant genişliği araçları tarayıcıda çalışır. Dokuz hesaplama/kenar durum testi ve 12 aracı kapsayan Edge doğrulaması başarılı. Katalog arama ve kategori, 320/390/768/1440 px emülasyonu, TR/EN, tema, kopyalama, sıfırlama, yerel JSON içe aktarma ve indirme kontrol edildi. JS hatası, harici istek ve girdi gönderimi gözlenmedi. Üretim build'i ve çevrimdışı editoryal uyumluluk geçti, Groq/Pexels/Pixabay çağrısı sıfır. Son görsel kontrolde SVG'ler, kart bağlantıları ve mobil araç kontrolleri doğrulandı.
 
+### Üretim yayını · 5 Aralık 2026
+
+[PR #8](https://github.com/erdoganelka/erdo/pull/8) ile yayın commit’i `0d1dcd537bfddbf51200d1db431d0c7226cc2dba` master’a birleştirildi. Preview build `4c60b45e-7b5c-4847-98d7-23cc29770175` başarılı. Birleştirme SHA’sı `9c3ef2261c78551959a3e5ece055392a80bff40b` ve Cloudflare üretim build’i `526a858a-c7d2-4c09-8429-79e7ffbc945b` canlı HTML ile eşleşti. Üretim build kontrolü başarılı.
+
+Katalog, 12 araç sayfası, 12 SVG, 10 makale, 5 makale medya dosyası, arşiv, TV, Radar, Projeler ve LoopWords dahil 45 adres HTTP 200 döndürdü. Sitemap 13 araç adresini içeriyor. `content` ve `.github` üretim farkında boş. Editoryal workflow etkin ve `PORTAL_PUBLICATION_ACTIVATION=approved`. Fiziksel mobil cihaz testi bekliyor. Canlı HTTP yanıtında CSP, HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy ve Permissions-Policy görülmedi. Bu yayında başlık yapılandırması değişmedi.
+
+Canlı Edge kontrolünde kategori filtresi, arama, TR/EN, açık/koyu tema, 390 px görünüm, Subnet ve RAID sonuçları, HTTPS üzerinde Web Crypto parola ve SHA işlemleri geçti. Cloudflare RUM performans isteklerinde test girdisi veya üretilen parola bulunmadı.
+
 ### İleri fazlar
 
 | Faz | Plan |
 | --- | --- |
-| 04.2 | Additional Technology Tools |
-| 05 | Cyber Security Intelligence Center |
+| 04.2 | Additional Technology Tools · DEFERRED |
+| 05.1 | Cyber Security Intelligence Center · Yerel sahip incelemesi |
+| 05.2 | Vendor Advisories and Patch Tuesday |
+| 05.3 | Local My Watchlist |
+| 05.4 | Automated Security Intelligence |
+| 05.5 | Production and Optimization |
 | 06 | SEO, Search and Performance |
 | 07 | IT Knowledge Center |
 | 08 | InfraDesk |
@@ -182,3 +194,9 @@ Alt ağ, IP analizi, parola üretimi ve gücü, SHA, JSON, Base64, UUID, URL, RA
 | 10 | CertLab |
 | 11 | RecoveryLab |
 | 12 | Portal AI Features |
+
+Faz 05.1 dalı `phase-05/security-intelligence`, taban `9c3ef2261c78551959a3e5ece055392a80bff40b`. [Kaynak, işletim ve yayın kapıları](SECURITY_INTELLIGENCE.md) · [Yol haritası](ROADMAP.md). Üretim zamanlaması ve HSTS devreye alınmadı.
+
+Faz 05.1B yerel görsel incelemeye hazır. Mobil ana menü, keşif filtreleri, kompakt CVE özeti, kapsam açıklaması, inceleme önceliği ve üretici kimlikleri güncellendi. Önceki veri paketi ve toplayıcı korundu. Görsel sahip onayı bekliyor.
+
+**Faz 05.1 / 05.1B / 05.1C · HUMAN_APPROVED.** Sahip, incelenen görsel uygulamayı ve üretim yayınını onayladı. CPE grup mantığı, birincil üretici, keşif ve sayımlar düzeltildi. PHP örneği, iki temada mobil taşma ve yerel marka varlıkları doğrulandı. HSTS ayrı ortak alan adı onayını bekliyor. [Kanıt ve kapsam](SECURITY_INTELLIGENCE.md) · [Marka manifesti](VENDOR_BRANDS.md).
