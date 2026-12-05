@@ -51,11 +51,15 @@ if (action === 'prepare-controlled') {
     if (manifest && attempt<17) await delay(10000);
   }
   if (!ready) throw new Error('Live commit mismatch. Stop publication; inspect Workers Builds and the last valid deployment.');
-  for (const slug of manifest?.slugs ?? []) {
+  const slugs = manifest?.slugs ?? [];
+  const indexes = slugs.length ? await Promise.all(['/news/','/sitemap.xml'].map(async path=>
+    (await fetchLive(path)).text())) : [];
+  for (const slug of slugs) {
     if (!/^source-[a-f0-9]{16}$/.test(slug)) throw new Error('Invalid publication slug.');
     const html = await (await fetchLive('/news/'+slug+'/')).text();
     if (!html.includes('rel="canonical" href="'+origin+'/news/'+slug+'/') ||
-        !html.includes('class="article-copy"')) throw new Error('Published article is incomplete.');
+        !html.includes('class="article-copy"') ||
+        indexes.some(index=>!index.includes('/news/'+slug+'/'))) throw new Error('Published article or its index entry is incomplete.');
   }
   for (const image of manifest?.media ?? []) {
     if (!/^portal\/news-[a-f0-9]{16}-(?:\d+(?:-small)?\.webp|0\.svg)$/.test(image.path)) throw new Error('Invalid image path.');
