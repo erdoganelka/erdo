@@ -3,6 +3,10 @@ name: Portal edition publication
 on:
   workflow_dispatch:
     inputs:
+      controlled_quantum:
+        description: Publish the approved one-time Quantum Leap edition without provider calls
+        type: boolean
+        default: false
       collection_scope:
         description: Choose what to collect during the controlled edition
         type: choice
@@ -21,7 +25,7 @@ concurrency:
 
 jobs:
   prepare:
-    if: ${{ vars.PORTAL_PUBLICATION_ACTIVATION == 'approved' && (vars.PORTAL_PEXELS_UNATTENDED == 'approved' || vars.PORTAL_PIXABAY_UNATTENDED == 'approved') && github.ref == 'refs/heads/master' && !github.event.repository.private }}
+    if: ${{ (vars.PORTAL_PUBLICATION_ACTIVATION == 'approved' || (github.event_name == 'workflow_dispatch' && inputs.controlled_quantum)) && github.ref == 'refs/heads/master' && !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -34,6 +38,7 @@ jobs:
         with:
           node-version: '24'
       - uses: actions/cache@v4
+        if: ${{ !inputs.controlled_quantum }}
         with:
           path: |
             .wrangler/automation/pexels-cache-*.json
@@ -48,6 +53,7 @@ jobs:
           key: portal-edition-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: portal-edition-v1-
       - name: Prepare WebP encoder
+        if: ${{ !inputs.controlled_quantum && (vars.PORTAL_PEXELS_UNATTENDED == 'approved' || vars.PORTAL_PIXABAY_UNATTENDED == 'approved') }}
         run: |
           if ! command -v ffmpeg >/dev/null; then
             sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 update
@@ -57,13 +63,19 @@ jobs:
         id: edition
         env:
           COLLECTION_SCOPE: ${{ inputs.collection_scope }}
+          CONTROLLED_QUANTUM: ${{ inputs.controlled_quantum }}
           TRIGGER_SCHEDULE: ${{ github.event.schedule }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          PEXELS_API_KEY: ${{ vars.PORTAL_PEXELS_UNATTENDED == 'approved' && secrets.PEXEL || '' }}
-          PIXABAY_API_KEY: ${{ vars.PORTAL_PIXABAY_UNATTENDED == 'approved' && secrets.PIXABAY_API_KEY || '' }}
+          GROQ_API_KEY: ${{ !inputs.controlled_quantum && secrets.GROQ_API_KEY || '' }}
+          PEXELS_API_KEY: ${{ !inputs.controlled_quantum && vars.PORTAL_PEXELS_UNATTENDED == 'approved' && secrets.PEXEL || '' }}
+          PIXABAY_API_KEY: ${{ !inputs.controlled_quantum && vars.PORTAL_PIXABAY_UNATTENDED == 'approved' && secrets.PIXABAY_API_KEY || '' }}
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          if [[ "$CONTROLLED_QUANTUM" == true ]]; then
+            directory=$(node tools/publish-edition.mjs prepare-controlled)
+            if [[ -n "$directory" ]]; then printf 'directory=%s\n' "$directory" >> "$GITHUB_OUTPUT"; fi
+            exit 0
+          fi
           # Use the trigger's expression even if GitHub queues a scheduled run late.
           scope="${COLLECTION_SCOPE:-core}"
           if [[ "$TRIGGER_SCHEDULE" == '17 0,12 * * *' ]]; then scope=all; fi
@@ -86,17 +98,20 @@ jobs:
             .wrangler/automation/${{ steps.edition.outputs.directory }}/catalog.json
             .wrangler/automation/${{ steps.edition.outputs.directory }}/manifest.json
             .wrangler/automation/${{ steps.edition.outputs.directory }}/portal/*.webp
+            .wrangler/automation/${{ steps.edition.outputs.directory }}/portal/*.svg
   publish:
     needs: prepare
-    if: ${{ vars.PORTAL_PUBLICATION_ACTIVATION == 'approved' && (vars.PORTAL_PEXELS_UNATTENDED == 'approved' || vars.PORTAL_PIXABAY_UNATTENDED == 'approved') && github.ref == 'refs/heads/master' && needs.prepare.outputs.directory != '' }}
+    if: ${{ (vars.PORTAL_PUBLICATION_ACTIVATION == 'approved' || (github.event_name == 'workflow_dispatch' && inputs.controlled_quantum)) && github.ref == 'refs/heads/master' && needs.prepare.outputs.directory != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 6
     permissions:
       contents: write
     env:
-      PORTAL_ACTIVATION: ${{ vars.PORTAL_PUBLICATION_ACTIVATION }}
+      PORTAL_ACTIVATION: ${{ (vars.PORTAL_PUBLICATION_ACTIVATION == 'approved' || (github.event_name == 'workflow_dispatch' && inputs.controlled_quantum)) && 'approved' || '' }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
@@ -109,10 +124,13 @@ jobs:
           set -euo pipefail
           git fetch origin master
           test "$(git rev-parse HEAD)" = "$(git rev-parse origin/master)"
-          node tools/publish-edition.mjs verify-baseline "$(git rev-parse HEAD)"
+          live=$(node tools/publish-edition.mjs live-sha)
+          git merge-base --is-ancestor "$live" HEAD
+          git diff --quiet "$live" HEAD -- . ':(exclude).github/workflows/**' ':(exclude)docs/**'
+          node tools/publish-edition.mjs verify-baseline "$live"
           node tools/publish-edition.mjs apply
           node tools/site.mjs --build
-          git add -- content/approved-news.json 'portal/news-*.webp'
+          git add -- content/approved-news.json portal/
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish validated editorial edition'
           git push origin HEAD:refs/heads/master
           node tools/publish-edition.mjs verify "$(git rev-parse HEAD)"

@@ -4,6 +4,7 @@ import { extname, join, relative, resolve, sep, posix } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { brandLegacyPage, renderPages, renderReviewPages } from './render-portal.mjs';
 import { approvedMedia } from './media.mjs';
+import { safeEditorialSvg } from './automation/editorial-illustration.mjs';
 
 const root = new URL('../', import.meta.url);
 const stage = process.env.PORTAL_PUBLICATION_STAGE
@@ -22,7 +23,7 @@ const shipping = process.argv.includes('--build');
 const pages = renderPages(root, !shipping && (process.argv.includes('--live-status') || process.argv.includes('--real-news')), catalog);
 for (const path of articles) pages.set(path, brandLegacyPage(readFileSync(new URL(path.slice(1), root), 'utf8')));
 const newsAssets = new Map(catalog.articles.flatMap(story => approvedMedia(story).flatMap(item => [item.imageUrl,item.thumbnail].flatMap(asset => {
-  const match = /^\/portal\/news-([a-f0-9]{16})-\d+(?:-small)?\.webp$/.exec(asset ?? '');
+  const match = /^\/portal\/news-([a-f0-9]{16})-(?:\d+(?:-small)?\.webp|0\.svg)$/.exec(asset ?? '');
   if (!match) return [];
   if (match[1] !== story.id) throw new Error('Invalid article media relationship.');
   const path = asset.slice(1);
@@ -30,9 +31,10 @@ const newsAssets = new Map(catalog.articles.flatMap(story => approvedMedia(story
   const source = existsSync(local) ? local : new URL(path, root);
   if (!lstatSync(source).isFile()) throw new Error('Missing regular news image.');
   const bytes = readFileSync(source);
-  if (bytes.length > 2_000_000 || bytes.toString('ascii', 0, 4) !== 'RIFF' || bytes.toString('ascii', 8, 12) !== 'WEBP') {
-    throw new Error('Invalid news WebP.');
-  }
+  const valid = asset.endsWith('.svg')
+    ? item.approvedLocal === true && safeEditorialSvg(bytes.toString('utf8'))
+    : bytes.length <= 2_000_000 && bytes.toString('ascii', 0, 4) === 'RIFF' && bytes.toString('ascii', 8, 12) === 'WEBP';
+  if (!valid) throw new Error('Invalid article image.');
   return [[asset, source]];
 }))));
 const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
