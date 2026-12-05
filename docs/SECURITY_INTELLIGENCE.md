@@ -83,6 +83,14 @@ Altı odaklı veri testi ve çevrimdışı editoryal build geçti. Edge’de fil
 
 **HUMAN_APPROVED.** Sahip Faz 05.2 ve 05.2B üretim yayınını onayladı. Yayın öncesi canlı commit `bc4914d769d1115a3d35bb59d157432269b66bbd`, Cloudflare build `09f9a987-ac71-445a-a6ce-9c9c509d9979`.
 
+[PR #10](https://github.com/erdoganelka/erdo/pull/10), yayın commit’i `cf2ae4f3ca1a31322bb84231e7e2869fc5eebd02` ve master merge `2638fa7a388ddb35567333d2e1ffdcc2f5903da1`. Cloudflare önizleme build’i `c448db94-6415-44a2-bc0f-9978f9e7c073` başarılı. Çevrimdışı editoryal build, on makalelik mevcut yayın arşivini korudu. Paket 2.830 dosya ve 31.933.742 bayt. Yayında veri sağlayıcısı çağrılmadı.
+
+Cloudflare üretim build’i `186b79e6-1848-4b39-91c9-2e91599b2c82` başarılı. Canlı HTML aynı build ve master SHA’yı gösterdi. Worker Version UUID veya ayrı deployment kimliği erişilebilir kayıtlarda doğrulanamadı. 67 canlı rota ve dosya HTTP 200 döndürdü. Microsoft, Ubuntu ve Red Hat detayları, sitemap, arşiv, Technology Tools, Radar, Videos, Projects, portal CSP başlıkları ve LoopWords’ün ayrı CSP’si doğrulandı. Edge’de arama, üretici ve KEV filtreleri, sayfalama, CVE bağlantıları, TR/EN, iki tema, mobil menü, yerel logolar ve Microsoft ürün araması çalıştı. Fiziksel mobil cihaz testi yapılmadı.
+
+Canlı duyuru ve CVE indeksleri yerel yayın paketinin SHA-256 değerleriyle eşleşti. 79 duyuru, 72 yama kanıtı, 7 bilinmeyen yama durumu, 6 KEV bağlantısı; 2.623 CVE ve 1.814 KEV. Kasım belgesi 3.002 benzersiz CVE, 642 ürün adı, 646 kaynak ürün kimliği ve 35 yerel duyuru. Aralık erken yayını ayrı. Editoryal workflow etkin ve onaylı. Güvenlik toplama zamanlaması ve HSTS kapalı.
+
+Güvenli geri dönüş için `git fetch origin master` çalıştır, güncel `origin/master` tabanından ayrı bir geri dönüş dalı oluştur ve `git revert -m 1 2638fa7a388ddb35567333d2e1ffdcc2f5903da1` çalıştır. Dalı gönderip `master` hedefli PR aç, kontrollerden sonra otomatik Cloudflare dağıtımını ve canlı rotaları doğrula. Bu yöntem sonraki editoryal commit’leri korur. Acil Worker geri dönüşü gerekiyorsa Cloudflare Deployments ekranında yukarıdaki önceki SHA ve build ile eşleşen Worker sürümünü seç. Bu işlem daha sonra yayımlanan içerikleri de geçici olarak geri alabilir.
+
 Kasım ayının önbellekteki özgün CVRF yanıtı 3.002 geçerli kayıtta 3.002 benzersiz CVE kimliği içeriyor. 46.071 threat, 29.836 remediation ve 22.478 affected-product satırı CVE toplamından bağımsız. Her CVE en yüksek bildirilen ciddiyeti ile bir kez sayılır. Sonuç 154 kritik, 1.607 yüksek/önemli, 944 orta, 206 düşük ve 91 bilinmeyen. Ürün kapsamı 646 farklı kaynak kimliğinden gelen 642 benzersiz FP ürün adıdır. KEV eşleşmesi mevcut yerel CISA snapshot’ında 4.
 
 Belgede 2024 kimlikli üç, 2025 kimlikli iki CVE var. 1.800 CVE kaydında belge başlangıç gününden sonraki revizyonlar bulunuyor. CVE kimlik yılı veya revizyon tarihi ilk yayın tarihi değildir. 3.002 kaydın hiçbirinde CVRF tarafından belirtilmiş CVE yayın tarihi bulunmadığı için Kasım’da ilk yayımlanan CVE sayısı hesaplanmadı. 35 yerel duyuru sayfası yalnız inceleme seçkisi. Erken Aralık ayrı yayın kartında gösterilir.
@@ -112,3 +120,25 @@ CVE-2026-109618 için bir resmi NVD kaydı alındı. NVD, bağımsız PHP eşle�
 Üretici eşlemesi bulunan benzersiz kayıt sayısı 1.814 kaldı. PHP 5→6, Palo Alto Networks 18→16, Siemens 8→2, Microsoft 393→392. Önceki VMware/Broadcom 33 kaydı VMware 26 ve Broadcom 7 olarak ayrıldı. Genel kapsam 2.623 CVE ve 1.814 KEV. 831 ham NVD kaydı ile UTC yayın penceresindeki 810 kayıt ayrı. Ciddiyeti bilinmeyen kayıt 1.848, EPSS 270 sorguda 90 puan. Eksik puan sıfır değildir. 0,99999 değeri >99,9% olarak biçimlendirilir.
 
 7 odaklı test ve iki temada 320/390/768/1440 px öncelik kartı kontrolü geçti. ProFTPD tek satıra sığıyor. PHP detayı, PHP ve Palo Alto filtreleri, yerel logolar, header doğrulaması, önbellek ve simüle hata, üretim paketi ve 10 makalelik çevrimdışı editoryal build geçti. Paket 2.746 dosya ve 30.176.095 bayt. En büyük dosya 1.930.475 bayt. Ayrı canlı LoopWords HTTP 200 ve kendi CSP başlığıyla, yerel portal Worker 404 ile yanıt verdi. CSP korunuyor. HSTS ortak alan adı onayına, üretim yayını resmi sahip onayı ve PR doğrulamasına bağlı. [Marka manifesti](VENDOR_BRANDS.md)
+
+## Faz 05.3 · Takip Listem
+
+Yerel yol /security/watchlist/. Üretici ve ürün arama, ekleme, ürün ve yerel sürüm notu düzenleme, çıkarma, JSON içe ve dışa aktarma, onaylı temizleme ve beş kişisel yama işareti tarayıcıda çalışır. Ürün kartları, toplam KPI’lar, öncelik listesi ve son yayınlar iki dil ve iki tema kullanır.
+
+Katalog 305 üretici anahtarında 1.251 kaynak ürün etiketi içeriyor. Eşleşme üretici anahtarı ve tam ürün etiketini kullanır. Harf biçimi, boşluk ve CPE alt çizgileri normalize edilir. Kısmi ürün araması yalnızca seçim içindir. Windows ile Windows Server 2025 veya aynı adlı farklı üretici ürünleri birleştirilmez. CPE ürünleri Faz 05.1’in doğrulanmış attribution çıktısından alınır. Koşullu platformlar ve geçmişte grup koşulları kaybolduğu için doğrulanamayan eşleşmeler dahil edilmez. Duyurular ürün bazında etkilenme veya düzeltme kanıtı taşıyan scope satırlarından eşleşir. Birden çok CVE içeren duyuruda ürün–CVE bağı açık kapsam kanıtı ister. Toplam CVE ve duyurular kimliğe göre tekilleştirilir.
+
+Sürüm notu yalnızca yerel kayıttır. Ürün eşleşmesi ve belirsiz sürüm kapsamı ayrı gösterilir. Desteklenen bütün sürüm semantiklerini karşılaştıran bir motor yoktur. Yama kanıtı kurulum doğrulaması değildir. KEV işareti ve EPSS ≥ %10 eldeki CISA/FIRST verisine dayanır. Yayın tarihi bilinmeyen CVE son yayınlara eklenmez. Öncelik sıralaması KEV, ciddiyet, EPSS ve CVE kimliğidir.
+
+Kişisel veriler yalnızca bu tarayıcıdaki localStorage ve kullanıcının oluşturduğu JSON dosyasında saklanır. 50 ürün, 1.000 kişisel işaret ve 128 KiB içe aktarım sınırı var. İçe aktarım şeması geçersizse önceki liste korunur. Tercihler cihazlar arasında eşitlenmez. Sayfa mevcut iki indeks ile kamu kataloğundan seçilen sabit yerel logo kümesini başlangıçta okur. Ürün seçme, sürüm düzenleme, işaretleme, içe/dışa aktarma ve filtre işlemleri yeni ağ isteği yapmaz. Portal güvenlik başlıkları korunur. Takip listesi sayfasındaki ek CSP harici betikleri ve form gönderimini engeller.
+
+Üretim paketi 2.834 dosya ve 32.269.065 bayt. Önceki Faz 05.2B paketine göre 335.323 bayt ek. En büyük dosya 1.930.475 bayt. Üretim veya fiziksel mobil cihaz testi yapılmadı. Haber, güvenlik ve duyuru snapshot’ları yeniden toplanmadı. Faz 05.4, HSTS, yayın otomasyonu ve LoopWords kapsamı değişmedi.
+
+Yedi veri testi geçti. Edge’de ürün arama, ekleme, düzenleme, çıkarma, ürün bazlı kayıt filtresi, yenileme sonrası kalıcılık, yama işareti, JSON dışa ve içe aktarma, geçersiz dosya reddi ve temizleme onayı doğrulandı. TR/EN, iki tema ve 320/390/768/1440 px genişlikler kontrol edildi. İlk yerel yüklemede iki indeksin toplam gzip boyutu 293.213 bayt. Edge’de yerel aktarım süreleri 35 ms ve 24 ms ölçüldü. Kişisel işlemler başlangıçtan sonra yeni HTTP isteği oluşturmadı.
+
+### Faz 05.3 · Son düzenleme ve yayın hazırlığı
+
+Üretici ve ürün seçiminde klavye ve dokunmatik destekli arama kutusu kullanılır. Kişisel yama kayıtları arama ve durum filtresiyle daraltılır, sayfa başına 20 kayıt gösterilir. Bildirimler tema veya dil değişiminden sonra da etkin dilde gösterilir.
+
+Microsoft / Windows örneği yeniden toplanmadan denetlendi. Ham güvenlik snapshot’ında CISA KEV üreticisi tam `Microsoft`, ürün adı tam `Windows` olan 175 benzersiz CVE var. Ekrandaki 175 CVE ile 175 KEV aynı kayıt kümesinden geliyor. Bunların 174’ünde ciddiyet, 174’ünde EPSS puanı yok. Eksik değerlerin ayrı KPI’ları var. CPE kapsamı, tam üretici/ürün eşleşmesi ve belirsiz sürüm durumu korundu.
+
+Yayın öncesi canlı referans `2638fa7a388ddb35567333d2e1ffdcc2f5903da1`, Cloudflare build `186b79e6-1848-4b39-91c9-2e91599b2c82`. Takip listesi ve durum işaretleri bu tarayıcıda yerel kalır. Cihazlar arasında senkronizasyon, cihaz taraması veya sürüm etkilenmesi doğrulaması yoktur. Kapsam yayınlanan snapshot’larla sınırlıdır. Fiziksel mobil cihaz testi bekliyor. Faz 05.4, güvenlik toplama zamanlaması ve HSTS kapalı.

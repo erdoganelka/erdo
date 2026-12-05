@@ -20,6 +20,7 @@ const articles = readdirSync(new URL('blog/', root), { withFileTypes: true })
 const portalAssets = ['portal.css', 'portal.js', 'contact.js', 'media-player.js', 'icon.svg',
   'tools-center.css', 'tools-center.js', 'tool-logic.mjs', ...toolIllustrations,
   'security.css', 'security.js', 'security-format.mjs', 'security-brands.mjs', 'security-intel.svg', 'navigation.js', 'advisories.js', ...vendorAssets,
+  'watchlist.css', 'watchlist.js', 'watchlist-data.mjs',
   ...['ai', 'security', 'cloud', 'oss', 'guides', 'projects'].map(category => 'category-' + category + '.svg'),
   ...['hero', 'security', 'cloud'].flatMap(name => [name + '.jpg', name + '-small.jpg']),
   'video-google.svg', 'video-nvidia.svg', 'video-apple.svg', 'loopwords-illustration.svg', 'loopwords-logo2.png', 'article-node-lts.svg']

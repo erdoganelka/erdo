@@ -118,7 +118,21 @@ export function advisoryViews(sources,securityRecords,{escape,bi,visual,vendorNa
   const msPage=[microsoftRoute+'index.html',page(microsoftRoute,['Microsoft Güvenlik Yayınları','Microsoft Security Releases'],'Microsoft Patch Tuesday ve diğer güvenlik yayınları.', '<div class="intel">'+nav(patchRoute)+
     '<section class="intel-heading intel-brief-heading intel-ms-heading"><div><h1>Microsoft Patch Tuesday</h1><p>'+bi('Aylık CVRF belgeleri ve ayrı erken güvenlik yayınları.','Monthly CVRF documents and separate early security releases.')+'</p></div>'+visual('microsoft')+'</section>'+
     '<div class="intel-release-list">'+[...sortedReleases].sort((a,b)=>Number(b.monthly)-Number(a.monthly)).map(renderRelease).join('')+'</div></div>','',styles+'<script type="module" src="/portal/advisories.js"></script>')];
-  const payload=records.map(record=>({id:record.id,title:record.title,vendor:record.vendor,vendorName:vendorName(record.vendor),source:record.source,
-    products:[...new Set(record.scopes.map(row=>row.product))],scope:record.scopes.find(row=>row.fixed)??record.scopes[0]??null,severity:record.severity??'unknown',status:record.status,published:record.published,cves:record.cves,kev:hasKev(record),href:advisoryDetail(record)}));
+  const payload=records.map(record=>{
+    const products=[...new Set(record.scopes.map(row=>row.product))];
+    const matches=new Map();
+    for(const scope of record.scopes){
+      if(!scope.affected&&!scope.fixed)continue;
+      const product=products.indexOf(scope.product);
+      if(!matches.has(product))matches.set(product,new Set());
+      const scopedCve=/^CVE-\d{4}-\d{4,}(?=\s|$)/.exec(scope.context??'')?.[0];
+      const related=record.cves.indexOf(scopedCve);
+      if(related>=0)matches.get(product).add(related);
+      else if(record.cves.length===1&&!scopedCve)matches.get(product).add(0);
+    }
+    return {id:record.id,title:record.title,vendor:record.vendor,vendorName:vendorName(record.vendor),source:record.source,
+      products,scope:record.scopes.find(row=>row.fixed)??record.scopes[0]??null,severity:record.severity??'unknown',status:record.status,published:record.published,
+      cves:record.cves,kev:hasKev(record),href:advisoryDetail(record),officialUrl:advisoryUrl(record.url),watch:[...matches].map(([product,ids])=>[product,...ids])};
+  });
   return {dashboard,vendorMeta,pages:[explorer(false),explorer(true),msPage,...detailRows,[advisoryRoute+'data.json',JSON.stringify(payload)]]};
 }

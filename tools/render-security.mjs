@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { attribution, defensiveUrl, validId } from './security-data.mjs';
 import { probabilityLabel } from '../portal/security-format.mjs';
 import { advisoryRoute, advisoryViews, loadAdvisories, patchRoute } from './render-advisories.mjs';
+import { renderWatchlist, watchlistRoute, watchlistTitle } from './render-watchlist.mjs';
 import { brandFiles, darkBrandFiles, illustrationFiles, vendorArt } from '../portal/security-brands.mjs';
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -17,7 +18,7 @@ const fmt = value => value.replaceAll('_',' ');
 const nav = [
   [base,'Genel görünüm','Overview'],[base+'cve/','CVE Keşfi','CVE Explorer'],
   [base+'kev/','CISA KEV','CISA KEV'],[base+'vendors/','Üreticiler','Vendors'],
-  [advisoryRoute,'Duyurular','Advisories'],[patchRoute,'Yama İstihbaratı','Patch Intelligence']
+  [advisoryRoute,'Duyurular','Advisories'],[patchRoute,'Yama İstihbaratı','Patch Intelligence'],[watchlistRoute,...watchlistTitle]
 ];
 const definition = () => '<p class="intel-muted">'+bi('CVSS teknik ciddiyeti, EPSS gelecek 30 gündeki tahmini istismar olasılığını, KEV ise bilinen istismar kanıtını gösterir. KEV’de bulunmaması istismar edilmediği anlamına gelmez. Öncelik kararında varlık maruziyetini ve iş etkisini değerlendirin.','CVSS measures technical severity, EPSS estimates exploitation probability over the next 30 days, and KEV documents known exploitation. Absence from KEV does not rule out exploitation. Assess asset exposure and business impact when prioritizing.')+'</p>';
 const directive = () => '<p class="intel-notice">'+bi('CISA son tarihleri BOD 22-01 kapsamındaki ABD federal kurumları içindir.','CISA due dates apply to US federal agencies covered by BOD 22-01.')+'</p>';
@@ -179,14 +180,20 @@ export function renderSecurity(root,page) {
   const records=snapshot.records.filter(r=>validId(r.id));
   const index=records.map(r=>{
     const match=attribution(r);
-    return [r.id,r.published,r.description,r.cvss?.score??null,r.cvss?.severity??null,r.epss?.probability??null,match.vendors,[...new Set([...match.products.map(p=>p.product),...(r.kev?[r.kev.product]:[])])],r.kev,match.primary];
+    const products=[...new Set([...match.products.map(p=>p.product),...(r.kev?[r.kev.product]:[])])];
+    const row=[r.id,r.published,r.description,r.cvss?.score??null,r.cvss?.severity??null,r.epss?.probability??null,match.vendors,products,r.kev,match.primary];
+    // Single-vendor rows already have enough information. Retain pair identity when several vendors share a CVE.
+    if(match.vendors.length>1)row.push(match.products.map(p=>[match.vendors.indexOf(p.vendor),products.indexOf(p.product)]));
+    return row;
   });
-  const advisories=advisoryViews(loadAdvisories(root),records,{escape,bi,visual,vendorName,nav:subnav,page});
+  const advisorySources=loadAdvisories(root);
+  const advisories=advisoryViews(advisorySources,records,{escape,bi,visual,vendorName,nav:subnav,page});
   const views=[dashboard(snapshot)+advisories.dashboard,explorer(false),explorer(true),vendorPage(snapshot,advisories.vendorMeta)];
   const render=(route,title,body)=>[route+'index.html',page(route,title,'NIST NVD, CISA KEV ve FIRST EPSS zafiyet verileri.', '<div class="intel">'+subnav(route)+body+'</div>','',wrappers+controls)];
   return [
     ...nav.slice(0,views.length).map(([route,tr,en],i)=>render(route,[tr,en],views[i])),
     ...advisories.pages,
+    renderWatchlist(page,subnav,bi,{securityUpdated:snapshot.updated,advisoryUpdated:Object.values(advisorySources).map(s=>s.updated).filter(Boolean).sort()[0]}),
     ...records.map(r=>render(detailUrl(r.id),[r.id,r.id],detail(r,snapshot))),
     ['/security/data.json',JSON.stringify({records:index,vendors:Object.fromEntries(tracked.map(([id,name])=>[id,name]))})]
   ];
