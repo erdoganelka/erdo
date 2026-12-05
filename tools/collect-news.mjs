@@ -1,12 +1,20 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { resolve, sep } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { sources } from './news-sources.mjs';
 import { NewsError, requestClient } from './news-fetch.mjs';
+import { canonicalUrl } from './automation/state.mjs';
 
 const now = new Date();
-const store = new URL('../.wrangler/', import.meta.url);
+const store = process.env.PORTAL_AUTOMATION_STATE
+  ? pathToFileURL(resolve(process.env.PORTAL_AUTOMATION_STATE) + sep)
+  : new URL('../.wrangler/', import.meta.url);
 const archive = new URL('portal-news.json', store);
-const request = requestClient({ requests: sources.length * 2 });
+const scope = process.argv[2] || 'all';
+if (!['all', 'general', 'security'].includes(scope)) throw new Error('Invalid news collection scope.');
+const active = sources.filter(source => scope === 'all' || (source.category === 'security') === (scope === 'security'));
+const request = requestClient({ requests: active.length * 2 });
 const limitPerSource = 3;
 const headers = { 'User-Agent': 'erdoganozdemir-portal-preview/1.0', Accept: 'application/rss+xml, application/json, application/xml' };
 
@@ -26,7 +34,8 @@ function rss(payload) {
   if (!/<rss(?:\s|>)/i.test(payload)) throw new NewsError('expected an RSS document');
   return Array.from(payload.matchAll(/<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/gi), ([, item]) => {
     const field = (tag) => text(item.match(new RegExp('<' + tag + '(?:\\s[^>]*)?>([\\s\\S]*?)</' + tag + '>', 'i'))?.[1]);
-    return { title: field('title'), url: field('link'), date: field('pubDate') };
+    const excerpt = field('description');
+    return { title: field('title'), url: field('link'), date: field('pubDate'), evidence: excerpt.length <= 450 ? excerpt : null };
   });
 }
 
@@ -55,6 +64,15 @@ function decode(source, payload) {
       title: item.name || item.tag_name, url: item.html_url, date: item.published_at
     }));
   }
+  if (source.format === 'ghsa') {
+    return data.filter(item => item.type === 'reviewed' && !item.withdrawn_at).map(item => {
+      const cvss = item.cvss_severities?.cvss_v4?.vector_string ? item.cvss_severities.cvss_v4 : item.cvss_severities?.cvss_v3;
+      return { title: item.summary, url: item.html_url, date: item.published_at, cve: item.cve_id,
+        severity: Number.isFinite(cvss?.score) && /^CVSS:[34]\.[01]\//.test(cvss.vector_string ?? '')
+          ? { label: item.severity, score: cvss.score, version: cvss.vector_string.slice(5, 8), authority:'GitHub Security Advisories' }
+          : null };
+    });
+  }
   if (source.format === 'cisa') {
     return data.vulnerabilities.map(item => ({
       title: item.cveID + ' · ' + item.vulnerabilityName, url: 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=' + item.cveID,
@@ -74,10 +92,10 @@ function normalize(source, item) {
   const date = new Date(item.date);
   if (!Number.isFinite(date.getTime()) || date > now) return null;
   return {
-    id: createHash('sha256').update(item.cve || url.href.replace(/\/$/, '')).digest('hex').slice(0, 16),
+    id: createHash('sha256').update(item.cve || canonicalUrl(url.href)).digest('hex').slice(0, 16),
     status: 'source-verified', reviewStatus: 'pending-review', category: source.category, sourceId: source.id, sourceName: source.name,
     sourceUrl: url.href, publishedAt: date.toISOString(), dateKind: item.dateKind || 'published',
-    title: { en: item.title, tr: null }, summary: { en: null, tr: null },
+    title: { en: item.title, tr: null }, summary: { en: null, tr: null }, evidence: item.evidence || null,
     ...(item.cve ? { cve: item.cve, severity: item.severity ?? null, exploited: item.exploited ?? null } : {})
   };
 }
@@ -86,24 +104,27 @@ function deduplicate(records) {
   const output = new Map();
   const headlines = new Set();
   for (const item of records.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))) {
-    const previous = output.get(item.id);
+    const identity = item.cve || canonicalUrl(item.sourceUrl);
+    const previous = output.get(identity);
     if (previous?.cve) {
-      output.set(item.id, { ...previous, severity: previous.severity ?? item.severity, exploited: previous.exploited ?? item.exploited });
+      output.set(identity, { ...previous, severity: previous.severity ?? item.severity, exploited: previous.exploited ?? item.exploited });
       continue;
     }
     const headline = item.title.en.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
     const key = headline + item.publishedAt.slice(0, 10);
     if (previous || (headline.length >= 15 && headlines.has(key))) continue;
-    output.set(item.id, item);
+    output.set(identity, item);
     headlines.add(key);
   }
   return [...output.values()];
 }
 
-const results = await Promise.all(sources.map(async (source) => {
+const results = await Promise.all(active.map(async (source) => {
   try {
     const url = typeof source.url === 'function' ? source.url(now) : source.url;
-    const payload = await request(url, { headers });
+    const token = process.env.GITHUB_TOKEN;
+    const github = new URL(url).origin === 'https://api.github.com' && token;
+    const payload = await request(url, github ? { headers:{...headers,Authorization:'Bearer '+token},redirect:'error' } : { headers });
     const articles = decode(source, payload).map(item => normalize(source, item)).filter(Boolean)
       .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, limitPerSource);
     return { source: source.id, articles, status: articles.length ? 'ok' : 'empty' };

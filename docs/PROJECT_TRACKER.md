@@ -46,6 +46,20 @@ LoopWords öğrenme alanları, ayrı ayrı yayın durumu atanmadan listelenir. O
 
 Faz 02.3 ve 02.4 görsel geliştirmesi **HUMAN_APPROVED / CLOSED**. Sahip Devre logosunu ve mevcut tasarımı onayladı. Yayın öncesi geri dönüş referansı master `2bb822566b7ab676f0f258e152549588094d43d9` ve Cloudflare build `9257e561-2de9-4b27-a37f-6f2d346a7de8`. Faz 03 henüz başlatılmadı.
 
+**PRODUCTION_VERIFIED · 5 Aralık 2026 (Dubai)**. [PR #2](https://github.com/erdoganelka/erdo/pull/2) özellik SHA'sı `7d5dd2393026fe9529e2676c38d0488c630da813`, merge SHA'sı `5b43c8a8ffd680b65415e7f7e519fc3d55aebfa6`. PR build'i `a128f17a-bf0f-4c4d-8b92-7c7de377a623` başarılı. Üretim build'i `b17d3e47-4e44-4582-b40e-1720c3df87aa` başarılı. [Canlı HTML](https://erdoganozdemir.com/), aynı merge SHA ve build kimliğini sundu.
+
+Chrome’da Devre logosu ve favicon dosyası, altı iç makale, üç video kartı, tıklamayla YouTube oynatıcısının yüklenmesi, Projeler, Radar, TR/EN, aydınlık/koyu tema, carousel, mobil yerleşim ve eski adresler doğrulandı. `/loopwords/` HTTP 200. Video akışının ilerlemesi headless Chrome’da doğrulanmadı. Worker version UUID’leri panel erişimi olmadan doğrulanmadı. Geri dönüş gerektiğinde **Workers & Pages → erdoganozdemir → Deployments** bölümünden yukarıdaki önceki build ile eşleşen Worker sürümü seçilir.
+
+## Faz 03 · Otomasyon
+
+**AUTOMATION_READY_LOCAL**. Dal `phase-03/automation`, üretim tabanı `5b43c8a8ffd680b65415e7f7e519fc3d55aebfa6`. Önceki üretim belgeleri korundu. Faz 02.5 görsel kapsamı kapalıdır.
+
+İlk tam çalıştırma 33 ham haber ve 12 video adayı üretti. Odaklı GitHub Security Advisories ve NVIDIA yeniden doğrulamasıyla toplam 36 ham haber ve 16 video adayına ulaşıldı. Üç GitHub deposu, altı servis kaynağı ve mevcut üç onaylı video korunuyor. Apple Newsroom ve MSRC uçları beklenen RSS biçimini vermedi. AWS, Azure ve Microsoft 365/Teams için genel sağlık durumu çıkarılmadı.
+
+Üç izolasyon taslağı, üç yerel medya seçimi, sıfır Groq/Pexels/YouTube Data API çağrısı. Kaynak hata simülasyonunda arşiv aynı kaldı. Değişikliksiz çalıştırma yayın önerisi üretmedi. Üretim build'i altı mevcut kaydı korudu. [Yerel önizleme](http://localhost:5106/) ve [etiketli test makalesi](http://localhost:5106/_automation/news/source-3df09f08c1c75e9e/) hazır.
+
+Manuel GitHub Actions tanımı yerelde. Hosted çalıştırma, anahtarlarla sağlayıcı doğrulaması, editoryal kabul ve zamanlama seçimi sonraki açık onayı bekliyor. Commit, push, merge veya deploy yapılmadı.
+
 ## Tarihsel geçiş kayıtları · Görev 1.1
 
 | Faz | Durum | Sonuç |
@@ -72,3 +86,59 @@ Faz 02.3 ve 02.4 görsel geliştirmesi **HUMAN_APPROVED / CLOSED**. Sahip Devre 
 
 - Netlify panelindeki bağlı GitHub uygulaması, üretim commit'i, yayın kökü, plan, Pretty URLs seçeneği ve varsa panel kuralları sahibin doğrulamasını bekliyor.
 - Tüm canlı makale takma adları, www davranışı, DNS sağlayıcısı, DNSSEC, e-posta kayıtları ve Cloudflare TLS/rollback staging geçiş kapısında doğrulanacak.
+
+### Faz 03.1 · Sağlayıcı doğrulama checkpoint'i
+
+Faz 03 yerel otomasyonu sahibi tarafından teknik olarak kabul edildi. Önceki yerel test kanıtı korundu. Faz 03.1 dalı phase-03/automation. Üretim referansı 5b43c8a8ffd680b65415e7f7e519fc3d55aebfa6, Cloudflare build b17d3e47-4e44-4582-b40e-1720c3df87aa.
+
+Yerel inceleme üç doğrulanmış resmi YouTube adayını ve LoopWords Logo2'yi gösterir. 36 gerçek kaynak kaydı yeniden kullanıldı. Groq ve Pexels kimlik bilgileri mevcut olmadığından yeni haber veya medya adayı üretilmedi. Varsayılan dalda workflow kaydı bulunmadığından Actions runner ölçümü bekliyor. İlk plan 600 iş/30 gün. [Sağlayıcı ve kota ayrıntıları](PORTAL_AUTOMATION.md)
+
+GitHub checkpoint 0ac3ec105a53742fcb649989571ebcaa662c9960 uzak özellik dalıyla eşleşti. Uzak master 5b43c8a8ffd680b65415e7f7e519fc3d55aebfa6 olarak kaldı. Push sonrası manuel dispatch HTTP 404 döndürdü. Runner başlatılmadı ve artifact oluşmadı. Yerel üretim paketi başarıyla oluşturuldu. Yerel /_automation/ inceleme rotası ve aday video JSON'u pakette bulunmuyor.
+
+## Faz 03.2 · İlk gerçek editoryal deneme
+
+Bootstrap PR [#3](https://github.com/erdoganelka/erdo/pull/3), 255ea636ef23a55a481299a314f947de35bcd33d. Değişiklik yalnız .github/workflows/editorial-dry-run.yml dosyasını varsayılan dal için kaydeder. Master kopyasında runner işi daima atlanır. PR birleştirilmedi. Cloudflare Workers Builds'te bu tam dosya yolu için build tetikleyicisini sahibin doğrulaması gerekir. Varsayılan ayar workflow dosyası değişikliğinde de üretim build'ini tetikleyebilir. Otomasyon dalındaki sağlayıcı değişiklikleri yerel ve commit edilmemiştir.
+
+GitHub secret metadata kontrolleri GROQ_API_KEY ve PIXABAY_API_KEY için HTTP 200. Yerelde iki anahtar da yok. 3 resmî kaynak dosyaya not edildi. Yeni Groq/Pixabay isteği ve Actions runner kullanımı 0. Canlı makale, doğrulanmış görsel ve runner ölçümü bekleniyor. Yerel önizleme http://localhost:5108/_automation/.
+
+İlk çalışma için bootstrap PR merge onayı ve ayrı sağlayıcı kodu commit/push yetkisi gerekir. Önce Cloudflare build watch yolu ve zorunlu kontroller doğrulanır. Ardından otomasyon dalı üzerinde editorial-test kapsamı, verified-groq-free ve pixabay_free seçenekleriyle manuel iş çalıştırılır.
+
+PR #3 açıldıktan sonra GitHub'da yalnız workflow dosyası görüldü. Workers Builds kontrolü başarılı önizleme bildirdi ve PR açık. Yerel üretim paketi derlendi. Aday kaynak dosyası ile inceleme rotası paketin dışında doğrulandı.
+
+### Faz 03.2 · Bootstrap üretim olayı
+
+PR #3 master üzerinde d76666e04fb3e5cfdd141b4bfcdfdafd6ab63a70 ile birleşti. Sahip .github/workflows/** hariç tutmasına rağmen üretim build'inin tetiklendiğini bildirdi. Panel kanıtı Ready, 42 saniye, Worker sürüm kısaltması d7ac14dd. Canlı ana sayfa merge SHA ve build 472a5951-5cbb-4f66-9539-423159907e42 yayımlıyor. Önceki üretim SHA'sına göre master farkı yalnız workflow dosyasıdır. Cloudflare ayarları bu çalışmada değiştirilmedi.
+
+### Faz 03.2 · Gerçek sağlayıcı testi tamamlandı (5 Aralık 2026)
+
+Özellik dalı origin/phase-03/automation, doğrulanan çalışma SHA dfee430cf21d69daacc7c8ae89d07146cf8a78b4. Başarılı [Actions çalışması](https://github.com/erdoganelka/erdo/actions/runs/47435604279), job 145399854550, [artifact 15894516734](https://github.com/erdoganelka/erdo/actions/runs/47435604279/artifacts/15894516734). Groq üç HTTP 200 ve 3.983 token. Pixabay üç HTTP 200 arama, üç CDN indirmesi ve üç WebP. Başarılı job 30 saniye. Önceki iki doğrulama hatası ile toplam üç job, 94 runner saniyesi. Standart public runner ücreti yok.
+
+Onaylı altı kaydı içeren üretim dosyalarına değişiklik yazılmadı. Canlı ana sayfa, TV, projeler, LoopWords duyurusu, hakkımda, iletişim ve blog önceki üretim paketinin HTML içeriğiyle eşleşti (build meta ve UTF-8 BOM normalizasyonuyla). Master yalnız bootstrap merge SHA'sını içeriyor. Sağlayıcı değişiklikleri master'a birleştirilmedi; schedule ve otomatik yayın kapalı.
+
+[İnceleme](http://localhost:5109/_automation/) OpenAI, Cloudflare ve AWS için üç tam TR/EN iç makale ve üç yerel tematik görsel sunuyor. Ham Groq artifact'i değiştirilmedi. Üç taslaktaki kaynakça dışı iddialar yerel inceleme kopyasında düzeltildi. Üç makale, üç WebP ve onaylı ana sayfa yerelde HTTP 200. Sahip yayın onayı bekliyor.
+
+## Faz 03.2 kapanışı ve Faz 03.3/03.4
+
+**HUMAN_APPROVED / CLOSED.** Sahip, 03.2 gerçek makalelerinin düzeltilmiş TR/EN metinlerini, sunumunu ve üç Pixabay görselini onayladı. Kaynak artifact 15894516734, yerel olgu kontrolü sonrası düzeltmeler referanstır. Ham AI taslakları üretim kataloğuna alınmadı.
+
+Faz 03.3/03.4 yerel paket hazır. Önceki altı makale korundu, üç onaylı kayıt ve WebP eklendi. Arşiv, ana sayfa kategori akışı, ilgili makaleler, sitemap ve canonical adresler yerelde doğrulandı. Dört hedefli test başarılı. Yerel üretim tarzı inceleme http://localhost:5111/ ve /news/. Canlı Worker d76666e04fb3e5cfdd141b4bfcdfdafd6ab63a70 olarak doğrulandı. Commit, push, merge, canlı deploy ve schedule etkinleştirme yok. Bu fazda Groq/Pixabay çağrısı ve Actions kullanımı sıfır. Bkz. [Otomasyon ve aktivasyon koşulları](PORTAL_AUTOMATION.md).
+
+## Faz 03.5 · Checkpoint
+
+Faz 03.3 ve 03.4 sahibi tarafından TECHNICALLY_ACCEPTED / RELEASE_READY_LOCAL. Faz 03.2 HUMAN_APPROVED / CLOSED olarak kalır. Otomasyon dalı checkpoint'ine, üretim dışı bot push ve gerçek kaynak canary'si eklendi. Üretim işleri ve zamanlama devre dışıdır.
+
+### Faz 03.5 · Gerçek doğrulama (5 Aralık 2026)
+
+- Checkpoint 8af249826910315715816ff3a182baa0716448a2 origin/phase-03/automation üzerinde. [Actions 47438651379](https://github.com/erdoganelka/erdo/actions/runs/47438651379) başarılı. GITHUB_TOKEN ile phase-03/canary-47438651379 dalına 62d863fe6e19398148b37a35273dd67567483c60 yazıldı. Tek fark tools/workers-build-canary.txt. [Workers Builds check](https://github.com/erdoganelka/erdo/runs/145411041557) aynı SHA için başarılı. Preview build fa8ba3e7-c140-48c8-9406-e8042668bbb5. Canlı master d76666e04fb3e5cfdd141b4bfcdfdafd6ab63a70 olarak doğrulandı.
+- 14 haber kaynağının 12'si 36 kayıt verdi. Apple Newsroom/MSRC beklenen RSS biçimini vermedi ve akış devam etti. Üç aday sıralandı, ikisi metin denetiminden geçti, biri reddedildi. Geçen iki kayıt görsel izni beklediğinden karantinada. Dokuz onaylı kayıt byte özetiyle korundu ve statik build geçti. Yeni makale, görsel, manifest ve üretim yayını yok.
+- Groq 3 üretim + 3 denetim, 5.586 token. Pixabay 0 arama/indirme. Runner 12+7=19 sn, toplam GitHub 25 sn. Cloudflare check push adımından yaklaşık 62 sn sonra tamamlandı. Paneldeki net build süresi ve preview HTTP içeriği erişilebilir değildi. Cache 11601820414 kalıcı yazıldı. Üretim değişkenleri ve schedule kapalı. Tek commit yetkisi nedeniyle bu sonuç kaydı yereldir.
+
+## Faz 03.6 · Sürüm hazırlığı
+
+Groq Free **OWNER_VERIFIED**. Dokuz onaylı TR/EN makale ve mevcut WebP görselleri sürüm kapsamındadır. Phase 03.5 canary tekrarlanmadı. Pexels secret adı PEXEL. Otomasyon anahtarı ve zamanlama kapalı. [Sağlayıcı ve aktivasyon koşulları](PORTAL_AUTOMATION.md)
+
+### Faz 03.6 · Doğrulama sonucu
+
+Sürüm commit'i 6bea3bf5f6280e10bef425640938ea2845cf0c4d uzak phase-03/automation ile eşleşti. [PR #4](https://github.com/erdoganelka/erdo/pull/4) açık ve merge edilmedi. Cloudflare preview build 6595b851-dd53-4090-96e8-df314b99ce62 başarılı ve aynı SHA'ya bağlı. Erişilebilir HTTP preview adresi kontrol çıktısında yok. Canlı üretim d76666e04fb3e5cfdd141b4bfcdfdafd6ab63a70.
+
+[Actions 47441876805](https://github.com/erdoganelka/erdo/actions/runs/47441876805) Pexels ilk testi başarılı: 22 sn runner, 1 arama (HTTP 200), 1 indirme, 0 Groq/Pixabay. Faz 03.5'ten 2 metin geçerli bulundu, birinin görseli minimum test kapsamında işlendi. [Ayrı yerel aday](http://localhost:5112/news/source-b7bcbd75411bbe93/) ve iki WebP HTTP 200. Dokuz onaylı makalenin release paketi ayrı ve değişmeden kaldı. Gözetimsiz Pexels için yazılı kapsam teyidi bekliyor.

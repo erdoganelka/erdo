@@ -1,4 +1,6 @@
-import { mkdir, rename, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { resolve, sep } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { requestClient } from './news-fetch.mjs';
 
 const providers = [
@@ -55,9 +57,26 @@ const results = await Promise.all(providers.map(async provider => {
   }
 }));
 for (const result of results) console.log(result.source + ': ' + (result.ok ? result.incidents.length + ' records' : 'unavailable'));
-const store = new URL('../.wrangler/', import.meta.url);
+const store = process.env.PORTAL_AUTOMATION_STATE
+  ? pathToFileURL(resolve(process.env.PORTAL_AUTOMATION_STATE) + sep)
+  : new URL('../.wrangler/', import.meta.url);
+const archive = new URL('portal-status.json', store);
+let previous = [];
+try {
+  previous = JSON.parse(await readFile(archive, 'utf8')).results;
+} catch (error) {
+  if (error.code !== 'ENOENT') throw error;
+}
+for (const result of results) {
+  if (!result.ok) {
+    const prior = previous.find(item => item.source === result.source);
+    if (prior?.lastKnown) result.lastKnown = prior.lastKnown;
+    else if (prior?.ok) result.lastKnown = { checkedAt: prior.checkedAt, state: 'stale', incidents: prior.incidents };
+  }
+  result.checkedAt = checkedAt;
+}
 await mkdir(store, { recursive: true });
 const temp = new URL('portal-status-' + process.pid + '.tmp', store);
 await writeFile(temp, JSON.stringify({ checkedAt, results }, null, 2) + '\n', { flag: 'wx' });
-await rename(temp, new URL('portal-status.json', store));
+await rename(temp, archive);
 if (!results.some(result => result.ok)) process.exitCode = 1;

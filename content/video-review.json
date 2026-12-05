@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "videos": [
+    {
+      "id": "microsoft-azure-ai-datacenter",
+      "provider": "youtube",
+      "publisher": "Microsoft",
+      "channelId": "UCFtEEv80fQVKkD4h1PF-Xqw",
+      "channelUrl": "https://www.youtube.com/@Microsoft",
+      "sourceUrl": "https://www.youtube.com/watch?v=R6NGpXDSfIQ",
+      "videoEmbedUrl": "https://www.youtube-nocookie.com/embed/R6NGpXDSfIQ",
+      "title": {
+        "tr": "200 bin GPU için veri merkezi nasıl kurulur?",
+        "en": "What does it take to build a datacenter for 200,000 GPUs? | Microsoft Azure and NVIDIA | Catalyst E6"
+      },
+      "publishedAt": "2026-12-01T17:00:49+00:00",
+      "category": "cloud",
+      "reviewStatus": "pending-review",
+      "licenseVerificationStatus": "verified",
+      "thumbnail": {
+        "mediaType": "editorial-illustration",
+        "imageUrl": "/portal/category-cloud.svg",
+        "altText": {
+          "tr": "Temsili kategori görseli",
+          "en": "Editorial category illustration"
+        },
+        "credit": "Erdogan Ozdemir",
+        "sourceUrl": "https://erdoganozdemir.com/",
+        "license": "First-party editorial illustration",
+        "licenseVerificationStatus": "first-party"
+      },
+      "license": "Publisher-enabled YouTube embedding"
+    },
+    {
+      "id": "nvidia-gtc-technology",
+      "provider": "youtube",
+      "publisher": "NVIDIA",
+      "channelId": "UCHuiy8bXnmK5nisYHUd1J5g",
+      "channelUrl": "https://www.youtube.com/@NVIDIA",
+      "sourceUrl": "https://www.youtube.com/watch?v=aW-ehZLLXQY",
+      "videoEmbedUrl": "https://www.youtube-nocookie.com/embed/aW-ehZLLXQY",
+      "title": {
+        "tr": "NVIDIA GTC Washington 2026 teknoloji seçkisi",
+        "en": "NVIDIA Foundational Technology Montage | GTC Washington, D.C. 2026 Edition"
+      },
+      "publishedAt": "2026-12-01T22:06:26+00:00",
+      "category": "ai",
+      "reviewStatus": "pending-review",
+      "licenseVerificationStatus": "verified",
+      "thumbnail": {
+        "mediaType": "editorial-illustration",
+        "imageUrl": "/portal/video-nvidia.svg",
+        "altText": {
+          "tr": "Temsili kategori görseli",
+          "en": "Editorial category illustration"
+        },
+        "credit": "Erdogan Ozdemir",
+        "sourceUrl": "https://erdoganozdemir.com/",
+        "license": "First-party editorial illustration",
+        "licenseVerificationStatus": "first-party"
+      },
+      "license": "Publisher-enabled YouTube embedding"
+    },
+    {
+      "id": "apple-parenting-accessibility",
+      "provider": "youtube",
+      "publisher": "Apple",
+      "channelId": "UCE_M8A5yxnLfW0KghEeajjw",
+      "channelUrl": "https://www.youtube.com/@Apple",
+      "sourceUrl": "https://www.youtube.com/watch?v=B8vBySs1oqg",
+      "videoEmbedUrl": "https://www.youtube-nocookie.com/embed/B8vBySs1oqg",
+      "title": {
+        "tr": "Apple: Ebeveynler için erişilebilirlik özellikleri",
+        "en": "Apple Accessibility: Features to make parenting more accessible."
+      },
+      "publishedAt": "2026-12-02T14:00:58+00:00",
+      "category": "guides",
+      "reviewStatus": "pending-review",
+      "licenseVerificationStatus": "verified",
+      "thumbnail": {
+        "mediaType": "editorial-illustration",
+        "imageUrl": "/portal/video-apple.svg",
+        "altText": {
+          "tr": "Temsili kategori görseli",
+          "en": "Editorial category illustration"
+        },
+        "credit": "Erdogan Ozdemir",
+        "sourceUrl": "https://erdoganozdemir.com/",
+        "license": "First-party editorial illustration",
+        "licenseVerificationStatus": "first-party"
+      },
+      "license": "Publisher-enabled YouTube embedding"
+    }
+  ]
+}

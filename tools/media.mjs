@@ -15,9 +15,10 @@ function httpsUrl(value) {
   return url.protocol === 'https:' && !url.username && !url.password;
 }
 
-export function approvedMedia(record) {
+export function approvedMedia(record, localReview = false) {
   return (record.media ?? []).filter(item =>
-    ['first-party', 'verified'].includes(item.licenseVerificationStatus) &&
+    (['first-party', 'verified'].includes(item.licenseVerificationStatus) ||
+      (localReview && item.localReview && item.licenseVerificationStatus === 'pending-review')) &&
     item.credit && item.license && httpsUrl(item.sourceUrl) && item.altText?.tr && item.altText?.en);
 }
 
@@ -29,8 +30,8 @@ export function embedSource(value) {
   return null;
 }
 
-export function officialVideos(root) {
-  const { schemaVersion, videos } = JSON.parse(readFileSync(new URL('content/videos.json', root), 'utf8'));
+export function officialVideos(root, catalog = 'content/videos.json') {
+  const { schemaVersion, videos } = JSON.parse(readFileSync(new URL(catalog, root), 'utf8'));
   if (schemaVersion !== 1 || !Array.isArray(videos)) throw new Error('Invalid official video collection.');
   const ids = new Set();
   const assets = new Set();
