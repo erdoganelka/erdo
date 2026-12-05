@@ -148,3 +148,7 @@ Sürüm commit'i 6bea3bf5f6280e10bef425640938ea2845cf0c4d uzak phase-03/automati
 PR #4 sahibi tarafından birleştirildi. Canlı [portal](https://erdoganozdemir.com/) ve Git master 5a1901f4f7fd155055655ba73154194a579b99b2. Cloudflare build df3e34de-9cac-4604-8665-83940002e608. Dokuz tam TR/EN iç makale, 11 ayrı yerel medya URL'si, arşiv, sitemap, Teknoloji TV, Radar, Projeler, Logo2 ve /loopwords/ HTTP ile doğrulandı. İnceleme ve Quantum Leap aday rotaları canlıda 404. Mevcut dokuz makale korunur.
 
 Quantum Leap, 3 Aralık tarihli resmî duyuru ve mevcut Pexels görseliyle ayrı kontrollü pakete hazırlandı. Desteksiz kritik açık ve kapsam ifadeleri kaynakla düzeltildi. AI yeniden üretimi yapılmadı. [Yerel aday](http://localhost:5113/news/source-b7bcbd75411bbe93/), digest 7a82ade3072bd11a0d8e01efb0a5d078ce31bbdf24e05233a384d197df153a73. Paket dokuz eski kayıt ve bir aday içerir. Aday sahip onayı bekler, release kataloğuna eklenmedi. Groq/Pexels/Pixabay ve Actions kullanımının her biri sıfır. Üretim değişkenleri ve cron kapalı.
+
+## Faz 03.8 / 03.9 · Kontrollü yayın ve otomasyon
+
+PR #5 master a4a08e7 ile birleşti. İlk kontrolde canlı dokuz kayıt 5a1901f / df3e34de-9cac-4604-8665-83940002e608 üzerinden servis ediliyordu. Sahip Quantum Leap paketini kontrollü yayın için onayladı. Paketin önkoşulları ve iki yerel WebP özeti doğrulandı. Pexels ve Pixabay gözetimsiz çağrıları kapalı; makaleye özgü yerel SVG yedeği derleme testinden geçti. Cron yalnız başarılı Actions yayını ve canlı doğrulamadan sonra ayrı değişiklikle açılır.

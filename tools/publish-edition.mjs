@@ -1,10 +1,35 @@
 
 import { setTimeout as delay } from 'node:timers/promises';
-import { applyPublication } from './automation/edition.mjs';
-import { readJson, state } from './automation/state.mjs';
+import { readFile } from 'node:fs/promises';
+import { applyPublication, stageCatalog } from './automation/edition.mjs';
+import { duplicate } from './automation/editorial-quality.mjs';
+import { fingerprint, readJson, repo, state } from './automation/state.mjs';
 
 const [action, expected] = process.argv.slice(2);
-if (action === 'apply') {
+if (action === 'prepare-controlled') {
+  const folder = new URL('content/controlled-quantum/', repo);
+  const { baseline, article, media } = await readJson(folder, 'edition.json');
+  const catalog = await readJson(repo, 'content/approved-news.json');
+  if (!duplicate(article, catalog.articles)) {
+    if (baseline !== fingerprint(catalog) || Date.now()-Date.parse(article.publishedAt)>7*86400000 ||
+        article.editorialApproval?.ownerApproval !== 'approved-controlled-publication') {
+      throw new Error('Controlled edition is stale or its approval baseline changed.');
+    }
+    for (const asset of media) {
+      if (!/^portal\/news-b7bcbd75411bbe93-\d+(?:-small)?\.webp$/.test(asset.path) ||
+          fingerprint((await readFile(new URL(asset.path.slice('portal/news-'.length),folder))).toString('base64')) !== asset.digest) {
+        throw new Error('Controlled illustration failed its integrity check.');
+      }
+    }
+    const manifest = await stageCatalog(catalog,[article],folder);
+    console.log('publication-'+manifest.digest);
+  }
+} else if (action === 'live-sha') {
+  const response = await fetch('https://erdoganozdemir.com/?publication-preflight='+Date.now(),{signal:AbortSignal.timeout(10000)});
+  const sha = /name="portal-build-commit" content="([a-f0-9]{40})"/.exec(await response.text())?.[1];
+  if (!response.ok || !sha) throw new Error('Production SHA unavailable.');
+  console.log(sha);
+} else if (action === 'apply') {
   const manifest = await applyPublication();
   console.log('Prepared locally: ' + manifest.slugs.join(', '));
 } else if (action === 'verify' || action === 'verify-baseline') {
@@ -33,8 +58,9 @@ if (action === 'apply') {
         !html.includes('class="article-copy"')) throw new Error('Published article is incomplete.');
   }
   for (const image of manifest?.media ?? []) {
-    if (!/^portal\/news-[a-f0-9]{16}-\d+(?:-small)?\.webp$/.test(image.path)) throw new Error('Invalid image path.');
-    if (!(await fetchLive('/'+image.path)).headers.get('content-type')?.startsWith('image/webp')) {
+    if (!/^portal\/news-[a-f0-9]{16}-(?:\d+(?:-small)?\.webp|0\.svg)$/.test(image.path)) throw new Error('Invalid image path.');
+    const type = image.path.endsWith('.svg') ? 'image/svg+xml' : 'image/webp';
+    if (!(await fetchLive('/'+image.path)).headers.get('content-type')?.startsWith(type)) {
       throw new Error('Published image is unavailable.');
     }
   }

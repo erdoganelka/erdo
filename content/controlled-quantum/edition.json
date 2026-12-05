@@ -1,0 +1,70 @@
+{
+  "baseline": "31aa0d1b3a5a2b427637477503237ac91358d2e0b8a119458e84d169e511081f",
+  "article": {
+    "id": "b7bcbd75411bbe93",
+    "slug": "source-b7bcbd75411bbe93",
+    "status": "source-verified",
+    "reviewStatus": "approved",
+    "editorialApproval": {
+      "type": "AUTOMATED_VALIDATION",
+      "version": 1,
+      "controlledReview": "source-rechecked-and-copyedited",
+      "ownerApproval": "approved-controlled-publication",
+      "source": "https://blog.cloudflare.com/project-quantum-leap/"
+    },
+    "category": "cloud",
+    "sourceName": "Cloudflare Blog",
+    "sourceUrl": "https://blog.cloudflare.com/project-quantum-leap",
+    "sourceHeadline": "Project Quantum Leap: Cloudflare will be fully post-quantum in 2027",
+    "publishedAt": "2026-12-03T12:13:29.000Z",
+    "dateKind": "published",
+    "priority": 0,
+    "title": {
+      "tr": "Cloudflare kuantum sonrası kriptografiye geçiş hedefini 2027’ye çekti",
+      "en": "Cloudflare moves its post-quantum cryptography target to 2027"
+    },
+    "summary": {
+      "tr": "Cloudflare, daha önce 2029 için planladığı geçişi 2027’de tamamlamayı hedefliyor. Şirket, yapay zekâ destekli araştırmaların ve güncellenen risk değerlendirmesinin daha hızlı ilerlemeyi gerektirdiğini belirtiyor.",
+      "en": "Cloudflare now aims to complete its post-quantum transition in 2027, two years ahead of its prior target. It cites AI-accelerated research and an updated assessment of the risks."
+    },
+    "body": {
+      "tr": [
+        "Cloudflare, Project Quantum Leap kapsamında kuantum sonrası kriptografiye geçiş için hedefini 2029’dan 2027’ye çekti. Şirket, kararında yapay zekâ destekli araştırmaların, kendi risk değerlendirmesinin ve ABD kurumlarının ortak açıklamasının etkili olduğunu belirtti.",
+        "Geçişin iki ayağı var. TLS şifrelemesi bağlantıda taşınan veriyi korurken, sertifikalar bağlantının karşı ucunun kimliğini doğruluyor. Cloudflare kuantum sonrası TLS şifrelemesini daha önce devreye aldı. Duyuruya göre, bu tür şifrelemeyi kullanan bağlantılarda bile kimlik doğrulama için klasik sertifikalar kullanılabiliyor.",
+        "2027 hedefi, Cloudflare’ın RSA veya eliptik eğri kriptografisine dayanan sistemlerinin kuantum sonrası kriptografiye taşınmasını kapsıyor. Şirketin alıntıladığı ortak açıklama, son araştırmaların mevcut kriptografiye karşı acil ve yaygın bir tehdit oluşturmadığını bildiriyor. Öne alınan tarih, Cloudflare’ın duyurduğu tamamlanma hedefi."
+      ],
+      "en": [
+        "Cloudflare moved the target for completing its post-quantum cryptography transition from 2029 to 2027 under Project Quantum Leap. The company credited AI-accelerated research, its own risk analysis and a joint statement by U.S. agencies for the change.",
+        "The transition has two parts. TLS encryption protects the data exchanged over a connection, while certificates authenticate the other end. Cloudflare had already rolled out post-quantum TLS encryption. According to the announcement, connections using that encryption can still depend on classical certificates for authentication.",
+        "The 2027 target covers Cloudflare systems that depend on RSA or elliptic-curve cryptography. The joint statement cited by the company says the recent advances do not present an immediate and widespread threat to current cryptography. The earlier date is Cloudflare’s stated target for completing the transition."
+      ]
+    },
+    "media": [
+      {
+        "imageUrl": "/portal/news-b7bcbd75411bbe93-37730212.webp",
+        "mediaType": "editorial-illustration",
+        "credit": "panumas nikhomkhai / Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/data-center-server-racks-with-active-equipment-37730212/",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "licenseVerificationStatus": "verified",
+        "altText": {
+          "tr": "Veri merkezinde sunucu kabinleri",
+          "en": "Close-up of server racks in a data center highlighting modern technology infrastructure."
+        },
+        "thumbnail": "/portal/news-b7bcbd75411bbe93-37730212-small.webp",
+        "width": 960
+      }
+    ]
+  },
+  "media": [
+    {
+      "path": "portal/news-b7bcbd75411bbe93-37730212.webp",
+      "digest": "813493c8f46fc61c8d98c186f98b8f77319704c6013a44b00a851170c708b25f"
+    },
+    {
+      "path": "portal/news-b7bcbd75411bbe93-37730212-small.webp",
+      "digest": "288be6e3017b7cdc69fba99f20bef7f24a6d8ca0dbcdcb960f2f6bff5cf5bb6c"
+    }
+  ]
+}

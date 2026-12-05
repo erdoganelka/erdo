@@ -7,6 +7,7 @@ import { draftBatch } from '../draft-news.mjs';
 import { duplicate, sourceIssue, editorialIssue, assessArticle } from './editorial-quality.mjs';
 import { pixabayMedia } from './pixabay.mjs';
 import { pexelsMedia } from './pexels.mjs';
+import { editorialIllustration } from './editorial-illustration.mjs';
 import { canonicalUrl, fingerprint, readJson, repo, save, state } from './state.mjs';
 
 const run = promisify(execFile);
@@ -41,7 +42,7 @@ export async function stageCatalog(baseline, articles, mediaDirectory) {
       throw new Error('Invalid publication candidate.');
     }
     const image = item.media?.[0];
-    const file = image?.imageUrl?.match(/^\/portal\/news-([a-f0-9]{16}-\d+\.webp)$/)?.[1];
+    const file = image?.imageUrl?.match(/^\/portal\/news-([a-f0-9]{16}-(?:\d+\.webp|0\.svg))$/)?.[1];
     const source = URL.canParse(image?.sourceUrl) ? new URL(image.sourceUrl) : null;
     const providerValid = source && [
       ['Pixabay','https://pixabay.com/service/license-summary/',['pixabay.com','www.pixabay.com'],'/photos/'],
@@ -152,6 +153,7 @@ export async function prepareEdition(raw, baseline, { groq, pixabay, pexels, all
         await copyFile(new URL(local.imageUrl.slice(1),repo),new URL('review-media/'+file,state));
         image={...local,file,thumbnail:undefined};
       }
+      image ??= await editorialIllustration(item,parsed.get(item.id),new URL('review-media/',state));
     }
     if (!image) { reject(item,pexels||pixabay?'image-unavailable-or-irrelevant':'unattended-image-permission-required',true); continue; }
     articles.push(draftArticle(item,parsed.get(item.id),image));
@@ -182,7 +184,7 @@ export async function applyPublication() {
     throw new Error('Publication baseline or validated manifest changed.');
   }
   for (const image of manifest.media) {
-    if (!/^portal\/news-[a-f0-9]{16}-\d+(?:-small)?\.webp$/.test(image.path) ||
+    if (!/^portal\/news-[a-f0-9]{16}-(?:\d+(?:-small)?\.webp|0\.svg)$/.test(image.path) ||
         fingerprint((await readFile(new URL(image.path,stage))).toString('base64')) !== image.digest) {
       throw new Error('Publication media failed its integrity check.');
     }
