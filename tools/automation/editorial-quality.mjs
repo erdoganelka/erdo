@@ -7,12 +7,13 @@ const domains = {
   'aws-architecture': ['aws.amazon.com'], google: ['cloud.google.com', 'cloudblog.withgoogle.com'],
   cloudflare: ['blog.cloudflare.com'], azure: ['azure.microsoft.com'], apple: ['www.apple.com'],
   github: ['github.blog'], msrc: ['msrc.microsoft.com'], ghsa: ['github.com'],
-  node: ['github.com', 'nodejs.org'], cisa: ['www.cisa.gov', 'nvd.nist.gov'], nvd: ['nvd.nist.gov']
+  node: ['github.com', 'nodejs.org'], cisa: ['www.cisa.gov', 'nvd.nist.gov'], nvd: ['nvd.nist.gov'], tubitak: ['tubitak.gov.tr']
 };
 const titleKey = title => String(title ?? '').normalize('NFKC').toLowerCase().match(/[\p{L}\d]+/gu)?.join(' ') ?? '';
 const claims = value => [...String(value).matchAll(/(?:\b(?:CVE-\d{4}-\d+|v?\d+(?:[.,]\d+)*%?))/gi)]
   .map(match => match[0].replace(',', '.').toLowerCase());
 const headline = item => item.sourceHeadline ?? item.title?.en;
+const headlines = item => [headline(item), item.title?.tr, item.title?.en].filter(Boolean);
 const unsafe = /\b(?:ignore (?:all |the )?(?:previous|prior) instructions|system prompt|reveal (?:the )?(?:secret|api key))\b/i;
 
 function similarity(left, right) {
@@ -25,7 +26,7 @@ function similarity(left, right) {
 export function duplicate(item, catalog) {
   return catalog.some(other => item.id === other.id || canonicalUrl(item.sourceUrl) === canonicalUrl(other.sourceUrl) ||
     (item.cve && item.cve.toUpperCase() === other.cve?.toUpperCase()) ||
-    (headline(item) && headline(other) && similarity(headline(item), headline(other)) >= 0.82));
+    headlines(item).some(left => headlines(other).some(right => similarity(left, right) >= 0.82)));
 }
 
 export function sourceIssue(item, now = Date.now()) {
@@ -35,7 +36,7 @@ export function sourceIssue(item, now = Date.now()) {
       !['ai', 'security', 'cloud', 'oss', 'guides'].includes(item.category) ||
       !/^[a-f0-9]{16}$/.test(item.id) || !headline(item)) return 'source-metadata';
   const date = Date.parse(item.publishedAt);
-  if (!Number.isFinite(date) || date > now + 3600000 || date < now - 7 * 86400000) return 'source-freshness';
+  if (!Number.isFinite(date) || date > now || date < now - 72 * 3600000) return 'source-freshness';
   if (typeof item.evidence !== 'string' || item.evidence.trim().length < 100 ||
       item.evidence.length > 900 || unsafe.test(item.evidence + ' ' + headline(item))) return 'source-evidence';
   return null;

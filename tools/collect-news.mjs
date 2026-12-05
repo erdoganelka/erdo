@@ -86,6 +86,7 @@ function normalize(source, item) {
   if (!item.title || item.title.length > 350 || !item.date || !URL.canParse(item.url)) return null;
   const url = new URL(item.url);
   if (url.protocol !== 'https:' || url.username || url.password) return null;
+  if (source.hosts && !source.hosts.includes(url.host)) return null;
   url.hash = '';
   for (const key of [...url.searchParams.keys()]) if (/^utm_|^fbclid$|^gclid$/i.test(key)) url.searchParams.delete(key);
   url.searchParams.sort();
@@ -94,8 +95,10 @@ function normalize(source, item) {
   return {
     id: createHash('sha256').update(item.cve || canonicalUrl(url.href)).digest('hex').slice(0, 16),
     status: 'source-verified', reviewStatus: 'pending-review', category: source.category, sourceId: source.id, sourceName: source.name,
+    sourceLanguage: source.language ?? 'en',
     sourceUrl: url.href, publishedAt: date.toISOString(), dateKind: item.dateKind || 'published',
-    title: { en: item.title, tr: null }, summary: { en: null, tr: null }, evidence: item.evidence || null,
+    sourceHeadline: item.title, title: source.language === 'tr' ? { en: item.title, tr: item.title } : { en: item.title, tr: null },
+    summary: { en: null, tr: null }, evidence: item.evidence || null,
     ...(item.cve ? { cve: item.cve, severity: item.severity ?? null, exploited: item.exploited ?? null } : {})
   };
 }
@@ -151,5 +154,5 @@ if (!fresh.length) {
   await writeFile(temp, JSON.stringify({ collectedAt: now.toISOString(), articles }, null, 2) + '\n', { flag: 'wx' });
   await rename(temp, archive);
   const counts = articles.reduce((result, item) => ({ ...result, [item.category]: (result[item.category] ?? 0) + 1 }), {});
-  console.log(JSON.stringify({ fresh: deduplicate(fresh).length, archived: articles.length, categories: counts }));
+  console.log(JSON.stringify({ discovered: fresh.length, fresh: deduplicate(fresh).length, archived: articles.length, categories: counts }));
 }

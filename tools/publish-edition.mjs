@@ -42,10 +42,12 @@ if (action === 'prepare-controlled') {
     return response;
   };
   let ready = false;
+  let buildId;
   for (let attempt=0; attempt<(manifest?18:1); attempt++) {
     try {
       const html = await (await fetchLive('/')).text();
       ready = html.includes('name="portal-build-commit" content="'+expected+'"');
+      if (ready) buildId = /name="portal-build-id" content="([a-f0-9-]{36})"/.exec(html)?.[1];
       if (ready) break;
     } catch {}
     if (manifest && attempt<17) await delay(10000);
@@ -68,7 +70,7 @@ if (action === 'prepare-controlled') {
       throw new Error('Published image is unavailable.');
     }
   }
-  console.log('Live Worker matches ' + expected);
+  console.log('Live Worker matches ' + expected + (buildId ? ' (Cloudflare build ' + buildId + ')' : ''));
 } else {
   throw new Error('Unknown publication command.');
 }

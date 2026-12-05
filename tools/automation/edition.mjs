@@ -18,7 +18,8 @@ const draftArticle = (item, draft, photo) => ({
   id: item.id, slug: 'source-' + item.id,
   status: 'source-verified', reviewStatus: 'approved', editorialApproval: { type: 'AUTOMATED_VALIDATION', version: 1 },
   category: item.category, sourceName: item.sourceName, sourceUrl: canonicalUrl(item.sourceUrl),
-  sourceHeadline: item.title.en, publishedAt: item.publishedAt, dateKind: 'published',
+  sourceHeadline: item.sourceHeadline ?? item.title.en, sourceLanguage: item.sourceLanguage ?? 'en',
+  publishedAt: item.publishedAt, dateKind: item.dateKind ?? 'published',
   priority: priority(item), ...(item.cve ? { cve: item.cve } : {}),
   ...(item.severity ? { severity: item.severity } : {}), ...(item.exploited ? { exploited: true } : {}),
   title: { tr: draft.titleTr, en: draft.titleEn }, summary: { tr: draft.summaryTr, en: draft.summaryEn },
@@ -31,7 +32,7 @@ const draftArticle = (item, draft, photo) => ({
   }]
 });
 
-export async function stageCatalog(baseline, articles, mediaDirectory) {
+export async function stageCatalog(baseline, articles, mediaDirectory, sourceCheckAt) {
   if (!articles.length) return null;
   if (articles.length > 3) throw new Error('Publication batch exceeds three articles.');
   const unique = [...baseline.articles];
@@ -63,6 +64,7 @@ export async function stageCatalog(baseline, articles, mediaDirectory) {
     }
   }
   const next = { ...baseline, articles: unique };
+  if (sourceCheckAt) next.editorialFreshness = { sourceCheckAt };
   const digest = fingerprint(next);
   const root = new URL('publication-' + digest + '/', state);
   await mkdir(new URL('portal/', root), { recursive: true });
@@ -79,21 +81,22 @@ export async function stageCatalog(baseline, articles, mediaDirectory) {
   return manifest;
 }
 
-export async function prepareEdition(raw, baseline, { groq, pixabay, pexels, allowTextOnly = false, now = Date.now() }) {
+export async function prepareEdition(raw, baseline, { groq, pixabay, pexels, sourceCheckAt, allowTextOnly = false, now = Date.now() }) {
   const previous = await readJson(state, 'editorial-quarantine.json', { records: [] });
   const quarantined = new Map(previous.records.map(item => [item.id,item]));
   const cache = await readJson(state, 'editorial-validated-drafts.json', { records: [] });
   const reusable = new Map(cache.records.map(record => [record.id,record]));
-  const stats = { generationRequests:0, validationRequests:0, groqTokens:0, reusedDrafts:0, published:false, quarantined:0 };
+  const stats = { generationRequests:0, validationRequests:0, groqTokens:0, reusedDrafts:0, duplicates:0, quarantined:0 };
   const selected = [];
   const reject = (item, reason, retry = false) => {
     quarantined.set(item.id, { id:item.id, reason, fingerprint:fingerprint(item.evidence),
       ...(retry ? { retryAfter:now + 6 * 3600000 } : {}) });
     stats.quarantined++;
   };
-  for (const item of [...raw].sort((a,b)=>priority(b)-priority(a)||Date.parse(b.publishedAt)-Date.parse(a.publishedAt))) {
+  const recent = item => now - Date.parse(item.publishedAt) <= 24 * 3600000;
+  for (const item of [...raw].sort((a,b)=>Number(recent(b))-Number(recent(a))||priority(b)-priority(a)||Date.parse(b.publishedAt)-Date.parse(a.publishedAt))) {
     if (selected.length === 3) break;
-    if (duplicate(item,[...baseline.articles,...selected])) continue;
+    if (duplicate(item,[...baseline.articles,...selected])) { stats.duplicates++; continue; }
     const prior = quarantined.get(item.id);
     if (prior?.fingerprint === fingerprint(item.evidence) && (!prior.retryAfter || prior.retryAfter > now)) continue;
     const reason = sourceIssue(item, now);
@@ -101,7 +104,7 @@ export async function prepareEdition(raw, baseline, { groq, pixabay, pexels, all
     selected.push(item);
   }
   stats.selected=selected.map(item=>({id:item.id,source:item.sourceId,publishedAt:item.publishedAt}));
-  if (!groq) return { ...stats, missingProvider:true, candidates:0 };
+  if (!selected.length || !groq) return { ...stats, candidates:0, reason:selected.length ? 'missing-groq-key' : 'no-eligible-candidate' };
   const parsed = new Map();
   let groqCoolingDown = false;
   for (const item of selected) {
@@ -160,9 +163,9 @@ export async function prepareEdition(raw, baseline, { groq, pixabay, pexels, all
     quarantined.delete(item.id);
   }
   await save('editorial-quarantine.json',{records:[...quarantined.values()].slice(-180)});
-  const manifest = await stageCatalog(baseline,articles,new URL('review-media/',state));
+  const manifest = await stageCatalog(baseline,articles,new URL('review-media/',state),sourceCheckAt);
   return { ...stats, validatedText:parsed.size, media:imageResults.stats, pexels:primary.stats,
-    candidates:articles.length, manifest };
+    candidates:articles.length, reason: manifest ? 'validated-package' : 'no-candidate-passed-editorial-and-media-gates', manifest };
 }
 
 export async function applyPublication() {
@@ -191,6 +194,7 @@ export async function applyPublication() {
   }
   for (const image of manifest.media) await copyFile(new URL(image.path,stage),new URL(image.path,repo));
   const temporary = new URL('content/.approved-news.next',repo);
+  if (next.editorialFreshness) next.editorialFreshness.publishedAt = new Date().toISOString();
   await writeFile(temporary,JSON.stringify(next,null,2)+'\n');
   await rename(temporary,new URL(approvedFile,repo));
   return manifest;

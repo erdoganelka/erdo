@@ -1,6 +1,8 @@
 const nvd = new URL('https://services.nvd.nist.gov/rest/json/cves/2.0');
 
 export const sources = [
+  { id: 'tubitak', name: 'TÜBİTAK', category: 'guides', url: 'https://tubitak.gov.tr/tr/rss.xml', format: 'rss', language: 'tr',
+    hosts: ['tubitak.gov.tr'] },
   { id: 'openai', name: 'OpenAI', category: 'ai', url: 'https://openai.com/news/rss.xml', format: 'rss' },
   { id: 'microsoft', name: 'Microsoft Security Blog', category: 'security', url: 'https://www.microsoft.com/en-us/security/blog/feed/', format: 'rss' },
   { id: 'aws', name: 'AWS News Blog', category: 'cloud', url: 'https://aws.amazon.com/blogs/aws/feed/', format: 'rss' },

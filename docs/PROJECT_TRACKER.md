@@ -1,5 +1,12 @@
 # Proje takibi
 
+## Faz 03.9A · Editoryal üretim düzeltmesi
+
+- Başlangıçta Faz 05.3 Watchlist canlı ve doğrulanmıştı. [PR #11](https://github.com/erdoganelka/erdo/pull/11), üretim `ae173e61d0e48dcc054e2f20721f7b6c7fb1d824`, Cloudflare build `e67a8abc-11d3-4e4f-a00a-9112c5564332`. Bu sürüm hotfix öncesi geri dönüş referansıdır.
+- 6 Aralık kontrolünde zamanlanmış çalıştırma kaydı yoktu. Varsayılan dal `master`, Actions ve workflow aktif, yayın değişkeni `approved`. Önceki manuel çalışmanın iki işi de başarılıydı. GitHub'ın zamanlama olayını neden oluşturmadığı doğrulanamadı.
+- Dört ana pencere, edisyon başına bir sınırlı kurtarma tetiklemesi, kaynak ve üretim kontrolleri uygulandı. Otomatik çalışma canlı bir `schedule` kaydıyla doğrulanana kadar **PENDING_VERIFICATION**.
+- Takip sırası 05.3 Watchlist yayını → 03.9A editoryal düzeltme → 05.4 güvenlik güncellemeleri → 05.5 üretim optimizasyonu. Ek teknoloji araçları ertelendi.
+
 ## Teknoloji portalı · Faz 1
 
 Durum **HUMAN_APPROVED / COMPLETED**. Graphite & Ice Blue temaları, masaüstü ve mobil görünümler ve iki dilli profesyonel profil kullanıcı tarafından onaylandı. Önceki Chrome ve build doğrulamaları kapanışta geçerli kabul edildi. Yerel kapanış commit'i `redesign/technology-portal-phase-1` dalındadır.
@@ -184,7 +191,7 @@ Canlı Edge kontrolünde kategori filtresi, arama, TR/EN, açık/koyu tema, 390 
 | 04.2 | Additional Technology Tools · DEFERRED |
 | 05.1 | Cyber Security Intelligence Center · Yerel sahip incelemesi |
 | 05.2 | Vendor Advisories and Patch Tuesday |
-| 05.3 | My Security Watchlist · Teknik olarak kabul edildi, üretim yayını yetkili |
+| 05.3 | My Security Watchlist · Üretimde doğrulandı |
 | 05.4 | Automated Security Intelligence |
 | 05.5 | Production and Optimization |
 | 06 | SEO, Search and Performance |
@@ -195,7 +202,7 @@ Canlı Edge kontrolünde kategori filtresi, arama, TR/EN, açık/koyu tema, 390 
 | 11 | RecoveryLab |
 | 12 | Portal AI Features |
 
-Faz 05.3, `phase-05/security-watchlist` dalında. Taban master `2638fa7a388ddb35567333d2e1ffdcc2f5903da1`. Takip Listem mevcut güvenlik ve duyuru indekslerinden 1.251 kaynak ürün etiketi sunuyor. Kullanıcı durumu tarayıcıda saklanıyor. Üretim ve otomasyon etkinleştirmesi yok. [Kapsam ve sınırlar](SECURITY_INTELLIGENCE.md#faz-053--takip-listem).
+Faz 05.3, [PR #11](https://github.com/erdoganelka/erdo/pull/11) ile yayında. Canlı master `ae173e61d0e48dcc054e2f20721f7b6c7fb1d824`, Cloudflare build `e67a8abc-11d3-4e4f-a00a-9112c5564332`. Takip Listem mevcut güvenlik ve duyuru indekslerinden 1.251 kaynak ürün etiketi sunuyor. Kullanıcı durumu tarayıcıda saklanıyor. Canlı kişisel işlemlerde yeni HTTP isteği gözlenmedi. Güvenlik otomasyonu kapalı. [Kapsam ve sınırlar](SECURITY_INTELLIGENCE.md#faz-053--takip-listem).
 
 Faz 05.2, `phase-05/vendor-advisories` dalında yerel incelemeye hazır. Başlangıç master `bc4914d769d1115a3d35bb59d157432269b66bbd`. Microsoft MSRC, Canonical USN ve Red Hat ile 79 duyuru ve 72 yama mevcut kaydı. Güvenlik otomasyonu, release işlemleri ve Faz 05.3 beklemede. [Kapsam ve doğrulama](SECURITY_INTELLIGENCE.md).
 

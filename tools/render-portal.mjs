@@ -397,6 +397,16 @@ function radarStrip() {
 
 export function renderPages(root, useLocalStatus = false, catalog) {
   const stories = approvedNews(root, catalog);
+  const freshness = catalog?.editorialFreshness;
+  const date = value => Number.isFinite(Date.parse(value))
+    ? '<time datetime="' + new Date(value).toISOString() + '">' + new Date(value).toISOString().slice(0,16).replace('T',' ') + ' UTC</time>'
+    : '';
+  const sourceCheck = date(freshness?.sourceCheckAt);
+  const publicationTime = date(freshness?.publishedAt);
+  const freshnessNote = sourceCheck && publicationTime
+    ? '<p class="status-note">' + copy('Son yayımlanan edisyondaki kaynak kontrolü', 'Source check for the latest published edition') +
+      ' · ' + sourceCheck + '<br>' + copy('Son yayın', 'Last publication') + ' · ' + publicationTime + '</p>'
+    : '';
   return new Map([
     ['/index.html', renderPortal(root, useLocalStatus, stories)],
     ['/about.html', replaceHeader(readFileSync(new URL('about.html', root), 'utf8'), '/about.html')],
@@ -407,7 +417,7 @@ export function renderPages(root, useLocalStatus = false, catalog) {
     ...renderToolPages(page),
     ...renderSecurity(root,page),
     ['/news/index.html', page('/news/', ['Haber Arşivi', 'News Archive'], 'Teknoloji haberleri arşivi.',
-      `<section class="page-intro"><h1>${copy('Haber Arşivi', 'News Archive')}</h1></section>
+      `<section class="page-intro"><h1>${copy('Haber Arşivi', 'News Archive')}</h1>${freshnessNote}</section>
       <ul>${stories.map(story => `<li>${timestamp(story.publishedAt)} · ${copy(...categories[story.category])} · ${link(story, copy(story.title.tr, story.title.en))}</li>`).join('')}</ul>`)],
     ...stories.map(story => [articleUrl(story) + 'index.html', articlePage(story, stories)])
   ]);
