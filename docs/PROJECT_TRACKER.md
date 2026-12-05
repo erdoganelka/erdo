@@ -195,8 +195,14 @@ Canlı Edge kontrolünde kategori filtresi, arama, TR/EN, açık/koyu tema, 390 
 | 11 | RecoveryLab |
 | 12 | Portal AI Features |
 
+Faz 05.2, `phase-05/vendor-advisories` dalında yerel incelemeye hazır. Başlangıç master `bc4914d769d1115a3d35bb59d157432269b66bbd`. Microsoft MSRC, Canonical USN ve Red Hat ile 79 duyuru ve 72 yama mevcut kaydı. Güvenlik otomasyonu, release işlemleri ve Faz 05.3 beklemede. [Kapsam ve doğrulama](SECURITY_INTELLIGENCE.md).
+
+**Faz 05.2 ve 05.2B · HUMAN_APPROVED.** Sahip üretim yayınını onayladı. Kasım CVRF belge sayımı önbellekteki ham yanıtla doğrulandı. Duyuru ve yama kapsamı korunuyor. [Doğrulama](SECURITY_INTELLIGENCE.md#faz-052b--görsel-düzenleme-ve-microsoft-belge-sayımı).
+
 Faz 05.1 dalı `phase-05/security-intelligence`, taban `9c3ef2261c78551959a3e5ece055392a80bff40b`. [Kaynak, işletim ve yayın kapıları](SECURITY_INTELLIGENCE.md) · [Yol haritası](ROADMAP.md). Üretim zamanlaması ve HSTS devreye alınmadı.
 
 Faz 05.1B yerel görsel incelemeye hazır. Mobil ana menü, keşif filtreleri, kompakt CVE özeti, kapsam açıklaması, inceleme önceliği ve üretici kimlikleri güncellendi. Önceki veri paketi ve toplayıcı korundu. Görsel sahip onayı bekliyor.
 
 **Faz 05.1 / 05.1B / 05.1C · HUMAN_APPROVED.** Sahip, incelenen görsel uygulamayı ve üretim yayınını onayladı. CPE grup mantığı, birincil üretici, keşif ve sayımlar düzeltildi. PHP örneği, iki temada mobil taşma ve yerel marka varlıkları doğrulandı. HSTS ayrı ortak alan adı onayını bekliyor. [Kanıt ve kapsam](SECURITY_INTELLIGENCE.md) · [Marka manifesti](VENDOR_BRANDS.md).
+
+[PR #9](https://github.com/erdoganelka/erdo/pull/9) master’a `bc4914d769d1115a3d35bb59d157432269b66bbd` ile birleşti. Canlı Cloudflare üretim build’i `09f9a987-ac71-445a-a6ce-9c9c509d9979` ile eşleşti. HTTP, tarayıcı, CSP ve LoopWords kontrolleri geçti. [Yayın ve geri dönüş kaydı](SECURITY_INTELLIGENCE.md).

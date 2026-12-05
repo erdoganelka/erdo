@@ -33,3 +33,7 @@ SHA yerel dosya sınırı 16 MiB. JSON dosyaları 256 KiB UTF-8 ile sınırlı. 
 ## Faz 05.1 · Siber Güvenlik Merkezi
 
 Toplayıcı resmi NVD, CISA ve FIRST verisini CVE kimliğiyle birleştirir. Statik derleme dört merkez sayfasını, CVE detaylarını, yerel keşif indeksini ve portal HTTP başlıklarını üretir. Editoryal build aynı giriş noktasını kullandığından güvenlik rotaları editoryal içeriğin yanında kalır. Kaynaklar, kullanım ve çalışma sınırları [SECURITY_INTELLIGENCE.md](SECURITY_INTELLIGENCE.md) dosyasındadır.
+
+## Faz 05.2 · Üretici duyuruları
+
+`tools/collect-advisories.mjs`, üretici yanıtlarını `tools/advisory-data.mjs` ile normalleştirir ve son geçerli üretici görünümünü `content/advisory-snapshot.json` içine atomik yazar. Sürüm ve kanal satırları aynı kapsam içinde kalır. `tools/render-advisories.mjs`, güvenlik merkezinin ortak navigasyon ve üretici kimliğini kullanır. Yalnız keşif ekranları ortak yerel indeksi ister. CISA KEV eşlemesi mevcut güvenlik snapshot’ından, iç CVE bağlantıları mevcut statik rotalardan gelir. Editoryal akış veriyi yeniden toplamadan aynı paket giriş noktasından üretir.

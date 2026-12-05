@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { attribution, defensiveUrl, validId } from './security-data.mjs';
 import { probabilityLabel } from '../portal/security-format.mjs';
+import { advisoryRoute, advisoryViews, loadAdvisories, patchRoute } from './render-advisories.mjs';
 import { brandFiles, darkBrandFiles, illustrationFiles, vendorArt } from '../portal/security-brands.mjs';
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -15,7 +16,8 @@ const pct = probabilityLabel;
 const fmt = value => value.replaceAll('_',' ');
 const nav = [
   [base,'Genel görünüm','Overview'],[base+'cve/','CVE Keşfi','CVE Explorer'],
-  [base+'kev/','CISA KEV','CISA KEV'],[base+'vendors/','Üreticiler','Vendors']
+  [base+'kev/','CISA KEV','CISA KEV'],[base+'vendors/','Üreticiler','Vendors'],
+  [advisoryRoute,'Duyurular','Advisories'],[patchRoute,'Yama İstihbaratı','Patch Intelligence']
 ];
 const definition = () => '<p class="intel-muted">'+bi('CVSS teknik ciddiyeti, EPSS gelecek 30 gündeki tahmini istismar olasılığını, KEV ise bilinen istismar kanıtını gösterir. KEV’de bulunmaması istismar edilmediği anlamına gelmez. Öncelik kararında varlık maruziyetini ve iş etkisini değerlendirin.','CVSS measures technical severity, EPSS estimates exploitation probability over the next 30 days, and KEV documents known exploitation. Absence from KEV does not rule out exploitation. Assess asset exposure and business impact when prioritizing.')+'</p>';
 const directive = () => '<p class="intel-notice">'+bi('CISA son tarihleri BOD 22-01 kapsamındaki ABD federal kurumları içindir.','CISA due dates apply to US federal agencies covered by BOD 22-01.')+'</p>';
@@ -158,19 +160,19 @@ function detail(record,snapshot) {
     ])+'<h3>'+bi('CISA gerekli eylem','CISA required action')+'</h3><p lang="en">'+escape(kev.action)+'</p>':'<p>'+bi('Yama ve azaltım bilgileri için aşağıdaki resmi kayıtlara bakın.','Consult the official records below for patch and mitigation information.')+'</p>')+
     '<ul>'+[nvd,cve,...new Set(refs)].map(url=>'<li><a href="'+escape(url)+'">'+escape(new URL(url).hostname)+' <span aria-hidden="true">↗</span></a></li>').join('')+'</ul><p class="intel-muted">'+bi('Toplama zamanı','Collected at')+' · '+date(snapshot.updated)+'</p>')+'</div>';
 }
-function vendorPage(snapshot) {
+function vendorPage(snapshot,vendorMeta) {
   const recent=r=>r.published>=snapshot.coverage.start&&r.published<=snapshot.coverage.end;
   return '<section class="intel-heading"><h1>'+bi('Üretici Görünümü','Vendor Overview')+'</h1><p>'+bi('Sayılar yerel veri kapsamını yansıtır. Kayıt bulunmaması üreticide açık olmadığı anlamına gelmez.','Counts reflect the local snapshot. No collected record does not mean a vendor has no vulnerabilities.')+'</p></section><div class="intel-vendors">'+
     tracked.map(([key,name])=>{
       const mapped=snapshot.records.filter(r=>vendors(r).includes(key));
       return '<article class="intel-vendor intel-panel">'+visual(key)+'<h2><a class="intel-vendor-link" href="/security/cve/?vendor='+key+'">'+name+'</a></h2>'+
        (mapped.length?fields([['Kayıt','Records',mapped.length],['Kritik','Critical',mapped.filter(r=>r.cvss?.severity==='CRITICAL').length],['Yüksek','High',mapped.filter(r=>r.cvss?.severity==='HIGH').length],['KEV','KEV',mapped.filter(r=>r.kev).length],['Yeni yayın','Recent publications',mapped.filter(recent).length],['Ciddiyet belirsiz','Unknown severity',mapped.filter(r=>!r.cvss?.severity).length]]):'<p>'+bi('Eşleşen kayıt yok','No matching records')+'</p>')+
-       '<span class="intel-kicker" aria-hidden="true">'+bi('CVE kayıtlarını aç','View CVEs')+' →</span></article>';
+       vendorMeta(key)+'<span class="intel-kicker" aria-hidden="true">'+bi('CVE kayıtlarını aç','View CVEs')+' →</span></article>';
     }).join('')+'</div><p class="intel-muted">'+bi('Markalar sahiplerine aittir ve tanımlama amacıyla kullanılır. Portalın üreticilerle kurumsal bağı veya sponsorluk ilişkisi yoktur.','Trademarks belong to their owners and are used for identification. The portal is independent of the vendors and has no sponsorship relationship.')+' <a href="https://www.php.net/download-logos.php">PHP logo · Colin Viebrock</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · '+bi('değişiklik yok','unmodified')+'</p>';
 }
 
 export function homepageSecurity() {
-  return '<section class="portal-tool-strip"><div class="section-heading"><h2>'+bi('Siber Güvenlik','Cyber Security')+'</h2><a class="radar-jump" href="/security/">'+bi('Güvenlik merkezi','Security Center')+' →</a></div><div class="portal-tool-links">'+nav.slice(1).map(([href,tr,en])=>'<a href="'+href+'">'+bi(tr,en)+'</a>').join('')+'</div></section>';
+  return '<section class="portal-tool-strip"><div class="section-heading"><h2>'+bi('Siber Güvenlik','Cyber Security')+'</h2><a class="radar-jump" href="/security/">'+bi('Güvenlik merkezi','Security Center')+' →</a></div><div class="portal-tool-links">'+nav.slice(1,4).map(([href,tr,en])=>'<a href="'+href+'">'+bi(tr,en)+'</a>').join('')+'</div></section>';
 }
 export function renderSecurity(root,page) {
   const snapshot=JSON.parse(readFileSync(new URL('content/security-snapshot.json',root),'utf8'));
@@ -179,10 +181,12 @@ export function renderSecurity(root,page) {
     const match=attribution(r);
     return [r.id,r.published,r.description,r.cvss?.score??null,r.cvss?.severity??null,r.epss?.probability??null,match.vendors,[...new Set([...match.products.map(p=>p.product),...(r.kev?[r.kev.product]:[])])],r.kev,match.primary];
   });
-  const views=[dashboard(snapshot),explorer(false),explorer(true),vendorPage(snapshot)];
+  const advisories=advisoryViews(loadAdvisories(root),records,{escape,bi,visual,vendorName,nav:subnav,page});
+  const views=[dashboard(snapshot)+advisories.dashboard,explorer(false),explorer(true),vendorPage(snapshot,advisories.vendorMeta)];
   const render=(route,title,body)=>[route+'index.html',page(route,title,'NIST NVD, CISA KEV ve FIRST EPSS zafiyet verileri.', '<div class="intel">'+subnav(route)+body+'</div>','',wrappers+controls)];
   return [
-    ...nav.map(([route,tr,en],i)=>render(route,[tr,en],views[i])),
+    ...nav.slice(0,views.length).map(([route,tr,en],i)=>render(route,[tr,en],views[i])),
+    ...advisories.pages,
     ...records.map(r=>render(detailUrl(r.id),[r.id,r.id],detail(r,snapshot))),
     ['/security/data.json',JSON.stringify({records:index,vendors:Object.fromEntries(tracked.map(([id,name])=>[id,name]))})]
   ];

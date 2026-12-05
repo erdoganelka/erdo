@@ -50,11 +50,60 @@ Güncel derlemede 2.739 dosya ve yaklaşık 29 MB. Worker HTTP yanıtındaki gzi
 
 320, 390, 768, 1280 ve 1440 px tarayıcı doğrulaması, iki tema, iki dil, filtre temizleme, aktif filtre sayısı, mobil kapalı filtreler, ilk ekranda sonuç ve Escape ile menü odak dönüşü geçti. Ciddiyet metninin ölçülen en düşük kontrastı 5,03:1, keşif düğmesi 9,93:1. Önceki veri paketi yeniden toplanmadı. HSTS kararında ve yayın otomasyonunda değişiklik yok.
 
+## Faz 05.2 · Üretici güvenlik duyuruları ve yama istihbaratı
+
+Yerel yollar `/security/advisories/`, `/security/patches/`, `/security/patches/microsoft/` ve 79 ayrı duyuru detay sayfası. 5 Aralık 2026 snapshot’ında 72 duyuruda yama kanıtı var, 7 duyuruda durum bilinmiyor. 6 duyuru mevcut CISA KEV snapshot’ındaki CVE’lere bağlı. Üretici filtreleri aynı kaynak anahtarını kullanır. Kaynak, yerel kayıt tarih aralığı, son başarılı çekim ve son hata ayrı gösterilir. İngilizce resmi başlıklar korunur ve doğrulanmış dillerde etiketlenir. Resmi ürün, kanal veya sürüm kanıtı olmadığında alan boş kalır. Otomatik yama indirme ve kurulum yok.
+
+| Etkin kaynak | Duyuru | Yama mevcut | Kapsam |
+| --- | ---: | ---: | --- |
+| [Microsoft MSRC CVRF 3.0](https://github.com/Microsoft/MSRC-Microsoft-Security-Updates-API/blob/main/docs/swagger.yaml) | 39 | 32 | Kasım aylık belgesinden 35 öncelikli CVE, erken Aralık belgesinden 4 CVE. CVRF VendorFix ve ürün kimliğine göre build. |
+| [Canonical USN](https://ubuntu.com/security/notices) | 20 | 20 | 30 günlük filtre içinde son 20 kamuya açık USN, kapsam 3–4 Aralık. Düzeltme Ubuntu sürümü ve varsa paket kanalıyla saklanır. |
+| [Red Hat CSAF](https://access.redhat.com/security/data) | 20 | 20 | 30 gün sorgusu ve son 20 RHSA, kapsam 3–4 Aralık. Bir kayıt için ayrıntılı CSAF, diğerlerinde yayınlanmış paket kanıtı. |
+
+Kasım aylık CVRF belgesi 10 Kasım 2026 tarihli. Kaynak belgedeki 3.002 benzersiz CVE, 154 kritik, 1.607 yüksek/önemli, 4 KEV eşleşmesi ve 642 etkilenen ürün, tüm belgeye ait toplamlardır. Erken Aralık belgesi 3 Aralık tarihli, 4 CVE içeriyor ve aylık Patch Tuesday olarak etiketlenmiyor. Ekim ve diğer tarihsel belgeler toplanmadı. KEV yokluğu istismar edilmediği anlamına gelmez.
+
+| Değerlendirilen kaynak | Bu fazın sınırı |
+| --- | --- |
+| [Cisco PSIRT](https://developer.cisco.com/docs/psirt/authentication/) · [RSS](https://sec.cloudapps.cisco.com/security/center/rss.x?i=44) | Yapısal openVuln OAuth gerektiriyor. Kamuya açık RSS, kapsamlı ürün ve düzeltme matrisi için henüz doğrulanmadı. |
+| [Fortinet PSIRT](https://www.fortiguard.com/psirt) | Resmi duyuru aday. Yapılandırılmış ürün/sürüm ve güncelleme eşlemesi denenmedi. |
+| [Broadcom / VMware](https://blogs.vmware.com/security/2024/05/where-did-my-vmware-security-advisories-go.html) | Kamuya açık advisory listesi duyuruluyor, bu fazda doğrulanmış makine erişimi ve sürüm eşlemesi yok. |
+| [Veeam güvenlik akışı](https://www.veeam.com/services/open/kb/security-feed) | Akış bu incelemede erişilebilir olarak doğrulanamadı. |
+| [Commvault Security Center](https://www.commvault.com/blogs/bringing-trust-to-cve-disclosures) | Kamuya açık duyuru var. Programatik erişim ve sürüm alanları doğrulanmadı. |
+| [Palo Alto Networks](https://security.paloaltonetworks.com/) | Resmi duyuru dizini var. Yapılandırılmış kayıt alımı ve düzeltme kapsamı doğrulanmadı. |
+| [Google Android](https://source.android.com/docs/security/bulletin) · [Apple Security Releases](https://support.apple.com/en-us/100100) | Resmi HTML bültenleri mevcut. Bu fazda kapsamı koruyan makine okuyucu eklenmedi. |
+| [Proxmox](https://pve.proxmox.com/pve-docs/pve-admin-guide.html) | Ürün güncelleme belgeleri var. Ayrı resmi ve güvenilir duyuru akışı doğrulanmadı. |
+
+İlk veri incelemesi 7 HTTP kaynak isteği kullandı, biri yanlış Microsoft belge kimliği için 404. Geçerli paket 6 başarılı yanıta dayanıyor. İndeks tarafından bildirilen doğru belge kimliği kullanılıyor. Toplayıcı anahtarsız ve ücretsiz uçları çağırır. `node tools/collect-advisories.mjs` çalıştırılabilir. Altı saatlik geçerli snapshot ile istek sayısı sıfır. `--force` yeni toplama yapar, `--cached` yerel inceleme yanıtlarını tekrar kullanır. HTTP zaman aşımı Ubuntu ve Red Hat için 18 saniye, MSRC belgeleri için 32 saniye. İstek başına en fazla bir tekrar, Microsoft belgesi için 32 MB, diğer yanıtlar için 4 MB sınırı var. Üreticinin başarısız veya boş yanıtı önceki kaydı kaldırmaz. Normal bir toplamada en fazla altı istek. Üreticiler için doğrulanmış sayısal kota veya tüm metinleri yeniden yayımlama izni varsayılmadı. Gösterim değişmez resmi başlıklar, ürün/sürüm gerçekleri, sınırlı resmi talimatlar ve kaynak bağlantılarıyla sınırlıdır.
+
+Yeni programatik güvenlik toplama zamanlaması kapalı. Faz 05.4 öncesinde önbellek yaşam döngüsü, kaynak başına erişim koşulları ve gerçek Actions süresi doğrulanmalı. HSTS ve LoopWords yalıtımı aynı kalır. [Cloudflare Free statik sınırları](https://developers.cloudflare.com/workers/platform/limits/)
+
+Altı odaklı veri testi ve çevrimdışı editoryal build geçti. Edge’de filtreler, arama, sayfalama, temizleme, TR/EN, iki tema, 320/390 px görünüm ve iç CVE bağlantısı doğrulandı. Tarayıcıda sağlayıcıya HTTP isteği görülmedi. Yerel Worker CSP’yi korudu ve mevcut güvenlik, Tools, haber ve proje rotaları HTTP 200 döndürdü. Toplam paket 31.867.345 bayt ve 2.830 dosya. Faz 05.1’e göre 1.691.250 bayt ve 84 dosya eklendi. En büyük tek dosya 1.930.475 bayt, yerel keşif indeksinin gzip transferi 14.231 bayt. Fiziksel mobil ve üretim dağıtımı testi bekliyor.
+
+### Faz 05.2B · Görsel düzenleme ve Microsoft belge sayımı
+
+**HUMAN_APPROVED.** Sahip Faz 05.2 ve 05.2B üretim yayınını onayladı. Yayın öncesi canlı commit `bc4914d769d1115a3d35bb59d157432269b66bbd`, Cloudflare build `09f9a987-ac71-445a-a6ce-9c9c509d9979`.
+
+Kasım ayının önbellekteki özgün CVRF yanıtı 3.002 geçerli kayıtta 3.002 benzersiz CVE kimliği içeriyor. 46.071 threat, 29.836 remediation ve 22.478 affected-product satırı CVE toplamından bağımsız. Her CVE en yüksek bildirilen ciddiyeti ile bir kez sayılır. Sonuç 154 kritik, 1.607 yüksek/önemli, 944 orta, 206 düşük ve 91 bilinmeyen. Ürün kapsamı 646 farklı kaynak kimliğinden gelen 642 benzersiz FP ürün adıdır. KEV eşleşmesi mevcut yerel CISA snapshot’ında 4.
+
+Belgede 2024 kimlikli üç, 2025 kimlikli iki CVE var. 1.800 CVE kaydında belge başlangıç gününden sonraki revizyonlar bulunuyor. CVE kimlik yılı veya revizyon tarihi ilk yayın tarihi değildir. 3.002 kaydın hiçbirinde CVRF tarafından belirtilmiş CVE yayın tarihi bulunmadığı için Kasım’da ilk yayımlanan CVE sayısı hesaplanmadı. 35 yerel duyuru sayfası yalnız inceleme seçkisi. Erken Aralık ayrı yayın kartında gösterilir.
+
+Snapshot yeniden toplanmadı. Yalnız CVRF özet metrikleri ve izinli Canonical kısa açıklamaları önbellekten eklendi. Ürün/sürüm, paket/kanal ve yama eşleşmeleri korundu. Microsoft ve Red Hat özgün kategori görsellerini, Ubuntu mevcut yerel gerçek logosunu kullanıyor. KB bağlantıları aynı KB kimliğinde birleştirilir. [Marka manifesti](VENDOR_BRANDS.md)
+
+Sekiz odaklı test ve statik production build geçti. Edge’de 320, 390, 768 ve 1440 px genişliklerde iki tema, iki dil, ürün araması, duyuru filtreleri, sayfalama ve CVE bağlantıları kontrol edildi. Yerel HTTP yanıtında CSP ve mevcut dört güvenlik başlığı doğrulandı. Paket 31.933.742 bayt ve 2.830 dosya. Üretim ve fiziksel mobil test bekliyor. Editoryal otomasyon, güvenlik toplama, HSTS ve LoopWords ayarları bu görevde değişmedi.
+
 ## Faz 05.1C · Üretici doğruluğu ve yayın hazırlığı
 
 **HUMAN_APPROVED.** Sahip, Faz 05.1 ve görsel revizyonlarının üretim yayınını onayladı. Yayın öncesi canlı commit `9c3ef2261c78551959a3e5ece055392a80bff40b`, Cloudflare build `526a858a-c7d2-4c09-8429-79e7ffbc945b`.
 
-Geri dönüş gerektiğinde güncel `origin/master` tabanlı ayrı bir dalda güvenlik yayınının merge commit’ini `git revert -m 1 <merge-sha>` ile geri al ve master’a PR aç. Yeni editoryal commit’leri koruyarak gerekli kontrolleri tamamla. Cloudflare otomatik dağıtımı sonrasında canlı SHA, haber rotaları, Tools ve LoopWords doğrulanmalı. Acil Worker geri dönüşü için **Workers & Pages → erdoganozdemir → Deployments** ekranında yukarıdaki commit ve build ile eşleşen sürümü seç. Bu işlem sonraki yayınları da geçici olarak geri alabileceğinden editoryal fark kontrolü gerekli.
+### Yayın kaydı · 5 Aralık 2026
+
+[PR #9](https://github.com/erdoganelka/erdo/pull/9), yayın commit’i `8889df5aa06fe779bb85141a26201e1e92ea2ae7` ve master merge `bc4914d769d1115a3d35bb59d157432269b66bbd`. Cloudflare önizlemesi `9cadfe55-e010-4677-a8f5-694a4c959afb` başarılı. 7 test, çevrimdışı editoryal derleme ve 10 makaleli yayın paketi kontrolü geçti. Paket 2.746 dosya ve 30.176.095 bayt, en büyük dosya 1.930.475 bayt. Editorial workflow `active`, `PORTAL_PUBLICATION_ACTIVATION=approved`. Git farkında workflow, haber, proje ve video dosyaları korunuyor.
+
+Cloudflare üretim build’i `09f9a987-ac71-445a-a6ce-9c9c509d9979` başarılı. Canlı HTML bu build’i ve master merge SHA’sını sunuyor. Önceki sürüm kısa süre daha etkin kaldı ve Cloudflare build’i daha sonra tamamlandı. Worker Version UUID, oturum gerektiren Cloudflare Deployments paneli dışında doğrulanamadı.
+
+60 canlı rota ve dosya HTTP 200 döndürdü. Ana sayfa, dört merkez rotası, PHP CVE detayı, Tools, arşiv, makaleler ve medya, Radar, TV, Projects, sitemap ve LoopWords doğrulandı. Mobil menü, klavye odağı, TR/EN, iki tema, keşif araması ve sayfalama, PHP ve Palo Alto filtreleri, kapsam ve tarih bilgileri ile yerel logolar Edge’de çalıştı. Tarayıcı hatası görülmedi. Portal CSP ve diğer dört güvenlik başlığı etkin. LoopWords kendi farklı CSP’sini sunuyor. HSTS ve güvenlik koleksiyonu zamanlaması kapalı. Fiziksel mobil test yapılmadı.
+
+Geri dönüş gerektiğinde `git fetch origin master` çalıştır, güncel `origin/master` tabanından ayrı bir geri dönüş dalı aç ve `git revert -m 1 bc4914d769d1115a3d35bb59d157432269b66bbd` çalıştır. Dalı gönderip `master` hedefli PR aç. Yeni editoryal commit’leri koruyarak gerekli kontrolleri tamamla. Cloudflare otomatik dağıtımı sonrasında canlı SHA, haber rotaları, Tools ve LoopWords doğrulanmalı. Acil Worker geri dönüşü için **Workers & Pages → erdoganozdemir → Deployments** ekranında `9c3ef2261c78551959a3e5ece055392a80bff40b` ve `526a858a-c7d2-4c09-8429-79e7ffbc945b` ile eşleşen sürümü seç. Bu işlem sonraki yayınları da geçici olarak geri alabileceğinden editoryal fark kontrolü gerekli.
 
 Önceki normalizasyon NVD CPE eşleşmelerini tek listeye indiriyor, AND/OR ve negation bilgisini kaybediyor, vulnerable=false platform satırlarını atıyordu. Detay başlığı daha sonra izlenen üreticiler listesindeki ilk eşleşmeyi seçiyordu. Yeni normalizasyon grupları ve bayrakları saklar. Yalnız koşulsuz, pozitif NVD eşleşmeleri doğrudan sayılır. CISA KEV üreticisi varsa önceliklidir. Onunla uyuşmayan NVD CPE kayıtları kaynak grubunda kalır. KEV dışındaki kayıtlarda tek doğrulanabilir doğrudan üretici birincildir. Eski düz liste tek başına üretici veya ürün atfı için yeterli kabul edilmez.
 
