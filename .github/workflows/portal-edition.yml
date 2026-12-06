@@ -8,16 +8,10 @@ on:
         type: choice
         options: [core, all]
         default: core
-  schedule:
-    - cron: '17 0 * * *'
-    - cron: '17 6 * * *'
-    - cron: '17 12 * * *'
-    - cron: '17 18 * * *'
-    # One recovery trigger per window. An existing claim skips all source/provider work.
-    - cron: '47 0 * * *'
-    - cron: '47 6 * * *'
-    - cron: '47 12 * * *'
-    - cron: '47 18 * * *'
+      scheduled_trigger_at:
+        description: Cloudflare Cron trigger time in UTC (leave blank for manual editions)
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -47,7 +41,7 @@ jobs:
         id: window
         env:
           COLLECTION_SCOPE: ${{ inputs.collection_scope }}
-          TRIGGER_SCHEDULE: ${{ github.event.schedule }}
+          SCHEDULED_TRIGGER_AT: ${{ inputs.scheduled_trigger_at }}
           GITHUB_TOKEN: ${{ github.token }}
         run: node tools/edition-window.mjs
       - name: Check live baseline before provider calls

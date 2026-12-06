@@ -1,10 +1,17 @@
 # Proje takibi
 
+## Faz 03.9B · Editoryal zamanlayıcı geçişi
+
+6 Aralık 15:22 Dubai civarında doğrudan Actions API sorgusu, 04:17 ana tetiklemesinin 11:43'te ve 04:47 kurtarma tetiklemesinin 12:12'de koştuğunu gösterdi. İkisi iki saatlik pencereyi aştığı için erken çıktı. 10:17 ve 10:47 için kayıt yoktu. [Ana tetikleme](https://github.com/erdoganelka/erdo/actions/runs/47624220951) · [Kurtarma](https://github.com/erdoganelka/erdo/actions/runs/47626621585).
+
+**PENDING_VERIFICATION**. Ayrı, HTTP rotasız Cloudflare Scheduler Worker ve GitHub workflow geçişi yerelde hazır. Üretim kurulumu ve gerçek otomatik edisyon kanıtı bekleniyor. [Geçiş ve doğrulama adımları](PORTAL_AUTOMATION.md#faz-039b--cloudflare-zamanlayıcıya-geçiş). Faz 05.4 için zamanlayıcı doğrulaması ve sahip onayı gerekir.
+
 ## Faz 03.9A · Editoryal üretim düzeltmesi
 
 - Başlangıçta Faz 05.3 Watchlist canlı ve doğrulanmıştı. [PR #11](https://github.com/erdoganelka/erdo/pull/11), üretim `ae173e61d0e48dcc054e2f20721f7b6c7fb1d824`, Cloudflare build `e67a8abc-11d3-4e4f-a00a-9112c5564332`. Bu sürüm hotfix öncesi geri dönüş referansıdır.
 - 6 Aralık kontrolünde zamanlanmış çalıştırma kaydı yoktu. Varsayılan dal `master`, Actions ve workflow aktif, yayın değişkeni `approved`. Önceki manuel çalışmanın iki işi de başarılıydı. GitHub'ın zamanlama olayını neden oluşturmadığı doğrulanamadı.
 - Dört ana pencere, edisyon başına bir sınırlı kurtarma tetiklemesi, kaynak ve üretim kontrolleri uygulandı. Otomatik çalışma canlı bir `schedule` kaydıyla doğrulanana kadar **PENDING_VERIFICATION**.
+- **HOTFIX_LIVE / CONTROLLED_PUBLICATION_VERIFIED**. [PR #12](https://github.com/erdoganelka/erdo/pull/12), özellik `9c108a7be629f4c2b173c8166e0639568bc2ea62`, master `f740283df15f48aaf058138dac8886e6578bf992`, hotfix build `8b95d0ad-d129-46c4-888c-6e0fdf40059b`. [Kontrollü edisyon](https://github.com/erdoganelka/erdo/actions/runs/47565546218) sonrasında canlı `87e36c0adc2f37358fae123e5d502a8256375e2a`, build `7b4b7480-9182-4a33-adcd-1740e9dfd7a4`. Toplam 13 canlı kayıt, üç yeni iki dilli makale, üç yerel SVG, ana sayfa, arşiv ve sitemap doğrulandı.
 - Takip sırası 05.3 Watchlist yayını → 03.9A editoryal düzeltme → 05.4 güvenlik güncellemeleri → 05.5 üretim optimizasyonu. Ek teknoloji araçları ertelendi.
 
 ## Teknoloji portalı · Faz 1

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { copyFile, mkdir, mkdtemp, readFile, rm, stat } from 'node:fs/promises';
 import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { test } from 'node:test';
-import { editionWindow } from '../edition-window.mjs';
+import { scheduledEdition } from '../../scheduler/window.mjs';
 
 const workspace = resolve('.wrangler');
 await mkdir(workspace, { recursive:true });
@@ -30,13 +30,14 @@ const draft = {
 };
 
 test('Primary and recovery cron share an edition key and expire after two hours', () => {
-  const primary = editionWindow('17 12 * * *', new Date('2026-12-05T12:20:00Z'));
-  const recovery = editionWindow('47 12 * * *', new Date('2026-12-05T12:50:00Z'));
+  const primary = scheduledEdition('2026-12-05T12:17:00.000Z', Date.parse('2026-12-05T12:20:00Z'));
+  const recovery = scheduledEdition('2026-12-05T12:47:00.000Z', Date.parse('2026-12-05T12:50:00Z'));
   assert.equal(primary.key,recovery.key);
   assert.equal(recovery.scope,'all');
-  assert.equal(editionWindow('47 6 * * *',new Date('2026-12-05T06:50:00Z')).scope,'core');
-  assert.equal(editionWindow('17 12 * * *',new Date('2026-12-05T14:20:00Z')),null);
-  assert.equal(editionWindow('17 18 * * *',new Date('2026-12-06T00:05:00Z')),null);
+  assert.equal(scheduledEdition('2026-12-05T06:47:00.000Z',Date.parse('2026-12-05T06:50:00Z')).scope,'core');
+  assert.equal(scheduledEdition('2026-12-05T12:47:00.000Z',Date.parse('2026-12-05T14:20:00Z')),null);
+  assert.equal(scheduledEdition('2026-12-05T18:17:00.000Z',Date.parse('2026-12-06T00:05:00Z')),null);
+  assert.equal(scheduledEdition('2026-12-05T12:47:00.000Z',Date.parse('2026-12-05T12:30:00Z')),null);
 });
 
 test('Source URL, freshness, injection and duplicate prevention', () => {

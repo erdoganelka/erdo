@@ -1,5 +1,17 @@
 # Teknoloji portalı otomasyon planı
 
+## Faz 03.9B · Cloudflare zamanlayıcıya geçiş
+
+Ayrı `erdoganozdemir-editorial-scheduler` Worker yalnız `scheduled` işleyicisiyle çalışır. Rota, workers.dev veya preview URL yoktur. İki cron tanımı günde en fazla sekiz çağrı yapar. Dubai ana pencereleri 04:17, 10:17, 16:17, 22:17. Kurtarma aynı saatlerin 47. dakikasında çalışır. Primary ve recovery GitHub'da aynı üç günlük claim artifact'ını ve global concurrency grubunu kullanır. Edisyon başladıktan sonraki hatalarda ikinci çağrı yeni sağlayıcı işlemi başlatmaz. Geç kalan edisyonlar iki saat sonra reddedilir. Worker başına her tetiklemede tek GitHub isteği gönderilir.
+
+1. Cloudflare Dashboard'da hesabın Workers Free planında olduğunu ve hesap başına beş Cron Trigger kotasından iki boş yer bulunduğunu doğrulayın. Ayrı Worker mevcut portal veya LoopWords rotasına bağlanmaz.
+2. GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token. Resource owner `erdoganelka`, Repository access → Only select repositories → `erdo`. Repository permissions altında yalnız **Actions: Read and write** ve GitHub'ın zorunlu **Metadata: Read** yetkisi. Süre sonu belirleyin ve yenileme tarihini kaydedin.
+3. Değişiklikleri master hedefli PR üzerinden birleştirin. Bu sürüm GitHub cron satırlarını kaldırır. Hotfix'in Cloudflare üretim build'i canlı SHA'ya ulaşınca devam edin.
+4. Repo kökünde Cloudflare hesabına açık Wrangler ile `wrangler deploy --config scheduler/wrangler.jsonc` çalıştırın. Ardından `wrangler secret put EDITORIAL_DISPATCH_TOKEN --config scheduler/wrangler.jsonc` ile token'ı yalnız gizli isteme yapıştırın. Alternatif olarak aynı Worker → Settings → Variables and Secrets → Add → Secret altında aynı isimle ekleyin. Token'ı sohbete, komut argümanına veya Git'e koymayın. Bir sonraki ana pencereden önce kurulum için en az 15 dakika ayırın.
+5. Cloudflare → Workers & Pages → erdoganozdemir-editorial-scheduler → Observability üzerinden gerçek Cron çağrısının GitHub 200/204 yanıtını doğrulayın. GitHub Actions çalışması `workflow_dispatch` görünür. Aynı edisyon için Actions özeti `cloudflare-cron`, doğru zaman, claim ve hazırlık sonucu göstermeli. Geçerli aday varsa canlı commit ve Cloudflare build doğrulanır. Aday yoksa açık neden ve atlanan yayın işi yeterlidir. Kurtarma çağrısı aynı edisyon anahtarında ikinci sağlayıcı çağrısı yapmadan çıkmalıdır.
+
+Acil durdurma için GitHub → Settings → Secrets and variables → Actions → Variables → `PORTAL_PUBLICATION_ACTIVATION=paused` ve devam eden edisyonu iptal edin. Zamanlayıcıyı durdurmak için Scheduler Worker yapılandırmasında `triggers.crons` listesini boşaltıp yeniden dağıtın. Önce bunu doğrulayın, ardından GitHub cron'una geri dönülecekse master'da geçiş PR'sini revert edin. İki zamanlayıcı aynı anda etkinleştirilmez.
+
 ## Faz 03.9A · Güncel üretim işletimi
 
 Ana edisyonlar UTC 00:17, 06:17, 12:17, 18:17. Dubai 04:17, 10:17, 16:17, 22:17. Aynı saatlerin 47. dakikasında bir kurtarma tetiklemesi vardır. Edisyon anahtarı iki tetiklemede aynıdır ve iki saat sonra geçersiz olur. Üretim concurrency grubu ve üç gün saklanan claim artifact aynı edisyon için ikinci kaynak veya AI çalışmasını önler. Claim alındıktan sonraki hatalar otomatik olarak aynı edisyonda yeniden AI isteği başlatmaz. 00:17 ve 12:17 edisyonlarına TV ve GitHub toplaması dahildir. Mevcut editoryal onay ve yayın kapsamı geçerlidir.
@@ -11,6 +23,8 @@ TÜBİTAK'ın resmî duyuru RSS akışı etkin. Yalnız tarihli ve doğrulanabil
 Birincil zamanlayıcı GitHub Actions. GitHub-hosted standard runner herkese açık depoda ücretsiz. Workers Free hesap başına beş Cron Trigger destekler. Zamanlanmış çalıştırma hâlâ oluşmazsa ayrı, HTTP rotası olmayan Worker'da tek `17 0,6,12,18 * * *` tetiklemesi değerlendirilebilir. Geçişte GitHub cron kaldırılır. GitHub tarafında yalnız bu depo için Actions: Read and write yetkili süreli fine-grained token kullanılır ve Worker secret olarak saklanır. GitHub workflow'a edisyon anahtarını doğrulayan dispatch girdisi eklenmeden haricî dispatch etkinleştirilmez. Bu seçenek şu an devrede değildir.
 
 Acil durdurma için GitHub → Settings → Secrets and variables → Actions → Variables → `PORTAL_PUBLICATION_ACTIVATION` değerini `paused` yapın ve devam eden Portal edition publication çalışmasını iptal edin. Acil geri dönüş referansı hotfix öncesi `ae173e6`, Cloudflare build `e67a8abc-11d3-4e4f-a00a-9112c5564332`. Kalıcı geri dönüş için güncel master'dan hotfix merge commit'ini revert eden PR açılır.
+
+6 Aralık 00:27 Dubai kontrollü çalışma `47565546218`: 39 kaynak kaydı (TÜBİTAK 3), edisyonlandırmada 3 duplicate, 13 karantina, 3 yayın. Groq 3 üretim + 3 doğrulama, 5.396 token. Pexels ve Pixabay 0 istek. Runner toplam 95 sn (18 sn hazırlık, 77 sn yayın ve canlı doğrulama). Yayın commit'i `87e36c0adc2f37358fae123e5d502a8256375e2a`, canlı Cloudflare build `7b4b7480-9182-4a33-adcd-1740e9dfd7a4`. Otomatik tetikleme doğrulaması bekliyor. İlk ana pencere 6 Aralık 04:17 Dubai, kurtarma kontrolü 04:47.
 
 ## Faz 1
 
