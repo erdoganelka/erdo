@@ -1,6 +1,20 @@
 const nvd = new URL('https://services.nvd.nist.gov/rest/json/cves/2.0');
 
 export const sources = [
+  { id: 'gamer-tr', name: 'Gamer.com.tr', category: 'gaming', url: 'https://www.gamer.com.tr/feed', format: 'rss', language: 'tr', discoveryOnly: true, hosts: ['www.gamer.com.tr'] },
+  { id: 'basin-tech', name: 'Basın Bültenleri Teknoloji', category: 'software', url: 'https://basinbultenleri.com/feed?kategori=teknoloji', format: 'rss', language: 'tr', discoveryOnly: true, publisherGroup: 'basinbultenleri', hosts: ['basinbultenleri.com'] },
+  { id: 'basin-auto', name: 'Basın Bültenleri Otomotiv', category: 'ev', url: 'https://basinbultenleri.com/feed?kategori=otomotiv', format: 'rss', language: 'tr', discoveryOnly: true, publisherGroup: 'basinbultenleri', hosts: ['basinbultenleri.com'], titleFilter: /elektrikli|batarya|şarj|otonom|hibrit|yazılım|mobilite/i },
+  { id: 'ars', name: 'Ars Technica', category: 'software', url: 'https://arstechnica.com/feed/', format: 'rss', discoveryOnly: true, hosts: ['arstechnica.com'] },
+  { id: 'bleeping', name: 'BleepingComputer', category: 'security', url: 'https://www.bleepingcomputer.com/feed/', format: 'rss', discoveryOnly: true, hosts: ['www.bleepingcomputer.com'] },
+  { id: 'macrumors', name: 'MacRumors', category: 'mobile', url: 'https://feeds.macrumors.com/MacRumors-All', format: 'rss', discoveryOnly: true, hosts: ['www.macrumors.com'] },
+  { id: '9to5mac', name: '9to5Mac', category: 'mobile', url: 'https://9to5mac.com/feed/', format: 'rss', discoveryOnly: true, hosts: ['9to5mac.com'], publisherGroup: '925' },
+  { id: 'electrek', name: 'Electrek', category: 'ev', url: 'https://electrek.co/feed/', format: 'rss', discoveryOnly: true, hosts: ['electrek.co'], publisherGroup: '925' },
+  { id: 'nasa', name: 'NASA', category: 'science', url: 'https://www.nasa.gov/news-release/feed/', format: 'rss', hosts: ['www.nasa.gov'] },
+  { id: 'playstation', name: 'PlayStation Blog', category: 'gaming', url: 'https://blog.playstation.com/feed/', format: 'rss', hosts: ['blog.playstation.com'] },
+  { id: 'xbox', name: 'Xbox Wire', category: 'gaming', url: 'https://news.xbox.com/en-us/feed/', format: 'rss', hosts: ['news.xbox.com'], publisherGroup: 'microsoft' },
+  { id: 'android', name: 'Google Android', category: 'mobile', url: 'https://blog.google/products/android/rss/', format: 'rss', hosts: ['blog.google'], publisherGroup: 'google' },
+  { id: 'google-tr', name: 'Google Türkiye Blog', category: 'software', url: 'https://blog.google/intl/tr-tr/rss/', format: 'rss', language: 'tr', hosts: ['blog.google'], publisherGroup: 'google' },
+  { id: 'nvidia', name: 'NVIDIA Blog', category: 'hardware', url: 'https://blogs.nvidia.com/feed/', format: 'rss', hosts: ['blogs.nvidia.com'] },
   { id: 'tubitak', name: 'TÜBİTAK', category: 'guides', url: 'https://tubitak.gov.tr/tr/rss.xml', format: 'rss', language: 'tr',
     hosts: ['tubitak.gov.tr'] },
   { id: 'openai', name: 'OpenAI', category: 'ai', url: 'https://openai.com/news/rss.xml', format: 'rss' },

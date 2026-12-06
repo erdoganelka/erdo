@@ -1,40 +1,23 @@
-name: Phase 03 editorial dry run
+name: Phase 03.9D bounded Groq validation
 on:
   workflow_dispatch:
     inputs:
       scope:
-        description: Collection scope
         type: choice
-        options: [editorial-test, core, all, news, news-videos, security, system, github, videos]
+        options: [editorial-test]
         default: editorial-test
       editorial:
-        description: Editorial mode
         type: choice
-        options: [fixture, disabled, verified-groq-free]
+        options: [disabled, verified-groq-free]
         default: disabled
-      pixabay_free:
-        description: Enable bounded Pixabay review image downloads
-        type: boolean
-        default: false
-      deployment_canary:
-        description: Run the isolated Phase 03.5 verification
-        type: boolean
-        default: false
-      pexels_test:
-        description: Single owner-initiated Pexels editorial image test
-        type: boolean
-        default: false
-
-concurrency:
-  group: portal-editorial-dry-run
-  cancel-in-progress: false
-
 permissions:
   contents: read
-
+concurrency:
+  group: phase-039d-single-review
+  cancel-in-progress: false
 jobs:
-  dry-run:
-    if: ${{ github.ref != 'refs/heads/master' && github.event.repository.private == false && !inputs.deployment_canary && !inputs.pexels_test }}
+  validate:
+    if: github.ref == 'refs/heads/review/03-9d-groq' && github.run_attempt == 1 && inputs.editorial == 'verified-groq-free'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -44,186 +27,21 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
-      - uses: actions/cache@v4
-        with:
-          path: |
-            .wrangler/automation/portal-news.json
-            .wrangler/automation/portal-status.json
-            .wrangler/automation/status-radar.json
-            .wrangler/automation/github-radar.json
-            .wrangler/automation/video-candidates.json
-            .wrangler/automation/editorial-drafts.json
-            .wrangler/automation/review-media/*.webp
-            .wrangler/automation/pixabay-cache-*.json
-          key: portal-editorial-v2-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: portal-editorial-v2-
-      - name: Prepare WebP encoder
-        if: ${{ inputs.pixabay_free && inputs.editorial == 'verified-groq-free' }}
-        shell: bash
-        run: |
-          if ! command -v ffmpeg >/dev/null; then
-            sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 update
-            sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 install -y --no-install-recommends ffmpeg
-          fi
-      - name: Collect and validate review artifacts
-        env:
-          SCOPE: ${{ inputs.scope }}
-          EDITORIAL_MODE: ${{ inputs.editorial }}
-          PIXABAY_FREE: ${{ inputs.pixabay_free }}
-          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          GITHUB_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          flags=()
-          case "$EDITORIAL_MODE" in
-            fixture) flags+=(--fixture) ;;
-            verified-groq-free) flags+=(--confirm-groq-free) ;;
-          esac
-          if [[ "$PIXABAY_FREE" == true ]]; then flags+=(--confirm-pixabay-free); fi
-          node tools/automate.mjs "$SCOPE" "${flags[@]}"
-          if [[ "$SCOPE" == editorial-test && "$EDITORIAL_MODE" == verified-groq-free ]]; then
-            node -e 'const r=require("./.wrangler/automation/release-report-editorial-test.json"); if (r.editorial.readyForReview !== 3 || (process.env.PIXABAY_FREE === "true" && r.media.readyForReview !== 3)) process.exit(1)'
-          fi
-      - name: Summarize result
-        if: always()
-        env:
-          SCOPE: ${{ inputs.scope }}
-        shell: bash
-        run: |
-          report=".wrangler/automation/release-report-$SCOPE.json"
-          {
-            echo "### Editorial review dry run"
-            if [[ -f "$report" ]]; then
-              echo '~~~json'
-              cat "$report"
-              echo '~~~'
-            else
-              echo 'No report was produced. Prior cached data remains the recovery source.'
-            fi
-          } >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: portal-review-${{ github.run_id }}
-          path: |
-            .wrangler/automation/release-report-*.json
-            .wrangler/automation/publication-proposal.json
-            .wrangler/automation/editorial-drafts.json
-            .wrangler/automation/review-media/*.webp
-            .wrangler/automation/video-candidates.json
-            .wrangler/automation/github-radar.json
-            .wrangler/automation/status-radar.json
-            .wrangler/automation/portal-news.json
-            .wrangler/automation/portal-status.json
-            .wrangler/automation/editorial-radar.json
-          include-hidden-files: true
-          if-no-files-found: warn
-          retention-days: 3
-  canary-prepare:
-    if: ${{ inputs.deployment_canary && !inputs.pexels_test && github.ref == 'refs/heads/phase-03/automation' && !github.event.repository.private }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v5
-        with:
-          node-version: '24'
-      - uses: actions/cache@v4
-        with:
-          path: |
-            .wrangler/automation/portal-news.json
-            .wrangler/automation/editorial-quarantine.json
-            .wrangler/automation/editorial-validated-drafts.json
-          key: editorial-canary-v1-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: editorial-canary-v1-
-      - name: Collect, validate and build with the approved catalog
+      - name: Generate and validate four review-only articles
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          before=$(git hash-object content/approved-news.json)
-          node tools/automate.mjs all --prepare-publication --confirm-groq-free --canary-text-only
-          test "$before" = "$(git hash-object content/approved-news.json)"
-          node -e 'const r=require("./.wrangler/automation/release-report-all.json");if(r.publication.approvedBaseline!==9||r.productionBuild!=="pass"||r.media.enabled||r.automatedEdition?.media?.requests)process.exit(1)'
+          node tools/review-current-edition.mjs --confirm-groq-free
+          git diff --exit-code -- content portal
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: editorial-canary-${{ github.run_id }}
+          name: phase-039d-groq-review
           path: |
-            .wrangler/automation/release-report-all.json
-            .wrangler/automation/editorial-quarantine.json
+            .wrangler/phase039d/groq-verification.json
+            .wrangler/phase039d/groq-generated-copy.json
+            .wrangler/phase039d/groq-reviewed-copy.json
           include-hidden-files: true
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 3
-  canary-push:
-    needs: canary-prepare
-    if: ${{ inputs.deployment_canary && github.ref == 'refs/heads/phase-03/automation' && !github.event.repository.private }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 2
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v5
-      - name: Push a disposable non-production commit using GITHUB_TOKEN
-        run: |
-          set -euo pipefail
-          branch="phase-03/canary-$GITHUB_RUN_ID"
-          printf '%s\n' "$GITHUB_RUN_ID" > tools/workers-build-canary.txt
-          git add -- tools/workers-build-canary.txt
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Verify Workers Builds bot push on a non-production ref'
-          git push origin "HEAD:refs/heads/$branch"
-          printf 'Canary branch: %s\nCanary commit: %s\n' "$branch" "$(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
-
-  pexels-review:
-    if: ${{ inputs.pexels_test && !inputs.deployment_canary && github.ref == 'refs/heads/phase-03/automation' && !github.event.repository.private }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 4
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v5
-        with:
-          node-version: '24'
-      - uses: actions/cache/restore@v4
-        with:
-          path: |
-            .wrangler/automation/portal-news.json
-            .wrangler/automation/editorial-quarantine.json
-            .wrangler/automation/editorial-validated-drafts.json
-          key: editorial-canary-v1-47438651379-1
-      - name: Prepare WebP encoder
-        run: |
-          if ! command -v ffmpeg >/dev/null; then
-            sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 update
-            sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 install -y --no-install-recommends ffmpeg
-          fi
-      - name: Run bounded Pexels review
-        env:
-          PEXELS_API_KEY: ${{ secrets.PEXEL }}
-        run: |
-          set -euo pipefail
-          before=$(git hash-object content/approved-news.json)
-          node --input-type=module -e 'import {testPexels} from "./tools/automation/edition.mjs"; console.log(JSON.stringify(await testPexels(process.env.PEXELS_API_KEY),null,2));'
-          test "$before" = "$(git hash-object content/approved-news.json)"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: pexels-review-${{ github.run_id }}
-          include-hidden-files: true
-          retention-days: 3
-          if-no-files-found: warn
-          path: |
-            .wrangler/automation/pexels-test-report.json
-            .wrangler/automation/publication-*/catalog.json
-            .wrangler/automation/publication-*/manifest.json
-            .wrangler/automation/publication-*/portal/*.webp
