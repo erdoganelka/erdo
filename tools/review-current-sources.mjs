@@ -30,4 +30,45 @@ const candidates = inputs.map(([category,editorialLabel,sourceName,sourceUrl,pub
   sourceName,sourceUrl,publishedAt,sourceHeadline,evidence,
   references:[[sourceName,sourceUrl],extra].filter(Boolean).map(([name,url])=>({name,url}))
 }));
-export const reviewSources = [candidates[0],candidates[1],warframe,candidates[2]];
+const sheets = {
+  mobile:{
+    entities:['Apple','iPhone cases','FineWoven','TechWoven','Mark Gurman'],
+    events:[{kind:'reported-development',subject:'possible alternative accessory material',origin:'Bloomberg Power On',amplifiedBy:['MacRumors','9to5Mac']}],
+    dates:[{kind:'secondary-coverage',value:'2026-12-06'}],
+    limits:['No Apple announcement','No confirmed composition, compatibility, pricing or launch date','Both outlets refer to the same underlying report'],
+    observations:[]
+  },
+  ev:{
+    entities:['Tesla','Starlink Mini','Roam','United States','Canada'],
+    events:[{kind:'reported-notification',subject:'owner emails',reports:['Electrek','Drive Tesla']},
+      {kind:'reported-offer',subject:'portable terminal and introductory Roam month'}],
+    dates:[{kind:'coverage',value:'2026-12-06'},{kind:'offer-expiry',value:'2026-12-31'}],
+    specifications:['Separate terminal','Not integrated into the vehicle connectivity'],
+    limits:['No email distribution date range','No scope beyond the United States and Canada','No pricing-structure impact established'],
+    observations:[]
+  },
+  gaming:{
+    entities:['Digital Extremes','Warframe: Tau','Fornax','Star Chart'],
+    events:[{kind:'confirmed-scheduled-release',subject:'Warframe: Tau',platforms:'all platforms'}],
+    dates:[{kind:'Turkish-coverage',value:'2026-12-04'},{kind:'scheduled-release',value:'2026-12-09'}],
+    specifications:['Fornax: ring city, first destination','New Star Chart','Other destinations planned for later updates'],
+    limits:['No orbital structure inferred from ring-city description','No performance or reception measurements'],
+    observations:[]
+  },
+  ai:{
+    entities:['Qwen','Qwen4-35B-A3B','Hugging Face','Safetensors','Transformers','vLLM'],
+    events:[{kind:'model-weights-publication',subject:'Qwen4-35B-A3B'}],
+    dates:[{kind:'release',value:'2026-12-04'}],
+    specifications:['Image and text inputs','Mixture of experts','Apache 2.0','Safetensors weights; Transformers and vLLM examples'],
+    limits:['No encoder or expert-routing implementation details established','No independent performance measurements'],
+    observations:[]
+  }
+};
+const excerpts = {
+  mobile:['Apple is in the early stages of exploring a replacement for TechWoven'],
+  ev:['As a Tesla owner, you can get Starlink Mini for $99 and your first month of Roam service for free'],
+  gaming:[],
+  ai:[]
+};
+export const reviewSources = [candidates[0],candidates[1],warframe,candidates[2]]
+  .map(item=>({...item,factSheet:sheets[item.category],sourceExcerpts:excerpts[item.category]}));

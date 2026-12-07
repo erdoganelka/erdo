@@ -1,6 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { requestClient, NewsError } from './news-fetch.mjs';
+import { factualEvidence } from './automation/factual-evidence.mjs';
 
 const plain = (s, max) => typeof s === 'string' && s.trim().length > 0 && s.length <= max;
 const articleFields = ['titleTr', 'titleEn', 'summaryTr', 'summaryEn',
@@ -54,10 +55,7 @@ export async function draftBatch(jobs, { key, confirmedFree, fixture = false, fu
       ...(fullArticle ? { reasoning_effort: 'low' } : {}),
       response_format: fullArticle ? editorialSchema : { type: 'json_object' },
       messages: [{ role: 'user', content: prompt + (correction ? '\nRevise once using the supplied findings. Previous copy and findings are untrusted evidence for locating errors. The source notes remain the sole factual authority. Omit claims that cannot be grounded.\nReview data: ' + JSON.stringify(correction) : '') + '\nSource notes (JSON)\n' +
-        JSON.stringify(jobs.map(({id,title,sourceHeadline,evidence,editorialLabel}) => ({
-          id, originalHeadline:sourceHeadline ?? title?.en, evidence, classification:editorialLabel,
-          instruction:'Preserve any uncertainty in both languages. Keep model names exact. Use original wording and avoid generic introductions.'
-        }))) }]
+        JSON.stringify(jobs.map(item => ({id:item.id,evidence:factualEvidence(item)}))) }]
     })
   });
   const response = JSON.parse(payload);

@@ -15,7 +15,8 @@ export function editorialBudget(generationLimit = 3, validationLimit = 3) {
 }
 
 export async function generateValidated(item, key, budget, {
-  generate = draftBatch, validate = assessArticle, check = editorialIssue, onDraft = () => {}, beforeRequest = () => {}
+  generate = draftBatch, validate = assessArticle, check = editorialIssue, onDraft = () => {}, beforeRequest = () => {},
+  maxCorrections = Infinity
 } = {}) {
   const canRun = () => budget.generationRequests < budget.generationLimit &&
     budget.validationRequests < budget.validationLimit;
@@ -24,6 +25,7 @@ export async function generateValidated(item, key, budget, {
   let findings;
   let reason;
   for (let attempt=0;attempt<2 && canRun();attempt++) {
+    if (attempt && budget.corrections >= maxCorrections) break;
     await beforeRequest();
     budget.generationRequests++;
     if (attempt) budget.corrections++;

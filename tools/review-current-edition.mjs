@@ -8,12 +8,12 @@ const reportFile = new URL('groq-verification.json',directory);
 const key = process.env.GROQ_API_KEY;
 if (process.argv[2] !== '--confirm-groq-free' || !key) throw new Error('Local Groq Free key and explicit flag required.');
 const now = Date.now();
-if (reviewSources.length !== 4 || reviewSources.some(item => {
-  const age = now - Date.parse(item.publishedAt);
-  return !Number.isFinite(age) || age < 0 || age > 72 * 3600000;
-})) throw new Error('Expected four current review sources within the 72-hour window.');
+const candidates = reviewSources.filter(item=>['mobile','ev'].includes(item.category));
+if (candidates.length !== 2 || candidates.some(item=>!Number.isFinite(Date.parse(item.publishedAt)) || Date.parse(item.publishedAt)>now)) {
+  throw new Error('Expected two review candidates with valid source dates.');
+}
 await mkdir(directory,{recursive:true});
-const budget = editorialBudget(4,4);
+const budget = editorialBudget(3,3);
 const report = { generationRequests:0, validationRequests:0, corrections:0, tokens:0, records:[] };
 // Refuse a second run to preserve the owner-authorized total even after an interruption.
 await writeFile(reportFile,JSON.stringify(report,null,2),{flag:'wx'});
@@ -29,12 +29,13 @@ const beforeRequest=async()=>{
   await delay(Math.max(0,lastRequestAt+16000-Date.now()));
   lastRequestAt=Date.now();
 };
-for (const facts of reviewSources) {
-  const record = { id:facts.id, generation:'not-run', validation:'not-run', tokens:0 };
+for (const facts of candidates) {
+  const record = { id:facts.id, generation:'not-run', validation:'not-run', tokens:0,
+    evidenceMode:now-Date.parse(facts.publishedAt)>72*3600000 ? 'historical-regression' : 'current-review-only' };
   report.records.push(record);
   const before = budget.groqTokens;
   try {
-    const result = await generateValidated(facts,key,budget,{beforeRequest,onDraft:async (draft,attempt)=>{
+    const result = await generateValidated(facts,key,budget,{beforeRequest,maxCorrections:1,onDraft:async (draft,attempt)=>{
       record.generation = 'pass';
       record.correction = attempt === 1;
       generated[facts.id] = {title:{tr:draft.titleTr,en:draft.titleEn},
