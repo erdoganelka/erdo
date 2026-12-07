@@ -34,7 +34,7 @@ export default {
     let response;
     try {
       response = await fetch(endpoint, {
-        method: 'POST', redirect: 'error', signal: AbortSignal.timeout(10000),
+        method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(10000),
         headers: { Authorization: 'Bearer ' + env.EDITORIAL_DISPATCH_TOKEN, Accept: 'application/vnd.github+json',
           'Content-Type': 'application/json', 'User-Agent': 'erdoganozdemir-editorial-scheduler' },
         body: JSON.stringify({ ref: 'master', inputs: { scheduled_trigger_at: triggerTime } })
