@@ -617,10 +617,63 @@
           "approvedLocal": true
         }
       ]
+    },
+    {
+      "id": "3b96eac0672e46d4",
+      "slug": "source-3b96eac0672e46d4",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "guides",
+      "sourceName": "AWS Architecture Blog",
+      "sourceUrl": "https://aws.amazon.com/blogs/architecture/how-bajaj-general-insurance-achieved-sub-second-log-search-with-amazon-opensearch-service",
+      "sourceHeadline": "How Bajaj General Insurance achieved sub-second log search with Amazon OpenSearch Service",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-07T16:11:10.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Bajaj Genel Sigorta, Amazon OpenSearch Service ile Log Arama Süresini Milisaniyeye Düşürdü",
+        "en": "Bajaj General Insurance Cuts Log Search Time to Milliseconds with Amazon OpenSearch Service"
+      },
+      "summary": {
+        "tr": "Bajaj Genel Sigorta, 15 TB PostgreSQL tabanını Amazon OpenSearch Service, katmanlı depolama, ElastiCache for Redis ve Dashboards ile değiştirerek log arama süresini saniyelerden milisaniyeye indirdi ve mühendislik ekiplerine kendi kendine hizmet imkânı sağladı.",
+        "en": "Bajaj General Insurance upgraded its observability stack, replacing a 15 TB PostgreSQL database with Amazon OpenSearch Service, tiered storage, ElastiCache for Redis, and Dashboards, reducing log search from seconds to milliseconds and enabling self‑service for engineering teams."
+      },
+      "body": {
+        "tr": [
+          "Bajaj Genel Sigorta, 15 TB PostgreSQL arka planını Amazon OpenSearch Service ile değiştirerek merkezi gözlemleme platformunu modernize etti. Bu geçiş, tek bir veritabanından ölçeklenebilir bir arama motoruna geçişi sağladı ve büyük log veri hacimlerini daha verimli yönetmesine olanak tanıdı.",
+          "Yeni mimari, sıcak logları hızlı bellekte tutarken eski verileri daha ucuz katmanlara arşivleyen katmanlı depolamadan yararlanır. Amazon ElastiCache for Redis, sık erişilen sorgular için bir önbellek katmanı olarak kullanılır ve OpenSearch Dashboards etkileşimli görselleştirmeler sunar. Bu bileşenler, arama gecikmesini onlardan milisaniyeye indirir.",
+          "Geçiş, her mühendislik ekibinin log aramalarını bağımsız olarak yapabilmesini sağlayarak sorun giderme hızını artırdı ve merkezi gözlemleme ekibine bağımlılığı azalttı. Arama süreleri birkaç saniyeden birkaç milisaniyeye düşerek operasyonel verimliliği önemli ölçüde artırdı."
+        ],
+        "en": [
+          "Bajaj General Insurance modernized its centralized observability platform by moving from a 15 TB PostgreSQL backend to Amazon OpenSearch Service. The migration replaced a monolithic database with a scalable search engine, allowing the company to handle large volumes of log data more efficiently.",
+          "The new architecture leverages tiered storage to keep hot logs in fast memory while archiving older data to cheaper tiers. Amazon ElastiCache for Redis is used as a caching layer for frequently accessed queries, and OpenSearch Dashboards provide interactive visualizations. Together, these components cut search latency from tens of seconds to milliseconds.",
+          "The migration enabled every engineering team to perform log searches independently, improving troubleshooting speed and reducing reliance on a central observability team. Search times dropped from several seconds to a few milliseconds, dramatically enhancing operational efficiency."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-3b96eac0672e46d4-0.svg",
+          "mediaType": "editorial-illustration",
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/news/source-3b96eac0672e46d4/",
+          "license": "First-party editorial illustration",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Sunucu rafı çizimi: Bajaj Genel Sigorta, Amazon OpenSearch Service ile Log Arama Süresini Milisaniyeye Düşürdü",
+            "en": "Server rack diagram: Bajaj General Insurance Cuts Log Search Time to Milliseconds with Amazon OpenSearch Service"
+          },
+          "approvedLocal": true
+        }
+      ]
     }
   ],
   "editorialFreshness": {
-    "sourceCheckAt": "2026-12-05T20:28:00.358Z",
-    "publishedAt": "2026-12-05T20:28:23.555Z"
+    "sourceCheckAt": "2026-12-07T18:18:07.635Z",
+    "publishedAt": "2026-12-07T18:18:27.088Z"
   }
 }
