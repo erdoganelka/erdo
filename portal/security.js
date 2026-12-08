@@ -82,7 +82,7 @@ async function initialize() {
     el('results').replaceChildren();
     if(!filtered.length)return;
     const headers=['CVE',w.vendor,w.severity,'CVSS','EPSS',kevOnly?w.added:w.published,...(kevOnly?[w.due,w.ransom,w.action]:['KEV'])];
-    const table=node('table',null,'intel-table');
+    const table=node('table',null,kevOnly?'intel-table intel-kev-table':'intel-table');
     const headings=table.createTHead().insertRow();
     headers.forEach(value=>{const heading=node('th',value);heading.scope='col';headings.append(heading);});
     const body=table.createTBody();
@@ -106,7 +106,22 @@ async function initialize() {
           td.append(label);
         }
         else if(index===2)td.append(node('span',value,'intel-badge sev-'+(r.severity??'unknown').toLowerCase()));
-        else {td.textContent=value||value===0?value:w.missing;if(kevOnly&&index===8)td.lang='en';}
+        else if(kevOnly&&index===8&&value){
+          const action=node('div',null,'intel-kev-action');
+          if(value.length>92){
+            const details=node('details');
+            const label=document.documentElement.lang==='en'?'Show required action':'Gerekli eylemi göster';
+            const preview=node('span',value.slice(0,92).replace(/\s+\S*$/u,'')+'…','intel-action-preview');
+            preview.lang='en';preview.setAttribute('aria-hidden','true');
+            const summary=node('summary',label);
+            const full=node('p',value);full.lang='en';
+            details.append(summary,full);action.append(preview,details);
+          }else{
+            const full=node('span',value);full.lang='en';action.append(full);
+          }
+          td.append(action);
+        }
+        else td.textContent=value||value===0?value:w.missing;
       });
     }
     el('results').append(table);

@@ -2,11 +2,14 @@ import { readFile, writeFile, rename } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { setTimeout as delay } from 'node:timers/promises';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { date } from './security-data.mjs';
 import { deduplicate, microsoftRelease, redHatAdvisories, ubuntuAdvisories, updateSource } from './advisory-data.mjs';
 
 const run=promisify(execFile);
-const target=new URL('../content/advisory-snapshot.json',import.meta.url);
+const stage=process.env.PORTAL_SECURITY_STAGE;
+const target=stage ? pathToFileURL(resolve(stage,'advisory-snapshot.json')) : new URL('../content/advisory-snapshot.json',import.meta.url);
 const cache=new URL('../.wrangler/phase052/',import.meta.url);
 const cached=process.argv.includes('--cached');
 const now=new Date();
@@ -15,7 +18,8 @@ const today=date(now.toISOString());
 const attempts={};
 const msrcOrigin='https://api.msrc.microsoft.com/cvrf/v3.0';
 const rhOrigin='https://access.redhat.com/hydra/rest/securitydata/csaf';
-const kev=new Set(JSON.parse(await readFile(new URL('../content/security-snapshot.json',import.meta.url),'utf8')).records.filter(r=>r.kev).map(r=>r.id));
+const security=stage ? pathToFileURL(resolve(stage,'security-snapshot.json')) : new URL('../content/security-snapshot.json',import.meta.url);
+const kev=new Set(JSON.parse(await readFile(security,'utf8')).records.filter(r=>r.kev).map(r=>r.id));
 
 async function get(name,url,seconds=18,limit=4_000_000){
   if(cached) return JSON.parse(await readFile(new URL(name+'.json',cache),'utf8'));
@@ -66,13 +70,36 @@ const sources={
 
 let previous={sources:{}};
 try{previous=JSON.parse(await readFile(target,'utf8'));}catch(error){if(error.code!=='ENOENT')throw error;}
-const existing=Object.keys(sources).every(key=>previous.sources[key]?.updated&&!previous.sources[key].lastFailure&&now-Date.parse(previous.sources[key].updated)<6*3600e3);
-if(existing&&!cached&&!process.argv.includes('--force')){
+const keys=Object.keys(sources).filter(key=>{
+  const prior=previous.sources[key];
+  const check=stage ? prior?.checkedAt??prior?.updated : prior?.updated;
+  return cached||process.argv.includes('--force')||!check||prior.lastFailure||
+    now-Date.parse(check)>=(stage&&key==='microsoft'?24:6)*3600e3;
+});
+if(!keys.length){
   console.log('Fresh advisory snapshot; 0 source requests.');
 }else{
-  const keys=Object.keys(sources);
   const outcomes=await Promise.allSettled(keys.map(key=>sources[key]()));
-  const updated=Object.fromEntries(keys.map((key,i)=>[key,updateSource(previous.sources[key],outcomes[i],collectedAt)]));
+  const updated={...previous.sources};
+  for(const [i,key] of keys.entries()){
+    const old=previous.sources[key];
+    const next=updateSource(old,outcomes[i],collectedAt);
+    if(stage&&!next.lastFailure){
+      const byId=new Map((old?.records??[]).map(row=>[row.id,row]));
+      for(const row of next.records){
+        const prior=byId.get(row.id);
+        if(prior&&((prior.modified??prior.published)>(row.modified??row.published) ||
+          (prior.scopes.length&& !row.scopes.length && (prior.modified??prior.published)===(row.modified??row.published)))) continue;
+        byId.set(row.id,row);
+      }
+      next.records=deduplicate([...byId.values()]);
+      const releases=new Map((old?.releases??[]).map(row=>[row.id,row]));
+      for(const row of next.releases) if(!releases.has(row.id)||releases.get(row.id).modified<=row.modified) releases.set(row.id,row);
+      next.releases=[...releases.values()].sort((a,b)=>b.published.localeCompare(a.published)||a.id.localeCompare(b.id));
+      const meaningful = source => JSON.stringify([source?.records.map(({collectedAt,...row})=>row),source?.releases]);
+      updated[key]=meaningful(next)===meaningful(old)?{...old,checkedAt:collectedAt,lastFailure:null}:{...next,checkedAt:collectedAt};
+    }else updated[key]=next;
+  }
   const failed=keys.filter(key=>updated[key].lastFailure);
   for(const key of failed)console.error(key,outcomes[keys.indexOf(key)].reason?.message??'No valid records');
   const pending=new URL(target.href+'.tmp');

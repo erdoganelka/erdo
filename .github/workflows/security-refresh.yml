@@ -1,0 +1,130 @@
+name: Security data refresh
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish a validated security refresh on master when approved
+        type: boolean
+        default: false
+  pull_request:
+    types: [opened]
+    paths:
+      - '.github/workflows/security-refresh.yml'
+      - 'tools/refresh-security.mjs'
+  # Enable only after the read-only pilot and a separate production approval.
+  # schedule:
+  #   - cron: '43 2,8,14,20 * * *'
+
+permissions:
+  contents: read
+concurrency:
+  group: portal-security-refresh
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: >-
+      ${{ vars.SECURITY_REFRESH_ACTIVATION != 'paused' && !github.event.repository.private &&
+        ((github.event_name == 'workflow_dispatch' && (!inputs.publish || (github.ref == 'refs/heads/master' && vars.SECURITY_REFRESH_ACTIVATION == 'approved'))) ||
+         (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) ||
+         (github.event_name == 'schedule' && github.ref == 'refs/heads/master' && vars.SECURITY_REFRESH_ACTIVATION == 'approved')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    outputs:
+      changed: ${{ steps.result.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Reject scheduled reruns based on superseded snapshots
+        if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish) }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin master
+          for file in content/security-snapshot.json content/advisory-snapshot.json; do
+            test "$(git rev-parse "$GITHUB_SHA:$file")" = "$(git rev-parse "FETCH_HEAD:$file")"
+          done
+      - name: Set checkpoint cache key
+        id: slot
+        shell: bash
+        run: echo "key=$(( $(date -u +%s) / 21600 ))" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        with:
+          path: .wrangler/security-pilot/checkpoint.json
+          key: security-checkpoint-v1-${{ github.ref_name }}-${{ steps.slot.outputs.key }}
+          restore-keys: security-checkpoint-v1-${{ github.ref_name }}-
+      - run: node tools/refresh-security.mjs
+      - name: Verify staged data and build
+        id: result
+        shell: bash
+        run: |
+          candidate=.wrangler/security-pilot
+          changed=$(jq -er 'if .changed then "true" else "false" end' "$candidate/report.json")
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+          if [[ "$changed" == true ]]; then
+            cp "$candidate/"{security,advisory}-snapshot.json content/
+            node tools/site.mjs --build
+            test "$(find .cloudflare-assets -type f | wc -l)" -lt 20000
+            test -z "$(find .cloudflare-assets -type f -size +26214400c -print -quit)"
+            git restore -- content/security-snapshot.json content/advisory-snapshot.json
+          fi
+      - uses: actions/cache/save@v4
+        if: ${{ steps.result.outputs.changed == 'false' }}
+        with:
+          path: .wrangler/security-pilot/checkpoint.json
+          key: security-checkpoint-v1-${{ github.ref_name }}-${{ steps.slot.outputs.key }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: security-candidate
+          path: |
+            .wrangler/security-pilot/report.json
+            .wrangler/security-pilot/security-snapshot.json
+            .wrangler/security-pilot/advisory-snapshot.json
+          include-hidden-files: true
+          retention-days: 2
+
+  publish:
+    needs: collect
+    if: ${{ needs.collect.outputs.changed == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish)) && github.ref == 'refs/heads/master' && vars.SECURITY_REFRESH_ACTIVATION == 'approved' && !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: security-candidate
+          path: ${{ runner.temp }}/security-candidate
+      - name: Publish validated snapshots on current master
+        shell: bash
+        run: |
+          set -euo pipefail
+          files=(content/security-snapshot.json content/advisory-snapshot.json)
+          candidate="$RUNNER_TEMP/security-candidate"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2; do
+            git fetch --no-tags origin master
+            # Reject a stale candidate if another writer updated either security snapshot.
+            for file in "${files[@]}"; do
+              test "$(git rev-parse "$GITHUB_SHA:$file")" = "$(git rev-parse "FETCH_HEAD:$file")"
+            done
+            git switch --detach FETCH_HEAD
+            cp "$candidate/"{security,advisory}-snapshot.json content/
+            node tools/site.mjs --build
+            test "$(find .cloudflare-assets -type f | wc -l)" -lt 20000
+            test -z "$(find .cloudflare-assets -type f -size +26214400c -print -quit)"
+            git add -- "${files[@]}"
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m 'Refresh public security snapshots'
+            if git push origin HEAD:refs/heads/master; then exit 0; fi
+          done
+          exit 1

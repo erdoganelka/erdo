@@ -1,5 +1,39 @@
 # Proje takibi
 
+## Faz 03.9H · Scheduler üretimde doğrulandı
+
+7 Aralık 22:17/22:47 ve 8 Aralık 04:17/04:47/10:17/10:47 Dubai pencerelerinin her birinde Cloudflare Analytics bir başarılı çağrı ve bir dış istek gösterdi. Actions altı `workflow_dispatch` kaydını aynı `SCHEDULED_TRIGGER_AT` değerleriyle eşleştirdi. Ana koşular edisyon claim artifact'ı yazdı ve üç kurtarma koşusu aynı claim'i görüp toplama, Groq ve yayını atladı.
+
+| Dubai | Actions | UTC edisyonu | Kaynak ve sonuç |
+| --- | --- | --- | --- |
+| 7 Ara 22:17 | [47888959758](https://github.com/erdoganelka/erdo/actions/runs/47888959758) | `2026-12-07-18` | 13/15 akış, 39 yeni kaynak kaydı, 3 seçilen, 5 karantina (3 kaynak kapısı ve 2 taslak), 0 duplicate. 3 üretim + 2 doğrulama, 5.448 token. 1 yayın. |
+| 7 Ara 22:47 | [47894881511](https://github.com/erdoganelka/erdo/actions/runs/47894881511) | `2026-12-07-18` | Claim bulundu. 0 toplama, 0 Groq, 0 yayın. |
+| 8 Ara 04:17 | [47952443206](https://github.com/erdoganelka/erdo/actions/runs/47952443206) | `2026-12-08-00` | 13/15 akış, 39 yeni kaynak kaydı, 12 duplicate, 31 karantina, 0 seçilen ve 0 Groq/yayın. |
+| 8 Ara 04:47 | [47956990311](https://github.com/erdoganelka/erdo/actions/runs/47956990311) | `2026-12-08-00` | Claim bulundu. 0 toplama, 0 Groq, 0 yayın. |
+| 8 Ara 10:17 | [48001067721](https://github.com/erdoganelka/erdo/actions/runs/48001067721) | `2026-12-08-06` | 13/15 akış, 39 yeni kaynak kaydı, 12 duplicate, 34 karantina, 0 seçilen ve 0 Groq/yayın. |
+| 8 Ara 10:47 | [48005202305](https://github.com/erdoganelka/erdo/actions/runs/48005202305) | `2026-12-08-06` | Claim bulundu. 0 toplama, 0 Groq, 0 yayın. |
+
+AWS Architecture Blog kaynaklı Bajaj haberi ana koşuda otomatik yayımlandı. Canlı 14 haberin yayın SHA'sı `5d2e18d0ec521059925f8ea5e29a67c12645d280`, Cloudflare build `d2995041-9ac5-4d63-b2f8-97ee0b5abf41`, deployment `ddb3fdfa-5ccd-477b-a3ca-2685402ba07f`, aktif Worker s?r?m? `a90729de-9c2f-4cc6-9fd4-27efaec8f91f` (%100). Apple ve MSRC üç ana koşuda RSS ayrıştırma hatası verdi. Canlı edisyon logları karantina nedenlerini aday başına yazmıyor. Kaynak kapısı 72 saat, metadata ve kanıt denetimi içeriyor. İkinci ve üçüncü ana çalışmada Groq sıfır, aday seçilmedi ve publish atlandı. 03.9D/E/F yerel editoryal değişiklikleri bu canlı çalışmalarda kullanılmadı. Yeni Groq isteği sıfır.
+
+05.3A/B kontrollü PR pilotuna hazır. Canlı Security Center 2.623 CVE. Yerel kanıt yeniden kullanıldı. Sahip onayı sonrası güncel `5d2e18d` veya daha yeni master tabanında 14+ haberi koruyan dar PR, salt okunur Actions pilotu ve Cloudflare Preview yeterli ilk adımdır. Editoryal içerik kalitesi bağımlılık değildir. Ortak master ve Cloudflare build kuyruğu nedeniyle açılışta build SHA eşleşmesi ve snapshot blob korumaları kontrol edilir. Güvenlik Cron'u ayrı onaya kadar kapalıdır.
+
+## Faz 05.3B · Uygulama tamamlandı · yerel pilot doğrulandı
+
+Portal Worker'ında yalnız `/api/system-status` canlı veri sunuyor. Wrangler yerel preview'da altı eşzamanlı isteğin biri kaynakları çağırdı, beşi aynı sonucu paylaştı. Testlerde yeni isolate önbellek isabeti, boş ve başarılı GitHub yanıtı, kaynak hatasında önceki başarılı veri ve eviction sonrası statik fallback geçti. CSP aynı kökende kaldı.
+
+Gerçek yerel güvenlik adayı 2.830 başlangıç kimliğini korudu. 638 yeni CVE ile 3.468 CVE, tamamı benzersiz ve 1.814 KEV. FIRST 7 Aralık günlük dosyası 420.485 toplam satırdan 3.468 eşleşme verdi. Önceki 90 skora göre artış 3.378. Başlangıçtaki 809 eksik üretici/ürün kaydının tamamı açık kaldı. Sağlayıcı duyuruları Ubuntu 22, Red Hat 40, Microsoft 40 olmak üzere 102 kayıt ve 95 yama kanıtı içeriyor. Kasım ve erken Aralık duyuruları korunuyor.
+
+Yerel Worker http://127.0.0.1:5143/radar/ ve aday http://localhost:5144/security/. Aday build 3.710 dosya, 40.452.954 bayt. 17 odaklı test başarılı. GitHub workflow ve aday dosyalar gönderilmedi. Cron kapalı. Gerçek editoryal ana/kurtarma doğrulaması, yetkili PR pilotu ve paylaşılan kullanım teyidi üretim aktivasyon kapılarıdır.
+
+## Faz 05.3A · Veri tazeliği · LOCAL_ONLY
+
+Radar artık Security Center'dan son beş KEV kaydını bağlar. Sağlayıcı kartları son başarılı kontrolü ve son denemeyi ayırır, hata durumunda önceki kayıtları korur. Google Cloud olaylarının büyük harfli kimlikleri korunur. KEV tablo yerleşimi ve açılan gerekli eylem metni düzeltildi. Watchlist aynı tarayıcı depolamasını ve aynı snapshot indeksini kullanır.
+
+7 Aralık yerel kanıtı. Dokuz resmî HTTP ucu 200 döndü. Durum toplayıcısında Cloudflare 1, GitHub 0 ve Google Cloud 8 kayıt. CISA tam katalog 1.814, yayın tarihi 4 Aralık. FIRST örnek skor tarihi 6 Aralık. NVD tek artımlı istekte 377 değişiklik kaydı döndürdü. Staging 2.830 farklı CVE içerdi, önceki 2.623 kimlik ve 1.814 KEV korundu. 13 onaylı haber ve sürümlenen snapshot dosyaları değişmedi. KEV ve Radar Edge ile 320, 390, 768, 1024, 1025 ve 1440 pikselde iki dil ve temada kontrol edildi. Tarayıcıdaki Watchlist kaydı yenilemede korundu. Yerel önizleme http://localhost:5142/radar/ ve http://localhost:5142/security/kev/.
+
+13 odaklı test ve üretim build'i başarılı. Paket 2.840 dosya ve 32.313.092 bayt. Radar CVE bölümündeki beş detay ve KEV kataloğu yerelde HTTP 200 döndü. Otomasyon tasarımı ve dakika hesabı SECURITY_INTELLIGENCE belgesinde. Ayrı yayın onayı bekleniyor. Commit, push, deploy ve Cron etkinleştirmesi yapılmadı. Groq kullanımı sıfır.
+
+
 ## Faz 03.9B · Editoryal zamanlayıcı geçişi
 
 6 Aralık 15:22 Dubai civarında doğrudan Actions API sorgusu, 04:17 ana tetiklemesinin 11:43'te ve 04:47 kurtarma tetiklemesinin 12:12'de koştuğunu gösterdi. İkisi iki saatlik pencereyi aştığı için erken çıktı. 10:17 ve 10:47 için kayıt yoktu. [Ana tetikleme](https://github.com/erdoganelka/erdo/actions/runs/47624220951) · [Kurtarma](https://github.com/erdoganelka/erdo/actions/runs/47626621585).

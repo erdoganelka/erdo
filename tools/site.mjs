@@ -17,7 +17,7 @@ const catalog = JSON.parse(readFileSync(stage ? new URL('catalog.json', stage) :
 const articles = readdirSync(new URL('blog/', root), { withFileTypes: true })
   .filter(entry => entry.isFile() && /^[a-z0-9-]+\.html$/.test(entry.name))
   .map(entry => '/blog/' + entry.name);
-const portalAssets = ['portal.css', 'portal.js', 'contact.js', 'media-player.js', 'icon.svg',
+const portalAssets = ['portal.css', 'portal.js', 'contact.js', 'status-live.js', 'media-player.js', 'icon.svg',
   'tools-center.css', 'tools-center.js', 'tool-logic.mjs', ...toolIllustrations,
   'security.css', 'security.js', 'security-format.mjs', 'security-brands.mjs', 'security-intel.svg', 'navigation.js', 'advisories.js', ...vendorAssets,
   'watchlist.css', 'watchlist.js', 'watchlist-data.mjs',
@@ -27,6 +27,7 @@ const portalAssets = ['portal.css', 'portal.js', 'contact.js', 'media-player.js'
   .map(file => '/portal/' + file);
 const shipping = process.argv.includes('--build');
 const pages = renderPages(root, !shipping && (process.argv.includes('--live-status') || process.argv.includes('--real-news')), catalog);
+pages.set('/status-fallback.json',readFileSync(new URL('content/status-snapshot.json',root),'utf8'));
 for (const path of articles) pages.set(path, brandLegacyPage(readFileSync(new URL(path.slice(1), root), 'utf8')));
 const newsAssets = new Map(catalog.articles.flatMap(story => approvedMedia(story).flatMap(item => [item.imageUrl,item.thumbnail].flatMap(asset => {
   const match = /^\/portal\/news-([a-f0-9]{16})-(?:\d+(?:-small)?\.webp|0\.svg)$/.exec(asset ?? '');

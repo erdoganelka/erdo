@@ -1,11 +1,14 @@
 {
   "name": "erdoganozdemir",
+  "main": "worker/status.mjs",
   "compatibility_date": "2026-12-04",
   "workers_dev": true,
   "preview_urls": true,
   "previews": {},
   "assets": {
     "directory": "./.cloudflare-assets",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/system-status"],
     "html_handling": "none"
   }
 }
