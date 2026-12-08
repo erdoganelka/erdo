@@ -92,6 +92,14 @@ function dashboard(snapshot) {
     [scored.length+'/'+coverage.epss,'EPSS ≥ %10 · puanlı','EPSS ≥ 10% · scored']
   ];
   const missing=records.filter(r=>!r.cvss?.severity).length;
+  const coverageText=coverage.nvdMode==='incremental'
+    ? bi('Anlık görüntü geçmiş CVE kayıtlarını korur. Artımlı NVD verisinin doğrulanmış UTC sınırı: '+(status.nvdCursor??'—')+'. Son tamamlanan penceredeki ham kayıt: '+(coverage.nvdDeltaRaw??'—')+'.',
+      'The snapshot retains historical CVEs. Verified NVD incremental data through '+(status.nvdCursor??'—')+' UTC. Raw records in the latest completed window: '+(coverage.nvdDeltaRaw??'—')+'.')
+    : bi('NVD, 24 saatte '+coverage.nvd+' ham kayıt döndürdü. Reddedilmiş kayıtlar çıkarılıp CVE kimlikleri tekilleştirildikten sonra UTC yayın tarihi penceresine uyan '+recent.length+' kayıt kaldı. Başlangıç ve bitiş günleri kısmi.','NVD returned '+coverage.nvd+' raw records in 24 hours. After excluding rejected records and deduplicating IDs, '+recent.length+' records fall within the UTC publication dates. The first and last days are partial.');
+  const epssText=Number.isInteger(coverage.epssCurrent)
+    ? bi('Günlük FIRST dosyasında bu anlık görüntüdeki '+coverage.epssRequested+' CVE kimliğinin '+coverage.epssCurrent+' tanesiyle eşleşme bulundu. Eksik puan düşük olasılık anlamına gelmez.',
+      'The daily FIRST file matched '+coverage.epssCurrent+' of '+coverage.epssRequested+' snapshot CVE IDs. Missing scores do not indicate low probability.')
+    : bi('EPSS, '+coverage.epssRequested+' sorgudan '+coverage.epss+' puan sağladı ('+records.length+' toplam CVE). Eksik puan düşük olasılık anlamına gelmez.','EPSS returned '+coverage.epss+' scores from '+coverage.epssRequested+' queried IDs ('+records.length+' total CVEs). Missing scores do not indicate low probability.');
   const priority=records.filter(r=>r.kev&&(r.cvss?.severity==='CRITICAL'||r.epss?.probability>=.1))
     .sort((a,b)=>Number(b.cvss?.severity==='CRITICAL')-Number(a.cvss?.severity==='CRITICAL')||(b.epss?.probability??-1)-(a.epss?.probability??-1)||b.kev.added.localeCompare(a.kev.added)||a.id.localeCompare(b.id)).slice(0,5);
   const clock=value=>'<time datetime="'+escape(value)+'" title="'+escape(value)+'">'+escape(value.slice(0,10)+(value.length>10?' · '+value.slice(11,16)+' UTC':''))+'</time>';
@@ -102,7 +110,7 @@ function dashboard(snapshot) {
       '<p class="intel-notice" data-intel-stale hidden>'+bi('Veri anlık görüntüsü 48 saatten eski.','The snapshot is more than 48 hours old.')+'</p>'+
       '<div><strong>'+bi('Son başarılı toplama','Last successful collection')+'</strong>'+clock(snapshot.updated)+'</div>'+
       '<div><strong>NVD</strong>'+clock(status.nvd)+'</div><div><strong>CISA KEV</strong>'+clock(status.kev)+'</div><div><strong>FIRST EPSS</strong>'+clock(status.epss)+'</div></section>'+
-    '<details class="intel-panel intel-coverage"><summary>'+bi('Veri kapsamı','Data coverage')+' · '+records.length+' '+bi('benzersiz CVE','unique CVEs')+'</summary><p>'+bi('NVD, 24 saatte '+coverage.nvd+' ham kayıt döndürdü. Reddedilmiş kayıtlar çıkarılıp CVE kimlikleri tekilleştirildikten sonra UTC yayın tarihi penceresine uyan '+recent.length+' kayıt kaldı. Başlangıç ve bitiş günleri kısmi.','NVD returned '+coverage.nvd+' raw records in 24 hours. After excluding rejected records and deduplicating IDs, '+recent.length+' records fall within the UTC publication dates. The first and last days are partial.')+'</p><p>'+bi('Tam KEV kataloğu '+coverage.kev+' kayıt içeriyor. Bunların '+(coverage.nvdKev??0)+' tanesi NVD ile ayrıca zenginleştirildi. Ciddiyeti bilinmeyen '+missing+'/'+records.length+' kayıt var.','The full KEV catalog has '+coverage.kev+' entries. '+(coverage.nvdKev??0)+' received separate NVD enrichment. Severity is unknown for '+missing+'/'+records.length+' records.')+'</p><p>'+bi('EPSS, '+coverage.epssRequested+' sorgudan '+coverage.epss+' puan sağladı ('+records.length+' toplam CVE). Eksik puan düşük olasılık anlamına gelmez.','EPSS returned '+coverage.epss+' scores from '+coverage.epssRequested+' queried IDs ('+records.length+' total CVEs). Missing scores do not indicate low probability.')+'</p></details>'+
+    '<details class="intel-panel intel-coverage"><summary>'+bi('Veri kapsamı','Data coverage')+' · '+records.length+' '+bi('benzersiz CVE','unique CVEs')+'</summary><p>'+coverageText+'</p><p>'+bi('Tam KEV kataloğu '+coverage.kev+' kayıt içeriyor. İlk toplamada bunların '+(coverage.nvdKev??0)+' tanesi NVD ile ayrıca zenginleştirildi. Ciddiyeti bilinmeyen '+missing+'/'+records.length+' kayıt var.','The full KEV catalog has '+coverage.kev+' entries. '+(coverage.nvdKev??0)+' received separate NVD enrichment in the initial collection. Severity is unknown for '+missing+'/'+records.length+' records.')+'</p><p>'+epssText+'</p></details>'+
     panel(['İnceleme önceliği','Review priority'],'<p class="intel-muted">'+bi('Yerel veri içinde KEV kaydı ve kritik CVSS veya en az %10 EPSS. Önce kritik, ardından EPSS ve KEV eklenme tarihi.','Within this snapshot: KEV-listed with either critical severity or EPSS ≥ 10%. Sorted by critical severity, then EPSS and date added.')+'</p><ul class="intel-priority">'+priority.map(r=>'<li><a href="'+detailUrl(r.id)+'">'+r.id+'</a><span class="intel-priority-vendor">'+visual(attribution(r).primary)+escape(r.kev.vendor)+'</span>'+severity(r)+'<span>EPSS '+(r.epss?pct(r.epss.probability):unavailable())+'</span></li>').join('')+'</ul>')+
     '<div class="intel-charts">'+
      panel(['CVE yayınları · UTC','CVE publications · UTC'],trend(recent,r=>r.published,coverage.end,1+Math.round((Date.parse(coverage.end)-Date.parse(coverage.start))/864e5)))+
@@ -137,11 +145,13 @@ function detail(record,snapshot) {
   const cve='https://www.cve.org/CVERecord?id='+record.id;
   const cvss=record.cvss;
   const kev=record.kev;
-  const refs=(record.references??[]).map(defensiveUrl).filter(Boolean);
-  const primary=attribution(record).primary;
-  const direct=attribution(record).products;
-  const identity=primary?'<div class="intel-identity">'+visual(primary)+'<div><small>'+bi('Ana üretici','Primary vendor')+(kev?' · CISA KEV':' · NVD')+'</small><br><a href="/security/cve/?vendor='+encodeURIComponent(primary)+'">'+escape(kev?.vendor||vendorName(primary))+'</a></div></div>':'';
+  const attributed=attribution(record);
+  const refs=[...(record.references??[]),...(attributed.source?record.advisoryAttribution.references:[])].map(defensiveUrl).filter(Boolean);
+  const {primary,products:direct}=attributed;
+  const advisoryLabel=bi('Resmî üretici duyurusu','Official vendor advisory');
+  const identity=primary?'<div class="intel-identity">'+visual(primary)+'<div><small>'+bi('Ana üretici','Primary vendor')+' · '+(kev?'CISA KEV':attributed.source?advisoryLabel:'NVD')+'</small><br><a href="/security/cve/?vendor='+encodeURIComponent(primary)+'">'+escape(kev?.vendor||vendorName(primary))+'</a></div></div>':'';
   return '<section class="intel-heading intel-detail-heading"><div><p class="intel-kicker">'+bi('Zafiyet kaydı','Vulnerability record')+'</p><h1>'+record.id+'</h1><p class="intel-summary">'+severity(record)+' <span>CVSS '+(cvss?cvss.score+' · v'+escape(cvss.version):unavailable())+'</span> <span>EPSS '+(record.epss?pct(record.epss.probability):unavailable())+'</span> '+kevStatus(record)+'</p></div>'+identity+'</section>'+
+    (record.nvdRejected?'<p class="intel-notice">'+bi('NVD kaydı reddedildi. CVE bağlantısı geçmiş kayıtlar için korunuyor.','NVD rejected this record. Its CVE link remains available for historical references.')+'</p>':'')+
     '<div class="intel-detail-grid">'+panel(['CVE bilgisi','CVE record'],fields([
       ['Yayın tarihi','Publication date',date(record.published)],['Son değişiklik','Last modified',date(record.modified)],
       ['CVSS','CVSS',cvss?cvss.score+' · v'+escape(cvss.version):notEvaluated()],
@@ -152,7 +162,7 @@ function detail(record,snapshot) {
       ['EPSS puan tarihi','EPSS score date',date(record.epss?.date)]
     ]))+panel(['Resmi açıklama','Official description'],'<p lang="en">'+(record.description?escape(record.description):unavailable())+'</p><p class="intel-muted">'+escape(record.descriptionSource)+(record.description?' · '+bi('Özgün dil: İngilizce','Source language: English'):'')+'</p>'+definition())+
     panel(['Etkilenen ürünler','Affected products'],(kev?'<p>CISA KEV · '+escape(kev.vendor)+' / '+escape(kev.product)+'</p>':'')+
-      (direct.length?'<p>'+bi('Doğrudan NVD eşleşmeleri','Direct NVD matches')+'</p><ul class="intel-affected">'+direct.map(p=>'<li>'+cpeLabel(p)+'</li>').join('')+'</ul>':'')+
+      (direct.length?'<p>'+(attributed.source?advisoryLabel:bi('Doğrudan NVD eşleşmeleri','Direct NVD matches'))+'</p><ul class="intel-affected">'+direct.map(p=>'<li>'+(attributed.source?escape(p.product):cpeLabel(p))+'</li>').join('')+'</ul>':'')+
       (kev&&record.applicability&&record.products.length>direct.length?'<p class="intel-notice">'+bi('NVD ayrıca CISA üreticisiyle örtüşmeyen CPE eşleşmeleri bildiriyor. Bunlar aşağıdaki kaynak gruplarında gösterilir ve doğrulanmış üretici sayımına alınmaz.','NVD also reports CPE matches outside the CISA vendor. They are shown in the source groups below and excluded from verified vendor counts.')+'</p>':'')+
       (record.applicability?.length?'<details><summary>'+bi('NVD koşulları ve CPE grupları','NVD applicability and CPE groups')+'</summary><p class="intel-muted">'+bi('Üst düzey gruplar alternatiftir. Koşullar grup bağlaçlarıyla birlikte değerlendirilir.','Top-level groups are alternatives. Evaluate conditions using each group’s operator.')+'</p>'+applicabilityList(record.applicability)+'</details>':!record.applicability&&record.products.length?'<p>'+bi('Eski anlık görüntü CPE grup koşullarını saklamıyor. Uygulanabilirlik için NVD kaydına bakın.','The older snapshot lacks CPE group conditions. See the NVD record for applicability.')+'</p>':!kev?'<p>'+unavailable()+'</p>':''))+
     panel(['Savunma ve resmi duyurular','Defense and official advisories'],(kev?directive()+fields([

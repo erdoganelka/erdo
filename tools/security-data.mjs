@@ -49,10 +49,12 @@ export function applicability(configurations = []) {
 
 export function attribution(record) {
   const known=vendorKey(record.kev?.vendor);
-  const products=record.applicability ? record.products.filter(item=>!known||item.vendor===known) : [];
+  const directProducts=record.applicability ? record.products.filter(item=>!known||item.vendor===known) : [];
+  const advisory = !known && !directProducts.length && !record.nvdRejected ? record.advisoryAttribution : null;
+  const products=advisory ? advisory.products.map(product=>({product,vendor:advisory.vendor})) : directProducts;
   const direct=[...new Set(products.map(item=>item.vendor).filter(Boolean))];
   const primary=known || (direct.length===1?direct[0]:null);
-  return {primary, products, vendors:[...new Set([primary,...direct].filter(Boolean))]};
+  return {primary, products, vendors:[...new Set([primary,...direct].filter(Boolean))], ...(advisory ? {source:'vendor-advisory'} : {})};
 }
 
 const defensiveHosts = ['nvd.nist.gov','www.cisa.gov','cisa.gov','cve.org','www.cve.org','msrc.microsoft.com','sec.cloudapps.cisco.com','tools.cisco.com','www.fortiguard.com','fortiguard.fortinet.com','support.broadcom.com','www.broadcom.com','www.vmware.com','www.veeam.com','www.commvault.com','documentation.commvault.com','security.paloaltonetworks.com','ubuntu.com','access.redhat.com','support.apple.com','chromereleases.googleblog.com','source.android.com','developers.cloudflare.com','osv.dev'];

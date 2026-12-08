@@ -1,9 +1,11 @@
-import { readFile, writeFile, rename } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, rename } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { setTimeout as delay } from 'node:timers/promises';
 import { sources } from './news-sources.mjs';
 import { normalize, validId, date } from './security-data.mjs';
+import { mergeSecurityDelta } from './security-refresh.mjs';
+import { downloader, nvdWindow } from './security-sources.mjs';
 
 const exec = promisify(execFile);
 const output = new URL('../content/security-snapshot.json', import.meta.url);
@@ -30,6 +32,8 @@ async function download(name, parse, url = endpoints[name]) {
   }
 }
 const json = bytes => JSON.parse(bytes.toString('utf8'));
+const probability = value => (typeof value === 'number' || (typeof value === 'string' && value.trim() !== '')) &&
+  Number.isFinite(Number(value)) && Number(value) >= 0 && Number(value) <= 1;
 const jobs = {
   nvd(bytes) {
     const data = json(bytes);
@@ -63,7 +67,7 @@ async function enrich(nvd,kev) {
     endpoint.searchParams.set('cve',batch.join(','));endpoint.searchParams.set('limit','100');
     const data=await download('epss-'+(offset/90+1),bytes=>{
       const result=json(bytes);
-      if(!Array.isArray(result.data)||result.total!==result.data.length||result.data.some(row=>!batch.includes(row.cve)||!date(row.date)||!(Number(row.epss)>=0&&Number(row.epss)<=1&&Number(row.percentile)>=0&&Number(row.percentile)<=1))) throw Error('Invalid EPSS response');
+      if(!Array.isArray(result.data)||result.total!==result.data.length||result.data.some(row=>!batch.includes(row.cve)||!date(row.date)||!probability(row.epss)||!probability(row.percentile))) throw Error('Invalid EPSS response');
       return result.data;
     },endpoint.href);
     for(const row of data) scores.set(row.cve,{probability:Number(row.epss),percentile:Number(row.percentile),date:row.date});
@@ -74,7 +78,30 @@ async function enrich(nvd,kev) {
 let previous;
 try { previous = JSON.parse(await readFile(output,'utf8')); } catch(error){ if(error.code!=='ENOENT') throw error; }
 const save = async snapshot => { const temp = new URL(output.href+'.tmp'); await writeFile(temp,JSON.stringify(snapshot)+'\n'); await rename(temp,output); };
-if (process.argv.includes('--enrich-kev')) {
+if (process.argv.includes('--stage-incremental')) {
+  if (!previous?.records.length) throw Error('A valid snapshot is required');
+  const directory = new URL('../.wrangler/security-refresh/', import.meta.url);
+  const staged = new URL('nvd-check.json',directory);
+  let baseline = previous;
+  try {
+    const saved = JSON.parse(await readFile(staged,'utf8'));
+    if (saved.baseUpdated === previous.updated) baseline = saved.snapshot;
+  } catch (error) { if (error.code !== 'ENOENT') throw error; }
+  const checkpoint = Date.parse(baseline.sources.nvdCursor ?? baseline.sources.nvd);
+  if (!Number.isFinite(checkpoint) || checkpoint >= now.getTime()) throw Error('Invalid NVD checkpoint');
+  // Work through a long outage over bounded windows, with an overlap for boundary changes.
+  const through = new Date(Math.min(now.getTime(),checkpoint+6*3600e3));
+  const nvd=await nvdWindow(downloader(attempts),checkpoint,through.getTime());
+  if(!nvd) throw Error('NVD window exceeds bounded page budget; checkpoint retained');
+  const records = mergeSecurityDelta(baseline,nvd);
+  const changed = JSON.stringify(records)!==JSON.stringify(baseline.records);
+  const snapshot = {...baseline,records,sources:{...baseline.sources,nvdCursor:through.toISOString()}};
+  await mkdir(directory,{recursive:true});
+  const temporary = new URL('nvd-check-'+process.pid+'.tmp',directory);
+  await writeFile(temporary,JSON.stringify({baseUpdated:previous.updated,changed,snapshot})+'\n',{flag:'wx'});
+  await rename(temporary,staged);
+  console.log(JSON.stringify({attempts,changed,through:through.toISOString(),raw:nvd.length,records:records.length}));
+} else if (process.argv.includes('--enrich-kev')) {
   if (!previous?.records.length) throw Error('A valid snapshot is required');
   const ids=latestKev(previous.records.filter(r=>r.kev).map(r=>({id:r.id,dateAdded:r.kev.added})),'id');
   const entries=normalize(await enrichKev(ids),[],new Map());

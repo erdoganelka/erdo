@@ -93,6 +93,28 @@
 .intel-advanced{border-block:1px solid var(--line);margin-bottom:8px;padding:5px 0}.intel-advanced .intel-filters{margin-top:8px}.intel-advanced .intel-filters label:first-child{grid-column:auto}
 #intel-active{display:inline-block;border-radius:6px;background:var(--surface2);padding:0 7px;font-variant-numeric:tabular-nums}
 .intel-table tbody tr:nth-child(odd){background:var(--surface2)}.intel-table td{vertical-align:middle}
+.intel-kev-table td,.intel-kev-table th{overflow-wrap:normal}
+.intel-kev-table td:is(:nth-child(1),:nth-child(4),:nth-child(5),:nth-child(6),:nth-child(7)){white-space:nowrap;font-variant-numeric:tabular-nums}
+.intel-kev-table .intel-vendor-cell,.intel-kev-action{overflow-wrap:anywhere;min-width:0}
+.intel-kev-action summary{cursor:pointer;color:var(--accent-ink)}
+.intel-kev-action p{margin:4px 0}
+.intel-kev-action:has(details[open]) .intel-action-preview{display:none}
+@media(min-width:1025px){
+ .intel-kev-table{table-layout:fixed}
+ .intel-kev-table th:nth-child(1){width:135px}
+ .intel-kev-table th:nth-child(2){width:16%}
+ .intel-kev-table th:nth-child(3){width:76px}
+ .intel-kev-table th:is(:nth-child(4),:nth-child(5)){width:70px}
+ .intel-kev-table th:is(:nth-child(6),:nth-child(7)){width:94px}
+ .intel-kev-table th:nth-child(8){width:87px}
+}
+@media(max-width:1024px){
+ .intel-kev-table,.intel-kev-table tbody,.intel-kev-table tr{display:block}
+ .intel-kev-table thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ .intel-kev-table tr{padding:7px;margin:8px 0;border:1px solid var(--line);border-radius:8px}
+ .intel-kev-table td{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);padding:5px;border:0;gap:8px}
+ .intel-kev-table td::before{content:attr(data-label);color:var(--muted);white-space:normal}
+}
 .intel-vendor-cell{display:flex;align-items:center;gap:5px}.intel-vendor-cell img{flex:none;object-fit:contain}
 .intel-detail-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:12px}
 .intel-detail-grid>.intel-panel:nth-child(n+3){grid-column:1/-1}.intel-detail-grid .intel-facts{max-width:42rem}

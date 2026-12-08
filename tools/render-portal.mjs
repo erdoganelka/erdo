@@ -162,26 +162,32 @@ function statusEdition(root, useLocal) {
   const breaking = [];
   const providers = Object.entries(statusSources).map(([name, url]) => {
     const source = snapshot.results.find(result => result.source === name);
-    const incidents = source?.ok ? source.incidents.filter(story => /^[a-z0-9-]+$/.test(story.id) &&
-      safeUrl(story.sourceUrl) && story.incident?.startedAt && story.incident?.updatedAt) : [];
-    if (fresh) breaking.push(...incidents.filter(story => !story.incident.resolved &&
+    const attempt = source && (source.checkedAt ?? snapshot.checkedAt);
+    const success = source?.ok ? attempt : source?.lastKnown?.checkedAt;
+    const incidents = (source?.ok ? source.incidents : source?.lastKnown?.incidents ?? [])
+      .filter(story => /^[a-z0-9-]+$/i.test(story.id) &&
+        safeUrl(story.sourceUrl) && story.incident?.startedAt && story.incident?.updatedAt);
+    const open = incidents.some(story => !story.incident.resolved);
+    if (fresh && source?.ok) breaking.push(...incidents.filter(story => !story.incident.resolved &&
       ['high', 'major', 'critical'].includes(story.incident.impact) &&
       Date.parse(story.incident.updatedAt) >= Date.now() - 24 * hour));
     return `<article class="status-provider">
       <h3><a href="${url}">${name}</a></h3>
-      <p class="status-note">${source?.ok
-        ? `${copy('Son kontrol', 'Last checked')} ${timestamp(snapshot.checkedAt, true)} ·
-          <span data-status-fresh${fresh ? '' : ' hidden'}>${copy('Son kontrol kaydı', 'Latest checked snapshot')}</span>
-          <span data-status-stale${fresh ? ' hidden' : ''}>${copy('Güncelliğini yitirmiş kayıt', 'Stale snapshot')}</span>`
-        : `${copy('Durum bilinmiyor · kaynak doğrulanamadı', 'Status unknown · source unavailable')} ·
-          ${copy('Son deneme', 'Last attempted')} ${timestamp(snapshot.checkedAt, true)}`}</p>
+      <p class="status-note">${!attempt ? copy('Kaynak henüz kontrol edilmedi', 'Source not checked yet')
+        : !source.ok ? copy('Veri alınamadı', 'Source unavailable')
+        : `<span data-status-fresh${fresh ? '' : ' hidden'}>${open
+          ? copy('Aktif olay var', 'Active incident')
+          : copy('Aktif olay yok', 'No active incident')}</span>
+          <span data-status-stale${fresh ? ' hidden' : ''}>${copy('Veri güncel değil', 'Snapshot is stale')}</span>`}</p>
+      <p class="status-note">${copy('Son başarılı kontrol', 'Last successful check')} · ${success ? timestamp(success, true) : '—'}<br>
+      ${copy('Son kontrol denemesi', 'Last attempted check')} · ${attempt ? timestamp(attempt, true) : '—'}</p>
       ${incidents.map(story => {
-        const { startedAt, updatedAt, resolvedAt, services, state, resolved } = story.incident;
+        const { startedAt, updatedAt, resolvedAt, services, resolved } = story.incident;
         return `<div class="incident" id="status-${story.id}">
           <h4><a href="${escape(story.sourceUrl)}" lang="en">${escape(story.title.en)}</a></h4>
-          <p class="source-language" lang="tr">Özgün başlık · Çeviri incelemede</p>
+          <p class="source-language">${copy('Özgün kaynak başlığı · İngilizce', 'Original source title · English')}</p>
           <p>${services.length ? escape(services.join(', ')) : copy('Etkilenen servis belirtilmedi', 'Affected service unspecified')}</p>
-          <p>${copy(resolved ? 'Çözüldü' : 'Son kayıtta açık', resolved ? 'Resolved' : 'Open at last check')} · ${escape(state)}</p>
+          <p>${copy(resolved ? 'Çözüldü' : 'Son kayıtta açık', resolved ? 'Resolved' : 'Open at last check')}</p>
           <p>${copy('Başlangıç', 'Started')} ${timestamp(startedAt, true)} · ${copy('Son güncelleme', 'Last updated')} ${timestamp(updatedAt, true)}
           ${resolvedAt ? ' · ' + copy('Çözülme', 'Resolved at') + ' ' + timestamp(resolvedAt, true) : ''}</p>
         </div>`;
@@ -339,22 +345,29 @@ function projectsPage(root) {
 
 function radarPage(root, stories, useLocalStatus) {
   const status = statusEdition(root, useLocalStatus);
+  const security = read(root, 'content/security-snapshot.json');
+  const recentCves = security.records.filter(row => /^CVE-\d{4}-\d{4,}$/.test(row.id) && row.kev?.added)
+    .sort((a,b) => b.kev.added.localeCompare(a.kev.added) || a.id.localeCompare(b.id)).slice(0, 5);
   const groups = [
-    ['cve', 'CVE', 'CVE', stories.filter(story => story.cve)],
     ['ai', 'Yapay Zekâ', 'AI', stories.filter(story => story.category === 'ai')],
     ['github', 'GitHub', 'GitHub', stories.filter(story => new URL(story.sourceUrl).hostname === 'github.com')],
     ['cloud', 'Bulut', 'Cloud', stories.filter(story => story.category === 'cloud' || story.category === 'guides')]
   ];
   return page('/radar/', ['Teknoloji Radarı', 'Tech Radar'], 'Kaynağı doğrulanmış servis olayları, CVE, AI, GitHub ve bulut kayıtları.',
     `<section class="page-intro"><h1>${copy('Teknoloji Radarı', 'Tech Radar')}</h1><p>${copy('Resmî sağlayıcı kayıtları ve doğrulanmış yayınlar.', 'Official provider snapshots and verified publications.')}</p></section>
-    <nav class="radar-links" aria-label="Radar"><a href="#status">${copy('Sistem Durumu', 'System Status')}</a>${groups.map(([id, tr, en]) => `<a href="#${id}">${copy(tr, en)}</a>`).join('')}</nav>
+    <nav class="radar-links" aria-label="Radar"><a href="#status">${copy('Sistem Durumu', 'System Status')}</a><a href="#cve">CVE</a>${groups.map(([id, tr, en]) => `<a href="#${id}">${copy(tr, en)}</a>`).join('')}</nav>
     <section id="status" class="radar-status"><h2>${copy('Sistem Durumu', 'System Status')}</h2>
-    <p class="status-note">${copy('Periyodik kontrol etkin değil. Güncel durum için resmî sağlayıcı bağlantılarını kullanın.', 'Scheduled checks are disabled. Use the official provider links for current status.')}</p>
-    <div class="status-grid">${status.providers}</div></section>
-    <div class="radar-grid">${groups.map(([id, tr, en, entries]) => `<section id="${id}"><h2>${copy(tr, en)}</h2>
+    <p class="status-note" data-status-delivery>${copy('Son yayımlanan anlık görüntü', 'Last published snapshot')}</p>
+    <div class="status-grid" data-status-live>${status.providers}</div></section>
+    <div class="radar-grid"><section id="cve"><h2>CVE</h2>
+    <p>${copy('CISA KEV anlık görüntüsü · En son eklenenler', 'CISA KEV snapshot · Latest additions')}</p>
+    ${recentCves.map(row => `<article><h3><a href="/security/cve/${row.id}/">${row.id}</a></h3>
+    <p>${escape(row.kev.vendor ?? '')} · ${escape(row.kev.added)}</p></article>`).join('')}
+    <a href="/security/kev/">${copy('KEV kataloğunu aç', 'Open KEV catalog')}</a></section>
+    ${groups.map(([id, tr, en, entries]) => `<section id="${id}"><h2>${copy(tr, en)}</h2>
     ${entries.length ? entries.map(item => `<article><h3>${link(item, copy(item.title.tr, item.title.en))}</h3>${publication(item)}</article>`).join('')
     : `<p>${copy('Yayımlanmış kayıt yok · editoryal inceleme bekleniyor.', 'No published records · editorial review pending.')}</p>`}</section>`).join('')}</div>`,
-    `data-status-expires="${status.expires}"`);
+    `data-status-expires="${status.expires}"`, '<script type="module" src="/portal/status-live.js"></script>');
 }
 
 function videoCard(item) {
