@@ -670,10 +670,63 @@
           "approvedLocal": true
         }
       ]
+    },
+    {
+      "id": "9d9823e93f22dcd6",
+      "slug": "source-9d9823e93f22dcd6",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "ai",
+      "sourceName": "OpenAI",
+      "sourceUrl": "https://openai.com/index/millennium-expands-openai-access",
+      "sourceHeadline": "Millennium expands access to OpenAI models and expertise",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-08T05:00:00.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Millennium, OpenAI Modellerine ve Uzmanlığına Erişimi Genişletiyor",
+        "en": "Millennium Expands Access to OpenAI Models and Expertise"
+      },
+      "summary": {
+        "tr": "Millennium, OpenAI ile çok yıllık bir işbirliği anlaşmasıyla ekiplerine ChatGPT ve Codex’e geniş erişim sağladı ve OpenAI mühendisleriyle devam eden işbirliğini sürdürdü.",
+        "en": "Millennium has secured a multiyear partnership with OpenAI, granting its teams broader use of ChatGPT and Codex while retaining ongoing collaboration with OpenAI engineers."
+      },
+      "body": {
+        "tr": [
+          "Millennium, OpenAI ile çok yıllık bir anlaşma imzalayarak çalışanlarının ChatGPT ve Codex’i daha yaygın kullanmasını sağladı. Anlaşma, OpenAI mühendislerinin Millennium ekipleriyle birlikte çalışmaya devam edeceğini de içeriyor.",
+          "Anlaşma kapsamında Millennium’in geliştiricileri, ChatGPT’nin sohbet yeteneklerini ve Codex’in kod üretme özelliklerini projelerine entegre edebilecekleri genişletilmiş erişime sahip olacak. OpenAI mühendisleri, teknik destek ve rehberlik sağlamak için yerinde kalacak.",
+          "Bu ortaklık, Millennium’in müşterileri için ürün geliştirmeyi hızlandıracak ve firmanın AI yeteneklerini artıracak. Anlaşma erişimi genişletirken, OpenAI modelleri için mevcut lisanslama koşullarını değiştirmiyor."
+        ],
+        "en": [
+          "Millennium has entered a long‑term agreement with OpenAI that allows its staff to use ChatGPT and Codex more extensively. The deal also includes continued collaboration with OpenAI engineers who will work alongside Millennium’s teams.",
+          "Under the agreement, Millennium’s developers will have expanded access to OpenAI’s language models, enabling them to integrate ChatGPT’s conversational capabilities and Codex’s code‑generation features into their projects. OpenAI engineers will remain on the ground to provide technical support and guidance.",
+          "The partnership is expected to accelerate product development for Millennium’s clients and enhance the firm’s AI capabilities. While the agreement extends access, it does not alter the existing licensing terms for OpenAI’s models."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-9d9823e93f22dcd6-0.svg",
+          "mediaType": "editorial-illustration",
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/news/source-9d9823e93f22dcd6/",
+          "license": "First-party editorial illustration",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Birbirine bağlı düğümler: Millennium, OpenAI Modellerine ve Uzmanlığına Erişimi Genişletiyor",
+            "en": "Interconnected nodes: Millennium Expands Access to OpenAI Models and Expertise"
+          },
+          "approvedLocal": true
+        }
+      ]
     }
   ],
   "editorialFreshness": {
-    "sourceCheckAt": "2026-12-07T18:18:07.635Z",
-    "publishedAt": "2026-12-07T18:18:27.088Z"
+    "sourceCheckAt": "2026-12-08T18:18:24.954Z",
+    "publishedAt": "2026-12-08T18:18:43.364Z"
   }
 }
