@@ -11,9 +11,8 @@ on:
     paths:
       - '.github/workflows/security-refresh.yml'
       - 'tools/refresh-security.mjs'
-  # Enable only after the read-only pilot and a separate production approval.
-  # schedule:
-  #   - cron: '43 2,8,14,20 * * *'
+  schedule:
+    - cron: '43 2,8,14,20 * * *'
 
 permissions:
   contents: read
