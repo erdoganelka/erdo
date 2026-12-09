@@ -776,10 +776,63 @@
           "approvedLocal": true
         }
       ]
+    },
+    {
+      "id": "6e720a665ec56d08",
+      "slug": "source-6e720a665ec56d08",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "ai",
+      "sourceName": "OpenAI",
+      "sourceUrl": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex",
+      "sourceHeadline": "Perplexity builds and secures AI search with Codex and Daybreak",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-08T08:00:00.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Perplexity, AI Aramasını Codex ve Daybreak ile Geliştiriyor",
+        "en": "Perplexity Enhances AI Search with Codex and Daybreak"
+      },
+      "summary": {
+        "tr": "Perplexity’nin yeni araçları, kullanıcıların GPT‑6 modelleriyle karmaşık görevleri tamamlamasını, mühendislerin ise Codex ve Daybreak ile yazılım geliştirmesini sağlayarak platformun arama yeteneklerini genişletiyor.",
+        "en": "Perplexity’s new tools let users finish intricate tasks using GPT‑6 models while engineers develop software with Codex and Daybreak, expanding the platform’s search capabilities."
+      },
+      "body": {
+        "tr": [
+          "Perplexity, kullanıcıların GPT‑6 Astra ve GPT‑6 Sol modelleriyle karmaşık görevleri tamamlamasına olanak tanıyan güncellemeler yayınladı. Platformun mühendisleri ise Codex ve Daybreak ile yazılım geliştirerek genel işlevselliği artırıyor.",
+          "Yeni sistem, görev tamamlama için GPT‑6 modellerini Codex ile kod üretimi ve Daybreak ile gerçek‑zaman hata ayıklama için birleştiriyor. Bu kombinasyon geliştirme akışını hızlandırır ve arama doğruluğunu artırır.",
+          "Geliştirmeler, Perplexity’nin arama yeteneklerini genişleterek daha ayrıntılı sorgular ve daha hızlı yanıtlar sunmasını sağlıyor. Ancak sistemin etkinliği, mevcut GPT‑6 modeli performansına ve Codex ile Daybreak özelliklerinin kullanılabilirliğine bağlı olarak sınırlı kalıyor."
+        ],
+        "en": [
+          "Perplexity has introduced updates that allow users to complete complex tasks by leveraging GPT‑6 Astra and GPT‑6 Sol. The platform’s engineers are simultaneously building software using Codex and Daybreak, enhancing overall functionality.",
+          "The new system integrates GPT‑6 models for task completion and couples them with Codex for code generation and Daybreak for real‑time debugging. This combination streamlines the development workflow and improves search accuracy.",
+          "The enhancements expand Perplexity’s search capabilities, allowing more detailed queries and faster responses. However, the system’s effectiveness is limited to the current GPT‑6 model performance and the availability of Codex and Daybreak features."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-6e720a665ec56d08-0.svg",
+          "mediaType": "editorial-illustration",
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/news/source-6e720a665ec56d08/",
+          "license": "First-party editorial illustration",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Birbirine bağlı düğümler: Perplexity, AI Aramasını Codex ve Daybreak ile Geliştiriyor",
+            "en": "Interconnected nodes: Perplexity Enhances AI Search with Codex and Daybreak"
+          },
+          "approvedLocal": true
+        }
+      ]
     }
   ],
   "editorialFreshness": {
-    "sourceCheckAt": "2026-12-09T00:18:04.685Z",
-    "publishedAt": "2026-12-09T00:18:21.694Z"
+    "sourceCheckAt": "2026-12-09T06:18:07.134Z",
+    "publishedAt": "2026-12-09T06:18:24.365Z"
   }
 }
