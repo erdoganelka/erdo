@@ -723,10 +723,63 @@
           "approvedLocal": true
         }
       ]
+    },
+    {
+      "id": "177e685bdb95002a",
+      "slug": "source-177e685bdb95002a",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "security",
+      "sourceName": "Microsoft Security Blog",
+      "sourceUrl": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent",
+      "sourceHeadline": "ClickFix campaign targets crypto users with AI coding agent",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-08T19:31:32.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Kripto Kullanıcılarını Hedefleyen Zararli Tarayıcı Eklentisi AI Kodlama Aracını Kullanıyor",
+        "en": "Malicious Browser Extension Uses AI Coding Agent to Target Crypto Users"
+      },
+      "summary": {
+        "tr": "Yeni bir tehdit, zararlı bir tarayıcı eklentisi ve yasal bir AI kodlama aracını kullanarak kripto kullanıcılarından veri çaldığını gösteriyor, saldırının kapsamını ve sınırlamalarını doğruluyor.",
+        "en": "A new threat uses a malicious browser extension and a legitimate AI coding agent to steal data from cryptocurrency users, confirming the attack’s scope and limitations."
+      },
+      "body": {
+        "tr": [
+          "Microsoft Tehdit Bilgisi, kripto kullanıcılarını hedef alan bir ClickFix kampanyasını ortaya çıkardı. Saldırganlar, kişisel verileri toplamak için tasarlanmış zararlı bir tarayıcı eklentisi dağıttı. Eklenti, veri çalmak için yasal bir AI kodlama aracını da istismar ediyor.",
+          "Zararlı eklenti, tarayıcı eklenti çerçevesine kendini gömerek kullanıcı girişlerini yakalayıp hassas bilgileri toplar. Daha sonra, genellikle geçerli programlama görevleri için kullanılan bir AI kodlama aracını kullanarak yükünü gizler ve güvenlik kontrollerini atlatır.",
+          "Kampanyanın etkisi, belirli zararlı eklentiyi kuran kullanıcılara sınırlıdır. Microsoft’un analizi, saldırının yalnızca kripto meraklılarının dar bir kesimini hedeflediğini ve henüz yaygın veri ihlali olmadığını gösteriyor."
+        ],
+        "en": [
+          "Microsoft Threat Intelligence has uncovered a ClickFix campaign that specifically targets cryptocurrency users. The attackers deliver a malicious browser extension designed to harvest personal data. The extension also exploits a legitimate AI coding agent to facilitate the theft.",
+          "The malicious extension operates by embedding itself into the browser’s extension framework, enabling it to intercept user inputs and capture sensitive information. It then leverages an AI coding agent—normally used for legitimate programming tasks—to obfuscate its payload and bypass security controls.",
+          "The campaign’s impact is limited to users who have installed the specific malicious extension. Microsoft’s analysis indicates that the attack’s reach is confined to a niche segment of cryptocurrency enthusiasts, and no widespread data breaches have been reported yet."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-177e685bdb95002a-0.svg",
+          "mediaType": "editorial-illustration",
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/news/source-177e685bdb95002a/",
+          "license": "First-party editorial illustration",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Kalkan ve doğrulama işareti: Kripto Kullanıcılarını Hedefleyen Zararli Tarayıcı Eklentisi AI Kodlama Aracını Kullanıyor",
+            "en": "Shield and verification mark: Malicious Browser Extension Uses AI Coding Agent to Target Crypto Users"
+          },
+          "approvedLocal": true
+        }
+      ]
     }
   ],
   "editorialFreshness": {
-    "sourceCheckAt": "2026-12-08T18:18:24.954Z",
-    "publishedAt": "2026-12-08T18:18:43.364Z"
+    "sourceCheckAt": "2026-12-09T00:18:04.685Z",
+    "publishedAt": "2026-12-09T00:18:21.694Z"
   }
 }
