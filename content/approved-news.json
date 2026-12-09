@@ -829,10 +829,169 @@
           "approvedLocal": true
         }
       ]
+    },
+    {
+      "id": "8e6b1c07d0ac437b",
+      "slug": "source-8e6b1c07d0ac437b",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "ai",
+      "sourceName": "OpenAI",
+      "sourceUrl": "https://openai.com/index/mazda-openai-automotive-design-astra",
+      "sourceHeadline": "How Mazda and OpenAI are rethinking automotive design with Astra",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-09T16:00:00.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Mazda ve OpenAI, Arabaları Yeniden Tasarlamak İçin AI Agentleri Kullanıyor",
+        "en": "Mazda and OpenAI Use AI Agents to Redesign Cars"
+      },
+      "summary": {
+        "tr": "Mazda ve OpenAI, otomotiv tasarımında AI agentleri kullanarak çarpışma parçalarını test etmek, aerodinamiği geliştirmek ve gelecekteki araştırmalara rehberlik etmek için işbirliği yapıyor.",
+        "en": "Mazda and OpenAI are collaborating to employ AI agents in automotive design, running simulations to test crash parts, enhance aerodynamics, and guide future research."
+      },
+      "body": {
+        "tr": [
+          "Mazda ve OpenAI, otomobil tasarım sürecine AI agentlerini entegre etmeye yönelik ortak bir çaba başlattı. İşbirliği, çarpışma test parçalarını değerlendirmek ve aerodinamik performansı iyileştirmek için sanal simülasyonlar kullanmaya odaklanıyor.",
+          "AI agentleri, araç dinamiği ve çarpışma senaryolarını modelleyen bir simülasyon ortamında çalışıyor. Tasarım değişkenlerini ayarlayarak yapısal bütünlüğü ve hava akışını optimize ediyor, bu da aracın sonraki iterasyonuna rehberlik eden veriler sunuyor.",
+          "Erken sonuçlar, çarpışma test puanlarının iyileştiğini ve sürüklenme katsayılarının azaldığını gösteriyor, bu da daha güvenli ve daha verimli araçlara yönelik umut verici bir yolda işaret ediyor. Yaklaşım hâlâ deneysel olup uzun vadeli ticari uygulanabilirliği henüz doğrulanmadı."
+        ],
+        "en": [
+          "Mazda and OpenAI have begun a joint effort to integrate AI agents into the car design process. The partnership focuses on using virtual simulations to evaluate crash‑test components and refine aerodynamic performance.",
+          "The AI agents operate within a simulation environment that models vehicle dynamics and crash scenarios. They adjust design variables to optimize structural integrity and airflow, providing data that informs the next iteration of the vehicle.",
+          "Early results show improved crash‑test ratings and reduced drag coefficients, indicating a promising path toward safer, more efficient vehicles. The approach is still experimental and its long‑term commercial viability remains to be confirmed."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-8e6b1c07d0ac437b-0.svg",
+          "mediaType": "editorial-illustration",
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/news/source-8e6b1c07d0ac437b/",
+          "license": "First-party editorial illustration",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Birbirine bağlı düğümler: Mazda ve OpenAI, Arabaları Yeniden Tasarlamak İçin AI Agentleri Kullanıyor",
+            "en": "Interconnected nodes: Mazda and OpenAI Use AI Agents to Redesign Cars"
+          },
+          "approvedLocal": true
+        }
+      ]
+    },
+    {
+      "id": "1ebf4f7345ee5c38",
+      "slug": "source-1ebf4f7345ee5c38",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "cloud",
+      "sourceName": "Cloudflare Blog",
+      "sourceUrl": "https://blog.cloudflare.com/consent-aware-rum-zaraz",
+      "sourceHeadline": "Bringing consent-aware real user monitoring to Cloudflare Zaraz",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-09T14:00:00.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Cloudflare, Kullanıcı İzleme Sistemini Rızaya Dayalı RUM Entegrasyonu ile Geliştiriyor",
+        "en": "Cloudflare Enhances User Monitoring with Consent‑Aware RUM Integration"
+      },
+      "summary": {
+        "tr": "Cloudflare, Zaraz etiket yöneticisine rızaya dayalı gerçek kullanıcı izleme (RUM) ekleyerek EEA, UK ve İsviçre’de performans verisi toplamasını mümkün kıldı ve ziyaretçi rızasına saygı gösterdi. Özellik ücretsiz planlarda varsayılan olarak hariç tutulur.",
+        "en": "Cloudflare has added consent‑aware real‑user monitoring to its Zaraz tag manager, enabling performance data collection in the EEA, UK and Switzerland while respecting visitor consent. The feature is excluded by default on free plans."
+      },
+      "body": {
+        "tr": [
+          "Cloudflare, gerçek kullanıcı izleme (RUM) sistemini Zaraz etiket yöneticisiyle entegre etti. Bu entegrasyon, ziyaretçi rızasının alındığından emin olarak performans ölçümlerinin toplanmasını sağlar; özellikle Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre gibi sıkı gizlilik düzenlemelerine sahip bölgelerde geçerlidir. Özellik, Cloudflare’ın ücretsiz planlarında bu bölgeler için otomatik olarak devre dışı bırakılır.",
+          "Entegrasyon, Cloudflare’ın RUM veri toplama sistemini Zaraz’ın etiket yönetimi çerçevesiyle bağlayarak çalışır. Ziyaretçi rıza verdiğinde, RUM betikleri etkinleştirilir ve performans verileri Cloudflare’ın analiz platformuna gönderilir. Rıza verilmezse betikler devre dışı kalır, bu da gizlilik yasalarına uyumu sağlar. Ücretsiz planlarda, sistem RUM bileşenini EEA, UK ve İsviçre için önceden hariç tutacak şekilde yapılandırır, küçük siteler için dağıtımı kolaylaştırır.",
+          "Yeni RUM özelliği, Cloudflare’ın gizlilik uyumlu izleme yeteneklerini önemli Avrupa pazarlarına genişletiyor. Ücretsiz planlarda, EEA, UK ve İsviçre’de RUM varsayılan olarak hariç tutulur, bu da bu planlardaki kullanıcılar için veri toplama sınırını belirler. Ancak entegrasyon, ücretli kullanıcıların rızaya dayalı izlemeyi etkinleştirmesine izin vererek performans içgörülerinin kapsamını genişletirken düzenleyici uyumu sürdürür."
+        ],
+        "en": [
+          "Cloudflare announced that its real‑user monitoring (RUM) system now works in conjunction with the Zaraz tag manager. The integration allows users to gather performance metrics while ensuring that visitor consent is obtained, especially in regions with strict privacy regulations such as the European Economic Area, the United Kingdom, and Switzerland. The feature is automatically disabled for these regions on Cloudflare’s free plans.",
+          "The integration works by linking Cloudflare’s RUM data collection with Zaraz’s tag‑management framework. When a visitor consents, the RUM scripts are activated and performance data is sent back to Cloudflare’s analytics platform. If consent is not given, the scripts remain inactive, ensuring compliance with privacy laws. On free plans, the system pre‑configures the RUM component to be excluded for the EEA, UK, and Switzerland, simplifying deployment for small sites.",
+          "The new RUM feature expands Cloudflare’s privacy‑compliant monitoring capabilities to key European markets. By default, free plans exclude RUM in the EEA, UK, and Switzerland, limiting data collection for users on those plans. However, the integration allows paid users to enable consent‑aware monitoring, broadening the scope of performance insights while maintaining regulatory compliance."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-1ebf4f7345ee5c38-0.svg",
+          "mediaType": "editorial-illustration",
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/news/source-1ebf4f7345ee5c38/",
+          "license": "First-party editorial illustration",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Sunucu rafı çizimi: Cloudflare, Kullanıcı İzleme Sistemini Rızaya Dayalı RUM Entegrasyonu ile Geliştiriyor",
+            "en": "Server rack diagram: Cloudflare Enhances User Monitoring with Consent‑Aware RUM Integration"
+          },
+          "approvedLocal": true
+        }
+      ]
+    },
+    {
+      "id": "1b3739c84f599d9e",
+      "slug": "source-1b3739c84f599d9e",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "cloud",
+      "sourceName": "Cloudflare Blog",
+      "sourceUrl": "https://blog.cloudflare.com/freedom-on-the-net",
+      "sourceHeadline": "Why Cloudflare supports Freedom House's Freedom on the Net",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-09T14:00:00.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Cloudflare, Freedom House’in İnternet Özgürlüğü Raporunu Destekleyecek",
+        "en": "Cloudflare to Sponsor Freedom House’s Internet Freedom Report"
+      },
+      "summary": {
+        "tr": "Cloudflare, 2027'den itibaren Freedom House’in Freedom on the Net raporu için ilk özel sektör sponsoru olacak, küresel internet özgürlüğündeki 16 yıllık düşüşü ve finansman kesintilerini dengelemeyi hedefliyor.",
+        "en": "Cloudflare will become the first private-sector sponsor of Freedom House’s Freedom on the Net report starting in 2027, aiming to counter a 16‑year decline in global internet freedom and funding cuts."
+      },
+      "body": {
+        "tr": [
+          "Küresel internet özgürlüğü 16 yıl boyunca düşüş gösterdi ve finansman kesintileri Freedom House’in bağımsız izleme faaliyetlerini tehdit ediyor. Buna yanıt olarak Cloudflare, 2027'den itibaren Freedom on the Net raporu için ilk özel sektör sponsoru olacağını duyurdu.",
+          "Sponsorluk, Freedom House’in veri toplama, eğilim analizi ve yıllık internet özgürlüğü raporlarını yayınlamaya devam etmesini sağlayacak finansal kaynak sağlayacak. Cloudflare’in katılımı, organizasyonun araştırma ve raporlama süreçlerine sürekli finansman garantileyecek.",
+          "Bu destekle Freedom House, izleme faaliyetlerini sürdürerek internet özgürlüğündeki düşüş trendine karşı koyabilir. Ortaklık, rapor için finansal destekle sınırlıdır ve organizasyonun bağımsız analizini veya metodolojisini değiştirmez."
+        ],
+        "en": [
+          "Global internet freedom has fallen for 16 straight years, and cuts in funding threaten the independent monitoring that Freedom House conducts. To address this, Cloudflare announced that it will become the first private‑sector lead sponsor of the Freedom on the Net report beginning in 2027.",
+          "The sponsorship will provide financial resources that enable Freedom House to continue compiling data, analyzing trends, and publishing annual findings on internet freedom. Cloudflare’s involvement ensures sustained funding for the organization’s research and reporting processes.",
+          "With this support, Freedom House can maintain its monitoring activities and counter the downward trend in internet freedom. The partnership is limited to financial backing for the report and does not alter the organization’s independent analysis or methodology."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-1b3739c84f599d9e-0.svg",
+          "mediaType": "editorial-illustration",
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/news/source-1b3739c84f599d9e/",
+          "license": "First-party editorial illustration",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Sunucu rafı çizimi: Cloudflare, Freedom House’in İnternet Özgürlüğü Raporunu Destekleyecek",
+            "en": "Server rack diagram: Cloudflare to Sponsor Freedom House’s Internet Freedom Report"
+          },
+          "approvedLocal": true
+        }
+      ]
     }
   ],
   "editorialFreshness": {
-    "sourceCheckAt": "2026-12-09T06:18:07.134Z",
-    "publishedAt": "2026-12-09T06:18:24.365Z"
+    "sourceCheckAt": "2026-12-09T18:18:05.653Z",
+    "publishedAt": "2026-12-09T18:18:39.921Z"
   }
 }
