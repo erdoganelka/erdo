@@ -1,5 +1,23 @@
 # Proje takibi
 
+## Faz 06.1B · HUMAN_APPROVED_FOR_RELEASE
+
+Sahip 06.1B tasarımının üretime alınmasını ve tüm portalda varsayılan koyu temayı onayladı. Tema ilk render öncesinde uygulanır ve açık tema tercihi yerel tarayıcıda korunur. Yayın kapsamı onaylanan tasarım ve tema başlangıcıyla sınırlıdır.
+
+Yayın engeli olmayan ertelenmiş işler: daha sinematik işlemci görseli, güvenlik küresi ve Radar görselleştirmesi, sağlayıcı logoları ve görsel hiyerarşi, mobil makale atıf çakışması, makale başlık boyutu ve araç çubuğu boşlukları, tekrar eden özet, panel boşlukları ve KPI ciddiyet ayrımı, mobil ikincil gezinme, Türkçe terim tutarlılığı, Radar tazeliği ve NVD birikimi, fiziksel cihaz ve saha performansı. 06.1C başlatılmadı.
+
+Dört referansın eşleştirmesi ve uygulama kararları [06.1B tasarım kaydında](DESIGN_06_1B.md). Tam genişlik ana sayfa ve makale, Cyber Intelligence çalışma alanı ve Radar operasyon merkezi yerel önizlemede. 06.1A ayrı karşılaştırma olarak duruyor. Önceki açık editoryal, güvenlik ve kota maddeleri geçerli.
+
+## Faz 06.1A · Görsel yön revizyonu · Sahip incelemesi açık
+
+06.1 teknik olarak görüldü, görsel olarak onaylanmadı. Ayrı 06.1A prototipi özgün render edilmiş işlemci sahnesi, erken erişilebilir haber akışı, etkileşimli gerçek veri grafikleri ve Radar olay zaman çizelgesi sunar. Önceki prototip korunur. [Referanslar, medya ve uygulama kaydı](DESIGN_06_1A.md). 06.1’deki açık editoryal ve güvenlik maddeleri devam ediyor.
+
+## Faz 06.1 · Yerel görsel inceleme
+
+Future Tech Experience 2027 prototipi 05.3F tabanı `fffc900` üstünde. Ana sayfa, Security Intelligence özeti, Radar ve haber detay sayfası yerel önizlemede. Eski carousel kaldırıldı. Sonlu SVG açılışı, asimetrik fotoğraf seçkisi, kompakt veri sağlığı ve etkileşimli CVE/KEV grafikleri eklendi. Lisanslar ve araştırma [06.1 tasarım kaydında](DESIGN_06_1.md). Görsel sahip incelemesi bekleniyor.
+
+05.3F doğal güvenlik çalışması, NVD catch-up ve kapsama, EPSS metadata, üretim sağlayıcı fallback’i, Git yarışında toparlanma, ortak ücretsiz kota ve varlık kapasitesi takipte. 03.9L doğal Apple/MSRC doğrulaması, Türkçe kökenli yayın, keşiften yayına entegrasyon, Apple/Tesla ve TÜBİTAK/Gran Turismo/Mars Odyssey vakaları, kısa olgusal ve doğal Türkçe yazım, kategori çeşitliliği, olay kümeleme, otomatik fotoğraf önceliği, lisans/atıf ve Groq HTTP 400 teşhisi ayrı açık. 3+3 bütçe korunuyor.
+
 ## Faz 05.3F · Üretim yayını
 
 Sahip 05.3E yayınını ve mevcut Scheduler’a güvenlik Cron eklenmesini onayladı. İki grafik için uzun değerler ve kapsama etiketleri 320, 390, 820 ve 1440 px genişliklerde TR/EN ve iki temada doğrulandı. EPSS kontrol saati yalnız kaydedilmiş sağlayıcı kontrolünden sunulur. 05.3F build’i 5.020 dosya, 54.612.199 bayt, en büyük varlık 3.050.410 bayt. 03.9L kaynak yayını master tabanında ve editoryal açık işler korunuyor.

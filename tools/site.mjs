@@ -8,6 +8,7 @@ import { toolIllustrations } from './render-tools.mjs';
 import { vendorAssets } from './render-security.mjs';
 import { approvedMedia } from './media.mjs';
 import { safeEditorialSvg } from './automation/editorial-illustration.mjs';
+import { experienceAssets } from './experience.mjs';
 
 const root = new URL('../', import.meta.url);
 const stage = process.env.PORTAL_PUBLICATION_STAGE
@@ -17,7 +18,7 @@ const catalog = JSON.parse(readFileSync(stage ? new URL('catalog.json', stage) :
 const articles = readdirSync(new URL('blog/', root), { withFileTypes: true })
   .filter(entry => entry.isFile() && /^[a-z0-9-]+\.html$/.test(entry.name))
   .map(entry => '/blog/' + entry.name);
-const portalAssets = ['portal.css', 'portal.js', 'contact.js', 'status-live.js', 'media-player.js', 'icon.svg',
+const portalAssets = ['portal.css', 'experience.css', 'command.css', 'command.js', 'theme.js', 'command-processor.webp', 'command-processor-small.webp', 'portal.js', 'contact.js', 'status-live.js', 'media-player.js', 'icon.svg',
   'tools-center.css', 'tools-center.js', 'tool-logic.mjs', ...toolIllustrations,
   'security.css', 'security.js', 'security-format.mjs', 'security-brands.mjs', 'security-intel.svg', 'navigation.js', 'advisories.js', ...vendorAssets,
   'watchlist.css', 'watchlist.js', 'watchlist-data.mjs',
@@ -29,6 +30,15 @@ const shipping = process.argv.includes('--build');
 const pages = renderPages(root, !shipping && (process.argv.includes('--live-status') || process.argv.includes('--real-news')), catalog);
 pages.set('/status-fallback.json',readFileSync(new URL('content/status-snapshot.json',root),'utf8'));
 for (const path of articles) pages.set(path, brandLegacyPage(readFileSync(new URL(path.slice(1), root), 'utf8')));
+const themeBoot = '<meta name="color-scheme" content="dark"><script src="/portal/theme.js"></script>';
+for (const [path, html] of pages) {
+  if (!path.endsWith('.html')) continue;
+  const legacy = path.startsWith('/blog/');
+  pages.set(path, (legacy ? html.replace('<div class="nav-right">','<div class="nav-right"><button type="button" class="lang-btn" data-legacy-theme aria-label="Tema / Theme">☀</button>') : html)
+    .replace(/<meta name="color-scheme"[^>]*>/i,'')
+    .replace(/<html\b/i,'<html data-theme="dark" style="background:var(--bg,#030c13)"')
+    .replace(/(<meta charset="[^"]+"\s*\/?>)/i,'$1'+themeBoot));
+}
 const newsAssets = new Map(catalog.articles.flatMap(story => approvedMedia(story).flatMap(item => [item.imageUrl,item.thumbnail].flatMap(asset => {
   const match = /^\/portal\/news-([a-f0-9]{16})-(?:\d+(?:-small)?\.webp|0\.svg)$/.exec(asset ?? '');
   if (!match) return [];
@@ -48,7 +58,7 @@ const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://w
   [...pages.keys()].filter(path => path.endsWith('.html')).map(path => '<url><loc>https://erdoganozdemir.com' + path.replace(/index\.html$/, '') + '</loc></url>').join('\n') +
   '\n</urlset>\n';
 pages.set('/sitemap.xml', sitemap);
-const files = [...pages.keys(), '/style.css', '/erdo_guncel.png', ...portalAssets, ...newsAssets.keys()];
+const files = [...pages.keys(), '/style.css', '/erdo_guncel.png', ...portalAssets, ...experienceAssets, ...newsAssets.keys()];
 const directories = new Set();
 for (const file of files) {
   for (let folder = posix.dirname(file); folder !== '/'; folder = posix.dirname(folder)) directories.add(folder);
@@ -166,6 +176,7 @@ if (shipping) {
     '.png': 'image/png',
     '.jpg': 'image/jpeg',
     '.webp': 'image/webp',
+    '.webm': 'video/webm',
     '.svg': 'image/svg+xml',
     '.js': 'text/javascript; charset=utf-8',
     '.mjs': 'text/javascript; charset=utf-8'
@@ -179,6 +190,12 @@ if (shipping) {
     }
 
     const url = new URL(request.url, 'http://localhost:' + port);
+    if (url.pathname === '/api/system-status' && !url.search) {
+      response.writeHead(200, { ...securityHeaders, 'Content-Type':'application/json; charset=utf-8',
+        'X-Status-Cache':'preview-snapshot', 'X-Robots-Tag':'noindex' });
+      response.end(request.method === 'HEAD' ? undefined : pages.get('/status-fallback.json'));
+      return;
+    }
     if (canonical.has(url.pathname)) {
       response.writeHead(301, { Location: canonical.get(url.pathname) + url.search }).end();
       return;

@@ -12,6 +12,8 @@
   <link rel="canonical" href="https://erdoganozdemir.com/">
   <link rel="icon" href="/portal/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/portal/portal.css">
+  <link rel="stylesheet" href="/portal/experience.css">
+  <link rel="stylesheet" href="/portal/command.css">
   <script type="module" src="/portal/portal.js"></script>
 </head>
 <body>
@@ -39,12 +41,25 @@
     </div>
   </aside>
   <main id="main" class="wrap">
-    <section class="introduction" aria-labelledby="page-title">
-      <span class="eyebrow" data-tr="TEKNOLOJİ PORTALI" data-en="TECHNOLOGY PORTAL">TEKNOLOJİ PORTALI</span>
-      <h1 id="page-title" data-tr="Teknoloji Gündemi" data-en="Technology Briefing">Teknoloji Gündemi</h1>
-      <p data-tr="Yapay zekâdan altyapıya, teknolojinin öne çıkan başlıkları." data-en="From AI to infrastructure, the stories shaping technology.">Yapay zekâdan altyapıya, teknolojinin öne çıkan başlıkları.</p>
+    <div class="experience-opening">
+    <section class="experience-hero" aria-labelledby="page-title">
+      <div class="hero-scene" aria-hidden="true">
+        <picture><source media="(max-width: 760px)" srcset="/portal/command-processor-small.webp"><img src="/portal/command-processor.webp" width="1440" height="760" alt="" fetchpriority="high"></picture>
+      </div>
+      <div class="hero-editorial">
+        <span class="eyebrow" data-tr="TEKNOLOJİ • GÜVENLİK • YAPAY ZEKÂ" data-en="TECHNOLOGY • SECURITY • AI">TEKNOLOJİ • GÜVENLİK • YAPAY ZEKÂ</span>
+        <h1 id="page-title"><span data-tr="Teknolojinin" data-en="The pulse">Teknolojinin</span><span data-tr="nabzı" data-en="of technology">nabzı</span> <em data-tr="burada." data-en="starts here.">burada.</em></h1>
+        <p data-tr="Yapay zekâ, altyapı ve siber güvenlik." data-en="AI, infrastructure and cybersecurity.">Yapay zekâ, altyapı ve siber güvenlik.</p>
+        <div class="hero-actions"><a href="#headlines"><span data-tr="Haberleri oku" data-en="Read the news">Haberleri oku</span> <span aria-hidden="true">↓</span></a><a href="/radar/">Radar <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <!-- snapshot-metrics -->
     </section>
-    <section class="lead" aria-label="Öne çıkan haberler"><!-- featured --><!-- brief --></section>
+    </div>
+    <section class="experience-front" id="headlines" aria-labelledby="headlines-title">
+      <div class="command-section-title"><h2 class="mag-section" id="headlines-title" data-tr="Son gelişmeler" data-en="Latest developments">Son gelişmeler</h2><a href="/news/" data-tr="Tüm haberler ↗" data-en="All stories ↗">Tüm haberler ↗</a></div>
+      <div class="experience-stories"><!-- featured --><!-- selections --></div>
+    </section>
+    <!-- shortcuts -->
     <!-- radar-strip -->
     <section id="latest" class="news-section" aria-labelledby="latest-title">
       <div class="section-heading"><div><span class="eyebrow" data-tr="HABER AKIŞI" data-en="NEWS FEED">HABER AKIŞI</span><h2 id="latest-title" data-tr="Son Haberler" data-en="Latest Stories">Son Haberler</h2></div><a class="radar-jump" href="/radar/#status" data-tr="Sistem durumu" data-en="System status">Sistem durumu</a></div>
@@ -60,6 +75,7 @@
       <div class="news-grid"><!-- cards --></div>
     </section>
     <!-- video-strip -->
+    <!-- projects -->
     <!-- tools-strip -->
     <!-- security-strip -->
     </main>

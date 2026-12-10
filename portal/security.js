@@ -15,6 +15,19 @@ const range=document.querySelector('[data-intel-range]');
 range?.addEventListener('change',()=>{
   document.querySelectorAll('[data-intel-period]').forEach(period=>{period.hidden=period.dataset.intelPeriod!==range.value;});
 });
+for(const period of document.querySelectorAll('[data-intel-period]')) {
+  const select=period.querySelector('[data-chart-date]');
+  const update=()=>{
+    for(const value of period.querySelectorAll('[data-day-value]'))value.hidden=value.dataset.dayValue!==select.value;
+    for(const bar of period.querySelectorAll('[data-chart-day]'))bar.toggleAttribute('data-selected',bar.dataset.chartDay===select.value);
+  };
+  select.addEventListener('change',update);
+  period.addEventListener('click',event=>{
+    const day=event.target.closest('[data-chart-day]')?.dataset.chartDay;
+    if(day){select.value=day;update();}
+  });
+  update();
+}
 const explorer = document.querySelector('[data-intel-explorer]');
 
 function node(tag,value,className) {
@@ -54,8 +67,16 @@ async function initialize() {
   for(const key of [...choices].sort((a,b)=>vendorName(a).localeCompare(vendorName(b)))) {
     const option=node('option',vendorName(key));option.value=key;el('vendor').append(option);
   }
-  const initialVendor=new URLSearchParams(location.search).get('vendor');
+  const parameters=new URLSearchParams(location.search);
+  const initialVendor=parameters.get('vendor');
   if(choices.has(initialVendor)) el('vendor').value=initialVendor;
+  const day=parameters.get('day');
+  if(/^\d{4}-\d{2}-\d{2}$/.test(day??'')) {
+    el('since').value=day;
+    el('until').value=day;
+  }
+  const severity=parameters.get('severity');
+  if([...el('severity').options].some(option=>option.value===severity)) el('severity').value=severity;
   let page=0;
   const filterString=key=>el(key)?.value??'';
   const filters=['query','vendor','product','severity','kev','since','until','cvss-min','cvss-max','epss-min','epss-max'];

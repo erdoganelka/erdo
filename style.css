@@ -14,6 +14,13 @@
   --radius: 14px;
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg:#030c13; --bg2:#081923; --border:#1a3b46;
+  --blue:#66e9e8; --blue-dark:#35dedb; --text:#edf7fa; --mid:#b5cbd6; --dim:#9fbbca;
+}
+:root[data-theme="dark"] :is(.lang-btn.active,.btn-main) {color:#030c13}
+.nav-right [data-legacy-theme] {min-width:36px;min-height:34px;margin-inline-end:5px}
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.6; overflow-x: hidden; }

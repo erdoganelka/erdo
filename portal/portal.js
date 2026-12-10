@@ -12,16 +12,6 @@ const filters = Array.from(document.querySelectorAll('.filters button'));
 const cards = Array.from(document.querySelectorAll('.news-card'));
 const newsSort = document.querySelector('#news-sort');
 const localized = document.querySelectorAll('[data-tr][data-en]');
-const preferredTheme = matchMedia('(prefers-color-scheme: light)');
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const headlineTrack = document.querySelector('.headline-track');
-const headlines = headlineTrack.closest('.headlines');
-const slides = Array.from(headlineTrack.children);
-const headlineControls = document.querySelector('.headline-controls');
-const headlineIndex = document.querySelector('.headline-index');
-const headlineButtons = Array.from(headlineControls.querySelectorAll('[data-direction]'));
-const headlinePlay = headlineControls.querySelector('.headline-play');
-
 function preference(key, value) {
   try {
     if (value === undefined) return localStorage.getItem(key);
@@ -33,19 +23,13 @@ function preference(key, value) {
 
 let language = preference('portal-language') === 'en' ? 'en' : 'tr';
 let category = 'all';
-let activeHeadline = 0;
-let manuallyPaused = false;
-let hovering = false;
-let autoTimer;
-let programmaticTarget = null;
-
 function translate(tr, en) {
   return language === 'en' ? en : tr;
 }
 
 function filterCards() {
   filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === category)));
-  cards.forEach(card => { card.hidden = category !== 'all' && category !== card.dataset.category; });
+  cards.forEach(card => { card.hidden = category === 'all' ? card.hasAttribute('data-surfaced') : category !== card.dataset.category; });
   const count = cards.filter(card => !card.hidden).length;
   document.querySelector('#no-results').hidden = count !== 0;
   document.querySelector('#result-count').textContent = translate(count + ' sonuç', count + ' results');
@@ -60,84 +44,6 @@ function sortCards() {
   document.querySelector('.news-grid').append(...ordered);
 }
 
-function updateHeadline(index) {
-  activeHeadline = index;
-  slides.forEach((slide, position) => {
-    slide.inert = position !== index;
-    slide.toggleAttribute('data-active', position === index);
-  });
-  headlineIndex.textContent = (index + 1) + ' / ' + slides.length;
-  headlineButtons[0].setAttribute('aria-disabled', String(index === 0));
-  headlineButtons[1].setAttribute('aria-disabled', String(index === slides.length - 1));
-}
-
-function moveHeadline(index) {
-  const target = Math.min(slides.length - 1, Math.max(0, index));
-  programmaticTarget = target;
-  headlineTrack.scrollTo({ left: target * headlineTrack.clientWidth, behavior: reducedMotion.matches ? "instant" : "smooth" });
-  updateHeadline(target);
-}
-
-function scheduleHeadline() {
-  clearTimeout(autoTimer);
-  headlinePlay.disabled = reducedMotion.matches;
-  headlinePlay.textContent = reducedMotion.matches
-    ? translate('Azaltılmış hareket', 'Reduced motion')
-    : (manuallyPaused ? translate('Sürdür', 'Resume') : translate('Duraklat', 'Pause'));
-  const running = slides.length > 1 && !manuallyPaused && !hovering &&
-    !headlines.contains(document.activeElement) && !document.hidden && !reducedMotion.matches;
-  headlineIndex.setAttribute('aria-live', running ? 'off' : 'polite');
-  if (running) autoTimer = setTimeout(() => {
-    moveHeadline((activeHeadline + 1) % slides.length);
-    scheduleHeadline();
-  }, 8000);
-}
-
-function pauseHeadline() {
-  manuallyPaused = true;
-  scheduleHeadline();
-}
-
-headlineControls.hidden = slides.length < 2;
-updateHeadline(0);
-headlineButtons.forEach(button => button.addEventListener('click', () => {
-  pauseHeadline();
-  moveHeadline(activeHeadline + Number(button.dataset.direction));
-}));
-headlinePlay.addEventListener('click', () => {
-  manuallyPaused = !manuallyPaused;
-  scheduleHeadline();
-});
-headlines.addEventListener('pointerenter', event => {
-  if (event.pointerType === 'mouse') { hovering = true; scheduleHeadline(); }
-});
-headlines.addEventListener('pointerleave', event => {
-  if (event.pointerType === 'mouse') { hovering = false; scheduleHeadline(); }
-});
-headlines.addEventListener('focusin', scheduleHeadline);
-headlines.addEventListener('focusout', () => queueMicrotask(scheduleHeadline));
-document.addEventListener('visibilitychange', scheduleHeadline);
-reducedMotion.addEventListener('change', scheduleHeadline);
-headlineTrack.addEventListener('pointerdown', () => { programmaticTarget = null; pauseHeadline(); });
-headlineTrack.addEventListener('wheel', event => {
-  if (event.deltaX || event.shiftKey) pauseHeadline();
-}, { passive: true });
-headlineTrack.addEventListener('keydown', event => {
-  if (event.target !== headlineTrack) return;
-  const targets = { ArrowLeft: activeHeadline - 1, ArrowRight: activeHeadline + 1, Home: 0, End: slides.length - 1 };
-  if (!Object.hasOwn(targets, event.key)) return;
-  event.preventDefault();
-  pauseHeadline();
-  moveHeadline(targets[event.key]);
-});
-headlineTrack.addEventListener('scroll', () => {
-  const index = Math.min(slides.length - 1, Math.max(0, Math.round(headlineTrack.scrollLeft / headlineTrack.clientWidth)));
-  if (programmaticTarget !== null) {
-    if (index === programmaticTarget) programmaticTarget = null;
-    return;
-  }
-  if (index !== activeHeadline) updateHeadline(index);
-}, { passive: true });
 newsSort.addEventListener('change', sortCards);
 
 function setTheme(theme) {
@@ -164,17 +70,12 @@ function setLanguage(value) {
   const labels = [
     ['.site-nav', 'Ana menü', 'Main navigation'],
     ['.bulletin', 'Son dakika', 'Breaking news'],
-    ['.headline-track', 'Manşetler', 'Headlines'],
-    ['.headline-controls button:first-child', 'Önceki manşet', 'Previous headline'],
-    ['.headline-controls [data-direction="1"]', 'Sonraki manşet', 'Next headline'],
-    ['.lead', 'Öne çıkan haberler', 'Featured stories'],
     ['.filters', 'Kategoriler', 'Categories'],
     ['.footer-inner nav', 'Alt menü', 'Footer navigation']
   ];
   labels.forEach(([selector, tr, en]) => document.querySelector(selector).setAttribute('aria-label', translate(tr, en)));
   document.querySelectorAll("[data-alt-tr]").forEach(image => { image.alt = image.dataset[value === "en" ? "altEn" : "altTr"]; });
   filterCards();
-  scheduleHeadline();
 }
 
 function normalize(value) {
@@ -216,14 +117,11 @@ themeButton.addEventListener('click', () => {
   setTheme(next);
   preference('portal-theme', next);
 });
-preferredTheme.addEventListener('change', () => {
-  if (!preference('portal-theme')) setTheme(preferredTheme.matches ? 'light' : 'dark');
-});
 languageButton.addEventListener('click', () => {
   setLanguage(translate('en', 'tr'));
   preference('portal-language', language);
 });
-setTheme(preference('portal-theme') || (preferredTheme.matches ? 'light' : 'dark'));
+setTheme(doc.dataset.theme === 'light' ? 'light' : 'dark');
 setLanguage(language);
 
 function expireStatus() {

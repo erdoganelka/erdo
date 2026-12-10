@@ -1,5 +1,11 @@
 # Teknoloji Portalı Yol Haritası
 
+06.1B · HUMAN_APPROVED_FOR_RELEASE. Onaylı dört sayfa ve portal geneli varsayılan koyu tema. Kalan görsel iyileştirmeler, Radar tazeliği, NVD birikimi ve saha ölçümleri Project Tracker’da ertelenmiş durumdadır. 06.1A karşılaştırma için korunuyor. 04.2 ve 05.4 erteli, editoryal ve güvenlik doğrulama işleri sürüyor. 06.1C başlamadı.
+
+06.1A · CREATIVE_REVISION_LOCAL / OWNER_REVIEW_PENDING. 06.1 karşılaştırma için korunuyor. A+B yönü, mevcut marka, varsayılan açık tema ve koyu tema desteği devam ediyor. Tasarım incelemesi, açık otomasyon ve veri doğrulamalarını kapatmaz.
+
+06.1 · LOCAL_PROTOTYPE / OWNER_REVIEW_PENDING. A+B hibrit, lacivert ve neon cyan, varsayılan açık ve desteklenen koyu tema. İlk inceleme ana sayfa, Security Intelligence özeti, Radar ve haber detayını kapsar. Geri kalan rotalara yaygınlaştırma sahip değerlendirmesine bağlı. 04.2 ve 05.4 erteli.
+
 05.3F, 05.3E güvenlik iyileştirmelerinin kontrollü yayını ve mevcut Cloudflare Scheduler’a bir güvenlik Cron kaydı eklenmesini kapsar. Doğal güvenlik çalışması kanıt bekler. Tazelik kartlarının görsel birleştirilmesi 06.1 kapsamındadır.
 
 05.3E yerel release adayı hazır. Üretim onayı, doğal Cloudflare güvenlik dispatch’i, NVD backlog’un kapanması, gerçek eşzamanlı push toparlanması ve sağlayıcı hatasında üretim fallback’i açık. 75% statik dosya kapasite inceleme eşiği korunuyor. 06.1 sıradaki büyük uygulama görevi. Future Tech Magazine + Intelligence Hub, A+B hibrit, lacivert ve neon cyan, varsayılan açık tema, koyu tema desteği. 04.2 ve 05.4 erteli.
