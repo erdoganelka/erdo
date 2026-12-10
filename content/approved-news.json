@@ -1094,10 +1094,63 @@
           "approvedLocal": true
         }
       ]
+    },
+    {
+      "id": "64814cb5a3c8dc7e",
+      "slug": "source-64814cb5a3c8dc7e",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "guides",
+      "sourceName": "AWS Architecture Blog",
+      "sourceUrl": "https://aws.amazon.com/blogs/architecture/the-istanbul-bridge-pattern-aws-local-zones-as-a-pii-firewall-for-generative-ai",
+      "sourceHeadline": "The Istanbul Bridge Pattern: AWS Local Zones as a PII firewall for generative AI",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-07T15:55:42.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "AWS Local Zones, Türkiye’de Yapay Zeka için PII Güvenlik Duvarı Oluşturuyor",
+        "en": "AWS Local Zones Create a PII Firewall for Generative AI in Turkey"
+      },
+      "summary": {
+        "tr": "AWS Local Zones, Türkiye’deki yapay zeka uygulamalarında kişisel veriyi yerel olarak temizleyerek Frankfurt’daki Amazon Bedrock’a gönderiyor, böylece yerel veri saklama kurallarına uyum sağlanıyor.",
+        "en": "AWS Local Zones in Turkey act as a PII firewall for generative AI, sanitizing data locally before sending it to Amazon Bedrock in Frankfurt, ensuring compliance with domestic data‑retention rules."
+      },
+      "body": {
+        "tr": [
+          "Türkiye’de düzenlenmiş sektörler kişisel veriyi ülke içinde tutmak zorunda, ancak gelişmiş yapay zeka modelleri yalnızca uzak bölgelerde bulunuyor. Bu çelişkiyi çözmek için AWS, İstanbul Köprü Modeli’ni tanıttı ve bir Local Zone’u PII güvenlik duvarı olarak kullandı. Sistem, hassas veriyi yerinde tanımlayıp tokenleştiriyor ve yalnızca temizlenmiş veriyi AWS PrivateLink üzerinden Frankfurt’daki Amazon Bedrock’a gönderiyor.",
+          "Local Zone, özel bir PII güvenlik duvarı olarak çalışır. Gelen veri akışlarını tarar, kişisel tanımlayıcı bilgileri izole eder ve bunları tokenlerle değiştirir. Temizlenmiş veri, Amazon Bedrock’a özel bir ağ bağlantısı üzerinden yönlendirilir, böylece ham PII’nin Türkiye sınırlarını aşması engellenir.",
+          "Bu yöntem, Türk şirketlerinin veri koruma düzenlemelerine aykırı kalmadan güçlü yapay zeka modellerinden yararlanmasını sağlar. Çözüm, AWS Local Zone’larının bulunduğu bölgelere sınırlıdır ve yalnızca Frankfurt’da barındırılan modeller bu boru hattı üzerinden erişilebilir."
+        ],
+        "en": [
+          "In Turkey, regulated sectors must keep personal data within the country, but advanced AI models are only available in distant regions. To reconcile this, AWS introduced the Istanbul Bridge Pattern, deploying a Local Zone that acts as a PII firewall. The system identifies and tokenizes sensitive information on‑premises, then forwards only sanitized payloads to Amazon Bedrock in Frankfurt via AWS PrivateLink.",
+          "The Local Zone functions as a dedicated PII firewall. It scans incoming data streams, isolates personally identifiable information, and replaces it with tokens. The sanitized data is then routed through a private network link to Amazon Bedrock, ensuring that no raw PII ever leaves Turkey’s borders.",
+          "This approach allows Turkish companies to leverage powerful generative AI without breaching data‑protection regulations. The solution is limited to regions where AWS Local Zones exist, and only models hosted in Frankfurt can be accessed through this pipeline."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-64814cb5a3c8dc7e-0.svg",
+          "mediaType": "editorial-illustration",
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/news/source-64814cb5a3c8dc7e/",
+          "license": "First-party editorial illustration",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Birbirine bağlı düğümler: AWS Local Zones, Türkiye’de Yapay Zeka için PII Güvenlik Duvarı Oluşturuyor",
+            "en": "Interconnected nodes: AWS Local Zones Create a PII Firewall for Generative AI in Turkey"
+          },
+          "approvedLocal": true
+        }
+      ]
     }
   ],
   "editorialFreshness": {
-    "sourceCheckAt": "2026-12-10T00:18:17.189Z",
-    "publishedAt": "2026-12-10T00:18:36.108Z"
+    "sourceCheckAt": "2026-12-10T06:18:14.344Z",
+    "publishedAt": "2026-12-10T06:18:27.523Z"
   }
 }
