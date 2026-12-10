@@ -28,6 +28,8 @@
 .intel-range{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:.82rem}.intel-range select{color:var(--text);background:var(--bg);border:1px solid var(--line);padding:4px;border-radius:5px}
 .intel-bars li{display:grid;grid-template-columns:minmax(0,1fr) minmax(38px,1.1fr) 5ch;gap:7px;align-items:center;font-size:.75rem}
 .intel-bars strong{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+.intel-bars-trend li{grid-template-columns:max-content minmax(0,1fr) minmax(0,8rem)}
+.intel-bars-trend strong{white-space:normal;overflow-wrap:anywhere}
 .intel-bars meter{width:100%;height:10px;accent-color:var(--accent-ink);border:0}
 .intel-bars meter::-webkit-meter-bar{border:0;background:var(--surface2)}
 .intel-bars meter::-webkit-meter-optimum-value{background:#5f94bb}

@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { attribution, defensiveUrl, validId } from './security-data.mjs';
+import { securityFreshness, securitySeries } from './security-coverage.mjs';
 import { probabilityLabel } from '../portal/security-format.mjs';
 import { advisoryRoute, advisoryViews, loadAdvisories, patchRoute } from './render-advisories.mjs';
 import { renderWatchlist, watchlistRoute, watchlistTitle } from './render-watchlist.mjs';
@@ -64,10 +65,14 @@ function chart(entries, tone='blue') {
   const max=Math.max(...entries.map(([,count])=>count));
   return '<ul class="intel-bars">'+entries.map(([label,count,key])=>'<li class="'+(key?'sev-'+key.toLowerCase():'')+'"><span>'+label+'</span><meter class="'+tone+'" min="0" max="'+max+'" value="'+count+'" aria-hidden="true"></meter><strong>'+count+'</strong></li>').join('')+'</ul>';
 }
-function trend(records, key, end, days) {
-  const counts = new Map(countBy(records,r=>[key(r)].filter(Boolean)));
-  const bins = Array.from({length:days},(_,index)=>new Date(Date.parse(end)-(days-1-index)*864e5).toISOString().slice(0,10));
-  return chart(bins.map(day=>[day.slice(5),counts.get(day)??0]));
+function trend(series) {
+  const max=Math.max(1,...series.map(row=>row.count??0));
+  const total=series.reduce((sum,row)=>sum+(row.count??0),0);
+  return '<p class="intel-muted">'+series[0].date+' – '+series.at(-1).date+' UTC · '+total+' '+bi('kayıt','records')+'</p>'+
+    '<ul class="intel-bars intel-bars-trend">'+series.map(({date,count,complete})=>'<li><span>'+date.slice(5)+'</span>'+
+      (count===null?'<span></span><strong>'+bi('Veri yok','No coverage')+'</strong>':
+        '<meter class="blue" min="0" max="'+max+'" value="'+count+'" aria-hidden="true"></meter><strong>'+count+
+        (complete?'':' '+bi('(kısmi)','(partial)'))+'</strong>')+'</li>').join('')+'</ul>';
 }
 function scatter(records) {
   const points=records.filter(r=>r.cvss&&r.epss);
@@ -79,19 +84,22 @@ const controls = '<script type="module" src="/portal/security.js"></script>';
 function dashboard(snapshot) {
   const {records,coverage,sources: status}=snapshot;
   const recent=records.filter(r=>r.published>=coverage.start&&r.published<=coverage.end);
-  const weekStart=new Date(Date.parse(coverage.end)-6*864e5).toISOString().slice(0,10);
-  const recentKev=records.filter(r=>r.kev?.added>=weekStart&&r.kev.added<=coverage.end);
+  const freshness=securityFreshness(snapshot);
+  const cveSeries=securitySeries(records,r=>r.published,freshness.successful??snapshot.updated,7,coverage.start+'T23:59:59Z',status.nvdCursor??coverage.end);
+  const kevSeries=days=>securitySeries(records,r=>r.kev?.added,status.kevChecked??status.kev,days,'1970-01-01',status.kevChecked??status.kev);
   const scored=records.filter(r=>r.epss?.probability>=.1);
   const counts=countBy(records,vendors);
   const products=countBy(records,r=>[...new Set([...attribution(r).products.map(p=>p.product),...(r.kev?[r.kev.product]:[])].filter(Boolean))]);
   const rankings = [
-    [recent.length,'Yayın penceresindeki CVE','CVEs in publication window'],
+    [cveSeries.reduce((sum,row)=>sum+(row.count??0),0),'Son 7 UTC günü · anlık görüntü CVE','Last 7 UTC days · snapshot CVEs'],
     [records.filter(r=>r.cvss?.severity==='CRITICAL').length,'Kritik · yerel veri','Critical · snapshot'],
     [records.filter(r=>r.cvss?.severity==='HIGH').length,'Yüksek · yerel veri','High · snapshot'],
-    [recentKev.length,'KEV · son 7 UTC günü','KEV · last 7 UTC days'],
+    [kevSeries(7).reduce((sum,row)=>sum+(row.count??0),0),'KEV · son 7 UTC günü','KEV · last 7 UTC days'],
     [scored.length+'/'+coverage.epss,'EPSS ≥ %10 · puanlı','EPSS ≥ 10% · scored']
   ];
   const missing=records.filter(r=>!r.cvss?.severity).length;
+  const missingVendor=records.filter(r=>!attribution(r).primary).length;
+  const missingProduct=records.filter(r=>!r.kev?.product&&!attribution(r).products.length).length;
   const coverageText=coverage.nvdMode==='incremental'
     ? bi('Anlık görüntü geçmiş CVE kayıtlarını korur. Artımlı NVD verisinin doğrulanmış UTC sınırı: '+(status.nvdCursor??'—')+'. Son tamamlanan penceredeki ham kayıt: '+(coverage.nvdDeltaRaw??'—')+'.',
       'The snapshot retains historical CVEs. Verified NVD incremental data through '+(status.nvdCursor??'—')+' UTC. Raw records in the latest completed window: '+(coverage.nvdDeltaRaw??'—')+'.')
@@ -102,20 +110,34 @@ function dashboard(snapshot) {
     : bi('EPSS, '+coverage.epssRequested+' sorgudan '+coverage.epss+' puan sağladı ('+records.length+' toplam CVE). Eksik puan düşük olasılık anlamına gelmez.','EPSS returned '+coverage.epss+' scores from '+coverage.epssRequested+' queried IDs ('+records.length+' total CVEs). Missing scores do not indicate low probability.');
   const priority=records.filter(r=>r.kev&&(r.cvss?.severity==='CRITICAL'||r.epss?.probability>=.1))
     .sort((a,b)=>Number(b.cvss?.severity==='CRITICAL')-Number(a.cvss?.severity==='CRITICAL')||(b.epss?.probability??-1)-(a.epss?.probability??-1)||b.kev.added.localeCompare(a.kev.added)||a.id.localeCompare(b.id)).slice(0,5);
-  const clock=value=>'<time datetime="'+escape(value)+'" title="'+escape(value)+'">'+escape(value.slice(0,10)+(value.length>10?' · '+value.slice(11,16)+' UTC':''))+'</time>';
+  const clock=value=>value?'<time datetime="'+escape(value)+'" title="'+escape(value)+'">'+escape(value.slice(0,10)+(value.length>10?' · '+value.slice(11,16)+' UTC':''))+'</time>':unknown();
+  const freshCard=(tr,en,value)=>'<div><strong>'+bi(tr,en)+'</strong>'+clock(value)+'</div>';
   return '<section class="intel-hero"><div><p class="intel-kicker">'+bi('ZAFİYET İSTİHBARATI','VULNERABILITY INTELLIGENCE')+'</p><h1>'+bi('Siber Güvenlik Merkezi','Cyber Security Center')+'</h1><p>'+bi('Yayımlanan açıkları, bilinen istismarları ve istismar olasılığını tek görünümde inceleyin.','Review newly published vulnerabilities, known exploitation and exploitation probability in one place.')+'</p><div class="intel-hero-links"><a class="action-link" href="/security/cve/">'+bi('CVE keşfine başla','Explore CVEs')+' →</a><a href="/security/kev/">'+bi('KEV kataloğu','KEV catalog')+'</a></div></div><img src="/portal/security-intel.svg" alt="" width="430" height="240"></section>'+
     '<section class="intel-metrics">'+rankings.map(([n,tr,en],i)=>'<div class="'+(['','sev-critical','sev-high'][i]??'')+'"><strong>'+n+'</strong><span>'+bi(tr,en)+'</span></div>').join('')+'</section>'+
-    '<section class="intel-fresh" data-intel-updated="'+escape(snapshot.updated)+'">'+
+    '<section class="intel-fresh" data-intel-updated="'+escape(snapshot.updated)+'" data-intel-watermark="'+escape(freshness.watermark)+'">'+
       (snapshot.lastFailure?'<p class="intel-notice">'+bi('Son toplama başarısız. Geçerli önceki veri korunuyor.','Latest collection failed. Previous valid data is retained.')+' '+escape(snapshot.lastFailure.sources.join(', '))+'</p>':'')+
-      '<p class="intel-notice" data-intel-stale hidden>'+bi('Veri anlık görüntüsü 48 saatten eski.','The snapshot is more than 48 hours old.')+'</p>'+
-      '<div><strong>'+bi('Son başarılı toplama','Last successful collection')+'</strong>'+clock(snapshot.updated)+'</div>'+
-      '<div><strong>NVD</strong>'+clock(status.nvd)+'</div><div><strong>CISA KEV</strong>'+clock(status.kev)+'</div><div><strong>FIRST EPSS</strong>'+clock(status.epss)+'</div></section>'+
-    '<details class="intel-panel intel-coverage"><summary>'+bi('Veri kapsamı','Data coverage')+' · '+records.length+' '+bi('benzersiz CVE','unique CVEs')+'</summary><p>'+coverageText+'</p><p>'+bi('Tam KEV kataloğu '+coverage.kev+' kayıt içeriyor. İlk toplamada bunların '+(coverage.nvdKev??0)+' tanesi NVD ile ayrıca zenginleştirildi. Ciddiyeti bilinmeyen '+missing+'/'+records.length+' kayıt var.','The full KEV catalog has '+coverage.kev+' entries. '+(coverage.nvdKev??0)+' received separate NVD enrichment in the initial collection. Severity is unknown for '+missing+'/'+records.length+' records.')+'</p><p>'+epssText+'</p></details>'+
+      '<p class="intel-notice" data-intel-stale hidden>'+bi('Veri anlık görüntüsü en az 48 saatlik.','The snapshot is at least 48 hours old.')+'</p>'+
+      '<p class="intel-notice" data-intel-backlog-warning hidden>'+bi('NVD işleme sınırı en az 48 saat geride.','The NVD processing watermark is at least 48 hours behind.')+'</p>'+
+      freshCard('Anlık görüntü oluşturma','Snapshot created',snapshot.updated)+
+      freshCard('Son başarılı kaynak kontrolü','Last successful source check',freshness.successful)+
+      freshCard('Son kaydedilmiş toplama denemesi','Last recorded collection attempt',freshness.attempted)+
+      freshCard('NVD işlenen son UTC sınırı','NVD processed through UTC',freshness.watermark)+
+      '<div><strong>'+bi('NVD bekleyen aralık','NVD backlog')+'</strong><span data-intel-backlog>'+unknown()+'</span></div>'+
+      freshCard('NVD başarılı kontrol','NVD successful check',freshness.sourceTimes[0])+
+      freshCard('CISA KEV başarılı kontrol','CISA KEV successful check',freshness.sourceTimes[1])+
+      freshCard('CISA KEV katalog yayını','CISA KEV catalog release',status.kev)+
+      freshCard('FIRST EPSS puan tarihi','FIRST EPSS score date',status.epss)+
+      (status.epssChecked?freshCard('FIRST EPSS başarılı kontrol','FIRST EPSS successful check',status.epssChecked):
+        '<div><strong>'+bi('FIRST EPSS başarılı kontrol','FIRST EPSS successful check')+'</strong>'+
+        bi('Önceki snapshot kontrol saatini kaydetmedi.','The earlier snapshot did not record a check time.')+'</div>')+'</section>'+
+    '<details class="intel-panel intel-coverage"><summary>'+bi('Veri kapsamı','Data coverage')+' · '+records.length+' '+bi('benzersiz CVE','unique CVEs')+'</summary><p>'+coverageText+'</p><p>'+bi('Tam KEV kataloğu '+coverage.kev+' kayıt içeriyor. İlk toplamada bunların '+(coverage.nvdKev??0)+' tanesi NVD ile ayrıca zenginleştirildi. Ciddiyeti bilinmeyen '+missing+'/'+records.length+' kayıt var.','The full KEV catalog has '+coverage.kev+' entries. '+(coverage.nvdKev??0)+' received separate NVD enrichment in the initial collection. Severity is unknown for '+missing+'/'+records.length+' records.')+'</p><p>'+epssText+'</p><p>'+
+      bi('Eksik üretici: '+missingVendor+' · Eksik ürün: '+missingProduct+' · Eksik EPSS: '+(records.length-coverage.epss),
+        'Missing primary vendor: '+missingVendor+' · Missing product: '+missingProduct+' · Missing EPSS: '+(records.length-coverage.epss))+'</p></details>'+
     panel(['İnceleme önceliği','Review priority'],'<p class="intel-muted">'+bi('Yerel veri içinde KEV kaydı ve kritik CVSS veya en az %10 EPSS. Önce kritik, ardından EPSS ve KEV eklenme tarihi.','Within this snapshot: KEV-listed with either critical severity or EPSS ≥ 10%. Sorted by critical severity, then EPSS and date added.')+'</p><ul class="intel-priority">'+priority.map(r=>'<li><a href="'+detailUrl(r.id)+'">'+r.id+'</a><span class="intel-priority-vendor">'+visual(attribution(r).primary)+escape(r.kev.vendor)+'</span>'+severity(r)+'<span>EPSS '+(r.epss?pct(r.epss.probability):unavailable())+'</span></li>').join('')+'</ul>')+
     '<div class="intel-charts">'+
-     panel(['CVE yayınları · UTC','CVE publications · UTC'],trend(recent,r=>r.published,coverage.end,1+Math.round((Date.parse(coverage.end)-Date.parse(coverage.start))/864e5)))+
+     panel(['CVE yayınları · UTC','CVE publications · UTC'],trend(cveSeries))+
      panel(['Ciddiyet dağılımı','Severity distribution'],chart(countBy(records,r=>[r.cvss?.severity??'UNKNOWN']).map(([key,n])=>[key==='UNKNOWN'?unknown():bi(...severityNames[key]),n,key]),'severity'))+
-     panel(['KEV eklenme tarihi','KEV date added'],'<label class="intel-range">'+bi('Dönem','Range')+' <select data-intel-range><option value="7" data-tr="7 gün" data-en="7 days">7 gün</option><option value="30" data-tr="30 gün" data-en="30 days">30 gün</option></select></label>'+[7,30].map(days=>'<div data-intel-period="'+days+'"'+(days===7?'':' hidden')+'>'+trend(records,r=>r.kev?.added,coverage.end,days)+'</div>').join(''))+
+     panel(['KEV eklenme tarihi · UTC','KEV date added · UTC'],'<label class="intel-range">'+bi('Dönem','Range')+' <select data-intel-range><option value="7" data-tr="7 gün" data-en="7 days">7 gün</option><option value="30" data-tr="30 gün" data-en="30 days">30 days</option></select></label>'+[7,30].map(days=>'<div data-intel-period="'+days+'"'+(days===7?'':' hidden')+'>'+trend(kevSeries(days))+'</div>').join(''))+
      panel(['Üretici dağılımı','Vendor distribution'],chart(counts.slice(0,7).map(([k,n])=>[escape(tracked.find(x=>x[0]===k)?.[1]??fmt(k)),n])))+
      panel(['CVSS ve EPSS','CVSS versus EPSS'],scatter(records))+
      panel(['Ürün dağılımı','Product distribution'],chart(products.slice(0,7).map(([k,n])=>[escape(fmt(k)),n])))+'</div>'+

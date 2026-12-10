@@ -1,5 +1,9 @@
 # Teknoloji Portalı Yol Haritası
 
+05.3F, 05.3E güvenlik iyileştirmelerinin kontrollü yayını ve mevcut Cloudflare Scheduler’a bir güvenlik Cron kaydı eklenmesini kapsar. Doğal güvenlik çalışması kanıt bekler. Tazelik kartlarının görsel birleştirilmesi 06.1 kapsamındadır.
+
+05.3E yerel release adayı hazır. Üretim onayı, doğal Cloudflare güvenlik dispatch’i, NVD backlog’un kapanması, gerçek eşzamanlı push toparlanması ve sağlayıcı hatasında üretim fallback’i açık. 75% statik dosya kapasite inceleme eşiği korunuyor. 06.1 sıradaki büyük uygulama görevi. Future Tech Magazine + Intelligence Hub, A+B hibrit, lacivert ve neon cyan, varsayılan açık tema, koyu tema desteği. 04.2 ve 05.4 erteli.
+
 | Faz | Durum | Kapsam |
 | --- | --- | --- |
 | 04.1 | HUMAN_APPROVED / PRODUCTION | Teknoloji Araçları Merkezi |

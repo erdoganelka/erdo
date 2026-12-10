@@ -1,9 +1,16 @@
-import { probabilityLabel } from './security-format.mjs';
+import { freshnessAge, probabilityLabel } from './security-format.mjs';
 import { vendorArt } from './security-brands.mjs';
 
 const el = id => document.getElementById('intel-'+id);
 const source = document.querySelector('[data-intel-updated]');
-if (source && Date.now()-Date.parse(source.dataset.intelUpdated)>48*3600e3) source.querySelector('[data-intel-stale]').hidden=false;
+if (source) {
+  source.querySelector('[data-intel-stale]').hidden = !freshnessAge(source.dataset.intelUpdated)?.stale;
+  const backlog = freshnessAge(source.dataset.intelWatermark);
+  if (backlog) {
+    source.querySelector('[data-intel-backlog]').textContent = backlog.hours + ' h';
+    source.querySelector('[data-intel-backlog-warning]').hidden = !backlog.stale;
+  }
+}
 const range=document.querySelector('[data-intel-range]');
 range?.addEventListener('change',()=>{
   document.querySelectorAll('[data-intel-period]').forEach(period=>{period.hidden=period.dataset.intelPeriod!==range.value;});

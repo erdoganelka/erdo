@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { attribution, validId } from './security-data.mjs';
 import { enrichFromAdvisories, mergeSecurityDelta } from './security-refresh.mjs';
-import { day, downloader, epssScores, epssUrl, json, kevCatalog, kevUrl, nvdUrl, nvdWindow, sixHours } from './security-sources.mjs';
+import { catchUpNvd, day, downloader, epssScores, epssUrl, json, kevCatalog, kevUrl, nvdUrl, sixHours } from './security-sources.mjs';
 
 const run=promisify(execFile);
 const root=fileURLToPath(new URL('..',import.meta.url));
@@ -65,26 +65,25 @@ const due=(stamp,interval)=>!(now-Date.parse(stamp)<interval);
 const cursor=Date.parse(checkpoints.nvdCursor??checkpoints.nvd);
 if(!Number.isFinite(cursor)||cursor>now.getTime()) throw Error('Invalid NVD checkpoint');
 if(due(checkpoints.nvdChecked,sixHours)){
-  const nvd=await attempted('nvd',async()=>{
-    let through=Math.min(now.getTime(),cursor+2*sixHours);
-    let records=await nvdWindow(get,cursor,through);
-    if(!records){
-      through=Math.min(through,cursor+sixHours/2);
-      records=await nvdWindow(get,cursor,through);
-    }
-    if(!records) throw Error('NVD window exceeds bounded page budget');
-    return {through,records};
+  checkpoints.nvdAttempted=checkedAt;
+  const nvdGet=(...args)=>{
+    if(Date.now()-now.getTime()>150_000) throw Error('NVD catch-up time budget exhausted');
+    return get(...args);
+  };
+  const target=now.getTime()-10*60_000;
+  const nvd=await catchUpNvd(nvdGet,cursor,target,rows=>{
+    security={...security,records:mergeSecurityDelta(security,rows)};
   });
-  if(nvd){
-    deltaRaw=nvd.records.length;
-    const records=mergeSecurityDelta(security,nvd.records);
-    security={...security,records};
-    checkpoints.nvdCursor=new Date(nvd.through).toISOString();
+  if(nvd.failed) errors.push('nvd');
+  if(nvd.cursor>cursor){
+    deltaRaw=nvd.raw;
+    checkpoints.nvdCursor=new Date(nvd.cursor).toISOString();
     checkpoints.nvdChecked=checkedAt;
-    if(nvd.records.length) checkpoints.nvd=checkedAt;
+    checkpoints.nvd=checkedAt;
   }
 }
 if(due(checkpoints.kevChecked,sixHours)){
+  checkpoints.kevAttempted=checkedAt;
   const kev=await attempted('kev',async()=>{
     const catalog=await get('kev',kevUrl,kevCatalog);
     if(Date.parse(catalog.dateReleased)<Date.parse(checkpoints.kev) ||
@@ -122,6 +121,7 @@ if(due(checkpoints.nvdEnrichmentChecked,day)){
 const expectedDay=new Date(now.getTime()-(now.getUTCHours()<14?day:0)).toISOString().slice(0,10);
 let epss;
 if((checkpoints.epss??'')<expectedDay){
+  checkpoints.epssAttempted=checkedAt;
   epss=await attempted('epss',async()=>{
     const parser=bytes=>epssScores(bytes,new Set(security.records.map(row=>row.id)),expectedDay);
     const testFile=process.env.PORTAL_SECURITY_EPSS_FILE;
@@ -130,6 +130,7 @@ if((checkpoints.epss??'')<expectedDay){
   if(epss){
     security={...security,records:mergeSecurityDelta(security,[],null,epss.scores)};
     checkpoints.epss=epss.day;
+    checkpoints.epssChecked=checkedAt;
   }
 }
 await mkdir(stage,{recursive:true});
@@ -163,7 +164,7 @@ const coverage={...security.coverage,kev:records.filter(r=>r.kev).length,
   ...(epss ? {epssCurrent:epss.scores.size} : {})
 };
 const failedSecurity=errors.filter(name=>name!=='advisories');
-security={...security,updated:recordsChanged?checkedAt:published.updated,coverage,sources:checkpoints,records,
+security={...security,updated:recordsChanged?checkedAt:published.updated,lastAttempt:checkedAt,coverage,sources:checkpoints,records,
   lastFailure:failedSecurity.length?{at:checkedAt,sources:failedSecurity}:null};
 const report={baselineHash,changed,attempts,errors,before:counts(initial.records),after:counts(records),
   published:counts(published.records),retained:initial.records.length,

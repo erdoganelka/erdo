@@ -1,5 +1,17 @@
 # Proje takibi
 
+## Faz 05.3F · Üretim yayını
+
+Sahip 05.3E yayınını ve mevcut Scheduler’a güvenlik Cron eklenmesini onayladı. İki grafik için uzun değerler ve kapsama etiketleri 320, 390, 820 ve 1440 px genişliklerde TR/EN ve iki temada doğrulandı. EPSS kontrol saati yalnız kaydedilmiş sağlayıcı kontrolünden sunulur. 05.3F build’i 5.020 dosya, 54.612.199 bayt, en büyük varlık 3.050.410 bayt. 03.9L kaynak yayını master tabanında ve editoryal açık işler korunuyor.
+
+## Faz 05.3E · Yerel release adayı
+
+10 Aralık 2026. Taban `59cfbf8880110c1f7277ec14450c9bdd705101d1` (03.9L, PR #16). Mevcut snapshot, editoryal içerik ve ayrı yerel çalışmalar korundu. Son güvenlik Actions çalışması [48510467780](https://github.com/erdoganelka/erdo/actions/runs/48510467780), toplama ve yayında başarılı. Security commit `4cbf9a2` için Cloudflare build `6fb637cf-8fea-48b8-9518-45f711f6cac2` başarılı. Dubai 18:43 penceresinden sonra yapılan sorguda yeni schedule kaydı yoktu. Önceki 3/8 gözlemi ve saatler arası 14–18 saat boşluk, teslimatın düzensiz olduğunu gösteriyor. Kesin GitHub platform nedeni doğrulanmadı.
+
+Canlı taban CVE 4.606, KEV 1.821, EPSS 4.151, duyuru 252, yama kanıtlı duyuru 242. Eksik üretici 2.472, ürün 2.468, EPSS 455. Tek salt okunur pilotta NVD 12 saat için 1.042 benzersiz satır verdi, bir istek. Üretim watermark değişmedi. Yerel grafikler ve ayrı tazelik göstergeleri hazır. Cloudflare Cron hesabında 2/5 dolu. Mevcut Worker üzerinde üçüncü tetikleyici için kapasite var. Üretim takvimi ve değişkenleri değiştirilmedi.
+
+03.9L’nin ilk doğal edisyonu sorgu anında henüz gelmemişti. Türkçe otomatik yayın entegrasyonu, Apple/Tesla ve TÜBİTAK/Gran Turismo/Mars Odyssey regresyonları, kısa olgusal yazım, doğal Türkçe, kategori çeşitliliği, olay kümeleme, fotoğraf önceliği, lisans/atıf, başlıksız fallback, Groq HTTP 400 teşhisi açık. 3 üretim + 3 doğrulama bütçesi korunuyor. Gerçek üretim push yarışında toparlanma ve sağlayıcı hatası fallback’i NOT_VERIFIED.
+
 ## Faz 03.9H · Scheduler üretimde doğrulandı
 
 7 Aralık 22:17/22:47 ve 8 Aralık 04:17/04:47/10:17/10:47 Dubai pencerelerinin her birinde Cloudflare Analytics bir başarılı çağrı ve bir dış istek gösterdi. Actions altı `workflow_dispatch` kaydını aynı `SCHEDULED_TRIGGER_AT` değerleriyle eşleştirdi. Ana koşular edisyon claim artifact'ı yazdı ve üç kurtarma koşusu aynı claim'i görüp toplama, Groq ve yayını atladı.
