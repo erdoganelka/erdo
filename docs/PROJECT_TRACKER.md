@@ -1,8 +1,30 @@
 # Proje takibi
 
+## 10 Aralık 2026 · Editoryal edisyon 29
+
+[Ana koşu](https://github.com/erdoganelka/erdo/actions/runs/48614517632) 18:17 UTC edisyonu için iki doğrulanmış haberi `ee7ef96fcc7e148996a7b61bf160945906a8f976` commit'iyle master'a yazdı. 06.1B birleşimi `3a654d0` preflight sırasında zaten canlıydı ve yayın commit'inin doğrudan ebeveynidir. Cloudflare build `dd5ae447-9c6a-4e70-806e-8191724fe175` 18:20:47 UTC'de başarılı oldu. Yayın işi 18:20:51 UTC'de makale detay kontrolündeki `Error: Unexpected public HTTP status.` ile başarısız işaretlendi. O andaki HTTP kodu ve yol logda yok. Sonraki salt okunur kontrol iki makaleyi, dizin ve sitemap kayıtlarını, iki SVG dosyasını ve canlı SHA'yı doğruladı.
+
+[Recovery](https://github.com/erdoganelka/erdo/actions/runs/48620475059) `edition-claim-2026-12-10-18` kaydını görüp hazırlama ve yayını atladı. Gamer.com.tr 403 ve NVD zaman aşımı, hazırlıktaki ayrı kaynak hatalarıdır. Hazırlıkta 3 üretim ve 3 doğrulama isteği, 5.490 token kullanıldı. Teşhiste yeni Groq isteği yok. Tam ham loglar ve hash'i doğrulanmış yayın artifact'ı yerel `.wrangler/editorial-failure-48614517632/` altında saklandı.
+
+03.9M düzeltmesi yayın sonrası içerik kontrollerinde geçici HTTP/ağ hatalarına en çok üç deneme tanır. Hatalı denemelerde rota, deneme numarası ve HTTP kodu veya ağ hatası kaydedilir. Kalıcı hatalar yayının doğrulamasını başarısız kılar. Edisyon kaydı ve recovery davranışı korunur. Bir sonraki doğal edisyonda canlı doğrulama beklenir.
+
+### Nothing Lost · Açık işler
+
+Bu liste mevcut takibe eklenmiştir. Roadmap ve önceki açık kayıtlar geçerlidir.
+
+- Türkçe kaynakların otomatik yayın kuyruğuna entegrasyonu, editoryal kalite ve doğal Türkçe.
+- Otomatik görsellerin konuya uygunluğu, kalitesi, lisansı ve atfı.
+- Apple/MSRC için doğal üretim kanıtının doğrulanması ve Gamer.com.tr HTTP 403 takibi.
+- NVD zaman aşımı, backlog ve watermark izlemesi. Güvenlik kapsamı ve statik varlık kotasının büyümesi.
+- İlk doğal Cloudflare güvenlik çalışmasının kanıtı, eşzamanlı Git yazma davranışı ve sağlayıcı yedeğinin üretim doğrulaması.
+- 06.1B canlı kullanıcı geri bildirimi ve ilerideki tasarım iyileştirmeleri.
+- Önceki tüm çözümlenmemiş editoryal regresyonlar ve ertelenen 04.2 ile 05.4 görevleri.
+
 ## Faz 06.1B · HUMAN_APPROVED_FOR_RELEASE
 
 Sahip 06.1B tasarımının üretime alınmasını ve tüm portalda varsayılan koyu temayı onayladı. Tema ilk render öncesinde uygulanır ve açık tema tercihi yerel tarayıcıda korunur. Yayın kapsamı onaylanan tasarım ve tema başlangıcıyla sınırlıdır.
+
+10 Aralık 2026’da [PR #18](https://github.com/erdoganelka/erdo/pull/18) Cloudflare Preview `799d0f16-e6bd-43d1-9d1e-362bc78b2ce7` sonrası birleştirildi. Canlı SHA `3a654d0739527da62def76ccbf17ee299c7321e0`, build `eabdb6bd-8d78-4139-a227-43fab22084ab`, deployment `6eebc833-8519-421d-a981-d60ca7f8584f`, Worker `6946c704-c8ac-4074-a8cc-a176378a2380`. Canlı tema, rota, tarayıcı etkileşimi, CSP, sitemap ve güvenlik verisi doğrulandı. Scheduler Worker `67a763cf-0294-4caf-ac87-9aec698f1db3` ve aktivasyon değerleri korundu. Rollback tabanı `fffc900dcfce6e3b2f9e16dc912d67e47fe1d2d2`, önceki portal Worker `5a467cfc-4930-4466-b74f-373fc96e8226`. Geri alma gerekirse güncel master’dan ayrı bir revert PR’ı sonraki haber ve güvenlik commit’lerini korur.
 
 Yayın engeli olmayan ertelenmiş işler: daha sinematik işlemci görseli, güvenlik küresi ve Radar görselleştirmesi, sağlayıcı logoları ve görsel hiyerarşi, mobil makale atıf çakışması, makale başlık boyutu ve araç çubuğu boşlukları, tekrar eden özet, panel boşlukları ve KPI ciddiyet ayrımı, mobil ikincil gezinme, Türkçe terim tutarlılığı, Radar tazeliği ve NVD birikimi, fiziksel cihaz ve saha performansı. 06.1C başlatılmadı.
 

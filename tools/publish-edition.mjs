@@ -36,10 +36,31 @@ if (action === 'prepare-controlled') {
   if (!/^[a-f0-9]{40}$/.test(expected ?? '')) throw new Error('An exact commit SHA is required.');
   const manifest = action === 'verify' ? await readJson(state,'validated-publication.json') : null;
   const origin = 'https://erdoganozdemir.com';
-  const fetchLive = async path => {
-    const response = await fetch(origin+path+'?publication='+expected, { redirect:'error', signal:AbortSignal.timeout(10000) });
-    if (!response.ok) throw new Error('Unexpected public HTTP status.');
-    return response;
+  const fetchLive = async (path, attempts = 1) => {
+    for (let attempt = 1; attempt <= attempts; attempt++) {
+      let response;
+      try {
+        response = await fetch(origin+path+'?publication='+expected, { redirect:'manual', signal:AbortSignal.timeout(10000) });
+      } catch (cause) {
+        const message = `Public request failed for ${path} after ${attempt} attempt(s): ${cause.cause?.code ?? cause.name}`;
+        if (attempt === attempts) {
+          throw new Error(message, { cause });
+        }
+        console.warn(message);
+      }
+      if (response?.ok) return response;
+      if (response) {
+        await response.body?.cancel();
+        const { status } = response;
+        const retryable = [404, 408, 429].includes(status) || status >= 500;
+        const message = `Public HTTP ${status} for ${path} after ${attempt} attempt(s).`;
+        if (!retryable || attempt === attempts) {
+          throw new Error(message);
+        }
+        console.warn(message);
+      }
+      await delay(2000);
+    }
   };
   let ready = false;
   let buildId;
@@ -55,10 +76,10 @@ if (action === 'prepare-controlled') {
   if (!ready) throw new Error('Live commit mismatch. Stop publication; inspect Workers Builds and the last valid deployment.');
   const slugs = manifest?.slugs ?? [];
   const indexes = slugs.length ? await Promise.all(['/news/','/sitemap.xml'].map(async path=>
-    (await fetchLive(path)).text())) : [];
+    (await fetchLive(path, 3)).text())) : [];
   for (const slug of slugs) {
     if (!/^source-[a-f0-9]{16}$/.test(slug)) throw new Error('Invalid publication slug.');
-    const html = await (await fetchLive('/news/'+slug+'/')).text();
+    const html = await (await fetchLive('/news/'+slug+'/', 3)).text();
     if (!html.includes('rel="canonical" href="'+origin+'/news/'+slug+'/') ||
         !html.includes('class="article-copy"') ||
         indexes.some(index=>!index.includes('/news/'+slug+'/'))) throw new Error('Published article or its index entry is incomplete.');
@@ -66,7 +87,9 @@ if (action === 'prepare-controlled') {
   for (const image of manifest?.media ?? []) {
     if (!/^portal\/news-[a-f0-9]{16}-(?:\d+(?:-small)?\.webp|0\.svg)$/.test(image.path)) throw new Error('Invalid image path.');
     const type = image.path.endsWith('.svg') ? 'image/svg+xml' : 'image/webp';
-    if (!(await fetchLive('/'+image.path)).headers.get('content-type')?.startsWith(type)) {
+    const response = await fetchLive('/'+image.path, 3);
+    await response.body?.cancel();
+    if (!response.headers.get('content-type')?.startsWith(type)) {
       throw new Error('Published image is unavailable.');
     }
   }
