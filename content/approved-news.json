@@ -988,10 +988,116 @@
           "approvedLocal": true
         }
       ]
+    },
+    {
+      "id": "ea35b30b4cf06622",
+      "slug": "source-ea35b30b4cf06622",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "cloud",
+      "sourceName": "Cloudflare Blog",
+      "sourceUrl": "https://blog.cloudflare.com/new-security-audit-skill",
+      "sourceHeadline": "Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-09T20:27:24.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Yeni Açık Kaynaklı Güvenlik Denetim Aracı Modern Modellerde Gizli Hataları Buluyor",
+        "en": "New Open‑Source Security‑Audit Tool Finds Hidden Bugs on Modern Models"
+      },
+      "summary": {
+        "tr": "Yeni sürümü, diğer araçların kaçırdığı hataları tespit eden, herhangi bir modern sınır modeli üzerinde çalışan ve geniş çaplı hata bulma deneyiminden oluşturulmuş açık kaynaklı bir güvenlik denetim becerisidir.",
+        "en": "A new version of an open‑source security‑audit skill now detects bugs that other tools miss, runs on any contemporary frontier model, and is built from large‑scale bug‑finding experience."
+      },
+      "body": {
+        "tr": [
+          "Açık kaynaklı güvenlik denetim becerisinin en son sürümü duyuruldu. Diğer açık kaynak araçlarının gözden kaçırdığı hataları ortaya çıkarmak için tasarlandı ve herhangi bir modern sınır modeline uyumlu.",
+          "Araç, çeşitli senaryolarda model davranışını analiz eden gelişmiş tespit algoritmalarını entegre ederek çalışır. Büyük ölçekli hata bulma çabalarından elde edilen toplu bilgiyi kullanarak ince zayıflıkları tespit eder.",
+          "Bu güncelleme, tespit edilebilecek sorunların kapsamını genişletir ve geliştiricilere daha kapsamlı bir güvenlik ağı sunar. Etkinliği, eğitildiği hata türleriyle sınırlıdır."
+        ],
+        "en": [
+          "The latest release of the open‑source security‑audit skill has been announced. It is designed to uncover bugs that other open‑source tools overlook, and it is compatible with any modern frontier model.",
+          "The tool operates by integrating advanced detection algorithms that analyze model behavior across diverse scenarios. It leverages the collective knowledge gained from large‑scale bug‑finding efforts to identify subtle vulnerabilities.",
+          "This update expands the range of detectable issues, providing developers with a more comprehensive safety net. While it improves coverage, the tool’s effectiveness is limited to the types of bugs it was trained to find."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-ea35b30b4cf06622-0.svg",
+          "mediaType": "editorial-illustration",
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/news/source-ea35b30b4cf06622/",
+          "license": "First-party editorial illustration",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Kalkan ve doğrulama işareti: Yeni Açık Kaynaklı Güvenlik Denetim Aracı Modern Modellerde Gizli Hataları Buluyor",
+            "en": "Shield and verification mark: New Open‑Source Security‑Audit Tool Finds Hidden Bugs on Modern Models"
+          },
+          "approvedLocal": true
+        }
+      ]
+    },
+    {
+      "id": "d07834eb3d561c92",
+      "slug": "source-d07834eb3d561c92",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "ai",
+      "sourceName": "OpenAI",
+      "sourceUrl": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+      "sourceHeadline": "How much water and electricity does AI use?",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-09T09:00:00.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Yapay Zekanın Gizli Kaynak Ayak İzi: ChatGPT gibi Modeller Ne Kadar Su ve Elektrik Tüketir?",
+        "en": "AI’s Hidden Resource Footprint: How Much Water and Electricity Do Models Like ChatGPT Consume?"
+      },
+      "summary": {
+        "tr": "Yeni araştırma, ChatGPT ve Codex sorgularını yanıtlamak için gereken enerji, su ve emisyonları ölçerek önemli kaynak kullanımını ortaya koyuyor ve metodolojik sınırlamaları açıklıyor.",
+        "en": "Recent research quantifies the energy, water, and emissions required to answer ChatGPT and Codex queries, revealing significant resource use and outlining methodological limits."
+      },
+      "body": {
+        "tr": [
+          "Bir çalışma, ChatGPT ve Codex gibi büyük dil modellerine yapılan isteklerin yanıtlanmasında kullanılan enerji, su ve emisyonları tahmin etti. Analiz, yanıt üretiminde veri merkezi güç tüketiminden soğutma gereksinimlerine kadar olan hesaplama adımlarına odaklandı.",
+          "Yöntem, çıkarım sırasında GPU kümelerinin güç tüketimini izler, ardından elektrik kullanımını ısıyı dağıtan soğutma sistemlerini hesaba katarak su kullanımına dönüştürür. Ayrıca bölgesel enerji karışımına göre CO₂ emisyonlarını hesaplar.",
+          "Bulgular, tek bir ChatGPT sorgusunun birkaç kilovat-saat elektrik ve yüzlerce litre su tüketebileceğini ve emisyonların konuma göre değişebileceğini gösteriyor. Çalışma, rakamların önemli olduğunu, ancak tüm yan altyapıyı içermediğini ve temkinli tahminler olduğunu belirti."
+        ],
+        "en": [
+          "A study has estimated the energy, water, and emissions involved in answering requests to large language models such as ChatGPT and Codex. The analysis focuses on the computational steps required to generate responses, from data center power draw to cooling needs.",
+          "The methodology tracks the power consumption of GPU clusters during inference, then converts electricity use into water usage by accounting for the cooling systems that dissipate heat. It also calculates CO₂ emissions based on regional grid mixes.",
+          "Results show that a single ChatGPT query can consume several kilowatt‑hours of electricity and hundreds of liters of water, with emissions varying by location. The study notes that while the figures are significant, they are conservative estimates that do not include all ancillary infrastructure."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-d07834eb3d561c92-0.svg",
+          "mediaType": "editorial-illustration",
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/news/source-d07834eb3d561c92/",
+          "license": "First-party editorial illustration",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Birbirine bağlı düğümler: Yapay Zekanın Gizli Kaynak Ayak İzi: ChatGPT gibi Modeller Ne Kadar Su ve Elektrik Tüketir?",
+            "en": "Interconnected nodes: AI’s Hidden Resource Footprint: How Much Water and Electricity Do Models Like ChatGPT Consume?"
+          },
+          "approvedLocal": true
+        }
+      ]
     }
   ],
   "editorialFreshness": {
-    "sourceCheckAt": "2026-12-09T18:18:05.653Z",
-    "publishedAt": "2026-12-09T18:18:39.921Z"
+    "sourceCheckAt": "2026-12-10T00:18:17.189Z",
+    "publishedAt": "2026-12-10T00:18:36.108Z"
   }
 }
