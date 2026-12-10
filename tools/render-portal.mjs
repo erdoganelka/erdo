@@ -1,4 +1,6 @@
 import { readFileSync } from 'node:fs';
+import { experienceVisual } from './experience.mjs';
+import { commandGlobe } from './command-art.mjs';
 import { approvedMedia, embedSource, mediaAsset, officialVideos } from './media.mjs';
 import { homepageTools, renderToolPages } from './render-tools.mjs';
 import { homepageSecurity, renderSecurity } from './render-security.mjs';
@@ -87,6 +89,14 @@ function publication(story) {
   return `<div class="publication"><a href="${escape(story.sourceUrl)}" data-story-source>${escape(story.sourceName)}</a>${timestamp(story.publishedAt)}</div>`;
 }
 
+function representativePhoto(story) {
+  const visual=experienceVisual(story);
+  if(visual?.mediaType==='photo')return visual;
+  return story.slug==='source-b7bcbd75411bbe93'
+    ? approvedMedia(story).find(item=>item.sourceUrl==='https://www.pexels.com/photo/data-center-server-racks-with-active-equipment-37730212/')
+    : null;
+}
+
 function meta(story) {
   return `<div class="meta">${copy(...categories[story.category])}</div>`;
 }
@@ -95,7 +105,7 @@ function mediaImage(item, { thumbnail = false, eager = false, sizes = '100vw' } 
   const small = mediaAsset(item.thumbnail) ? item.thumbnail : item.imageUrl;
   const source = thumbnail ? small : item.imageUrl;
   const variants = !thumbnail && small !== source && Number.isInteger(item.width) && item.width > 480
-    ? ` srcset="${small} 480w, ${source} ${item.width}w" sizes="${sizes}"` : '';
+    ? ` srcset="${small} ${item.thumbnailWidth??480}w, ${source} ${item.width}w" sizes="${sizes}"` : '';
   return `<img src="${source}"${variants} alt="${escape(item.altText.tr)}"
     data-alt-tr="${escape(item.altText.tr)}" data-alt-en="${escape(item.altText.en)}"
     ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
@@ -117,9 +127,9 @@ function video(item) {
 
 function mediaCaption(item) {
   return `${item.mediaType === 'editorial-illustration' ? copy('Temsili illüstrasyon', 'Editorial illustration') + ' · ' : ''}
-    ${escape(item.credit)} · <a href="${escape(item.sourceUrl)}">${copy('Görsel kaynağı', 'Media source')}</a>
+    ${escape(item.credit)}${item.sourceUrl ? ' · <a href="'+escape(item.sourceUrl)+'">'+copy('Görsel kaynağı', 'Media source')+'</a>' : ''}
     ${item.licenseUrl === 'https://www.pexels.com/license/' ? ' · <a href="https://www.pexels.com/">Pexels</a>' : ''}
-    ${['https://pixabay.com/service/license-summary/','https://www.pexels.com/license/'].includes(item.licenseUrl)
+    ${['https://pixabay.com/service/license-summary/','https://www.pexels.com/license/','https://creativecommons.org/publicdomain/zero/1.0/','https://creativecommons.org/licenses/by-sa/3.0/'].includes(item.licenseUrl)
       ? ` · <a href="${item.licenseUrl}">${copy('Lisans', 'License')}</a>` : ''}`;
 }
 
@@ -173,7 +183,7 @@ function statusEdition(root, useLocal) {
       Date.parse(story.incident.updatedAt) >= Date.now() - 24 * hour));
     return `<article class="status-provider">
       <h3><a href="${url}">${name}</a></h3>
-      <p class="status-note">${!attempt ? copy('Kaynak henüz kontrol edilmedi', 'Source not checked yet')
+      <p class="status-note status-state">${!attempt ? copy('Kaynak henüz kontrol edilmedi', 'Source not checked yet')
         : !source.ok ? copy('Veri alınamadı', 'Source unavailable')
         : `<span data-status-fresh${fresh ? '' : ' hidden'}>${open
           ? copy('Aktif olay var', 'Active incident')
@@ -202,37 +212,60 @@ function statusEdition(root, useLocal) {
 export function renderPortal(root, useLocalStatus = false, stories = approvedNews(root)) {
   const videos = officialVideos(root);
   const status = statusEdition(root, useLocalStatus);
+  const snapshot = read(root,'content/security-snapshot.json');
   const announcement = stories.find(story => story.id === 'loopwords-launch');
   const latest = stories.filter(story => story !== announcement);
-  const featured = [latest[0], announcement, ...latest.slice(1)].filter(Boolean).slice(0, 5);
-  const readStory = copy('Haberi incele', 'Read the story');
-  const slides = featured.map((story, index) => `<article class="feature" data-category="${story.category}" aria-label="${index + 1} / ${featured.length}">
-    <div class="feature-content">${meta(story)}
-    <h2>${copy(story.title.tr, story.title.en)}</h2>${publication(story)}${details(story)}
-    <div class="story-link">${link(story, readStory)}</div></div>
-    <div class="feature-image">${storyImage(story, { eager: index === 0, sizes: '(max-width: 760px) 100vw, 420px' })}</div></article>`).join('');
-  const featuredHtml = `<div class="headlines">
-    <div class="headline-track" id="headline-track" tabindex="0" role="region" aria-label="Manşetler">${slides}</div>
-    <div class="headline-controls" hidden>
-      <button class="icon-button" type="button" data-direction="-1" aria-controls="headline-track" aria-label="Önceki manşet">‹</button>
-      <span class="headline-index" role="status" aria-live="off">1 / ${featured.length}</span>
-      <button class="icon-button" type="button" data-direction="1" aria-controls="headline-track" aria-label="Sonraki manşet">›</button>
-      <button class="headline-play" type="button" aria-controls="headline-track">${copy('Duraklat', 'Pause')}</button>
-    </div></div>`;
-  const brief = `<aside class="brief"><h2>${copy('Son Gelişmeler', 'Latest Updates')}</h2><div class="brief-list">${stories.slice(0, 4).map(story =>
-    `<article class="brief-card" data-category="${story.category}">${storyImage(story, { thumbnail: true })}<div>${meta(story)}<h3>${link(story, copy(story.title.tr, story.title.en))}</h3>${publication(story)}</div></article>`).join('')}</div></aside>`;
-  const filters = Object.entries(categories).filter(([id]) => id !== 'guides').map(([id, [tr, en]]) =>
+  const featureMedia = story=>experienceVisual(story) ?? representativePhoto(story);
+  const newest = Date.parse(latest[0]?.publishedAt);
+  const recent = latest.filter(story=>newest-Date.parse(story.publishedAt)<=7*24*hour);
+  const featured = recent.find(story=>story.slug==='source-8e6b1c07d0ac437b') ?? recent.find(featureMedia) ?? latest[0] ?? announcement;
+  const pictured = [...recent.filter(story => story !== featured && featureMedia(story)), ...recent.filter(story => story !== featured && !featureMedia(story))].slice(0,3);
+  const headline = story => link(story, copy(story.title.tr, story.title.en));
+  const photo = (story, options) => {
+    const image = featureMedia(story);
+    return image ? mediaImage(image, options) : '';
+  };
+  const credits = story => {
+    const item = featureMedia(story);
+    if(!item) return '';
+    const stock = representativePhoto(story);
+    return '<figcaption>' + (stock ? copy('Temsili fotoğraf', 'Representative photograph')+' · ' : '') +
+      mediaCaption(stock?{...item,mediaType:'photo'}:item) + '</figcaption>';
+  };
+  const featuredHtml = `<article class="experience-lead" data-category="${featured.category}">
+    ${featureMedia(featured)?`<figure><a href="${articleUrl(featured)}" tabindex="-1" aria-hidden="true">${photo(featured,{sizes:'(max-width: 760px) 100vw, 62vw'})}</a>${credits(featured)}</figure>`:''}
+    <div class="experience-lead-copy">${meta(featured)}<h3>${headline(featured)}</h3>${details(featured)}${publication(featured)}</div></article>`;
+  const selections = pictured.length ? `<div class="experience-selection">${pictured.map(story =>
+    `<article data-category="${story.category}">${featureMedia(story)?`<figure><a href="${articleUrl(story)}" tabindex="-1" aria-hidden="true">${photo(story,{sizes:'(max-width: 760px) 100vw, 24vw'})}</a>${credits(story)}</figure>`:''}
+      <div>${meta(story)}<h3>${headline(story)}</h3>${publication(story)}</div></article>`).join('')}</div>`:'';
+  const projects = announcement ? `<section class="experience-project">${storyImage(announcement,{thumbnail:true})}
+    <div><span class="eyebrow">${copy('PROJELER','PROJECTS')}</span><h2>${headline(announcement)}</h2>${details(announcement)}</div><a href="/projects/" class="experience-link">${copy('Projeleri keşfet','Explore projects')} <span aria-hidden="true">↗</span></a></section>`:'';
+  const surfaced = new Set([featured, ...pictured].map(story=>story.id));
+  const metricRows = [
+    [snapshot.records.length,'Toplam CVE','Total CVEs','⌁'],
+    [snapshot.records.filter(row=>row.cvss?.severity==='CRITICAL').length,'Kritik','Critical','◇'],
+    [snapshot.records.filter(row=>row.cvss?.severity==='HIGH').length,'Yüksek','High','≋']
+  ];
+  const metrics = '<aside class="command-home-metrics"><a href="/security/">'+copy('Güvenlik snapshot’ı','Security snapshot')+' ↗</a>'+
+    metricRows.map(([value,tr,en,icon])=>'<div><span class="command-icon" aria-hidden="true">'+icon+'</span><span><strong>'+
+      copy(value.toLocaleString('tr'),value.toLocaleString('en'))+'</strong>'+copy(tr,en)+'</span></div>').join('')+'</aside>';
+  const shortcuts = '<nav class="command-shortcuts" aria-label="Portal">'+[
+    ['/radar/','◎','Teknoloji Radarı','Tech Radar','Sağlayıcı ve olay durumu','Provider and incident status'],
+    ['/security/','◇','Siber Güvenlik','Cyber Security','CVE, KEV ve zafiyet istihbaratı','CVE, KEV and vulnerability intelligence'],
+    ['/projects/','▱','Projeler','Projects','Uygulamalar ve geliştirmeler','Applications and development'],
+    ['/tools/','⌗','Teknoloji Araçları','Technology Tools','Yerel hesaplama araçları','Local calculation tools']
+  ].map(([url,icon,tr,en,subTr,subEn])=>'<a href="'+url+'"><span class="command-icon" aria-hidden="true">'+icon+'</span><span><strong>'+
+    copy(tr,en)+'</strong><small>'+copy(subTr,subEn)+'</small></span></a>').join('')+'</nav>';
+  const filters = Object.entries(categories).map(([id, [tr, en]]) =>
     `<button type="button" data-category="${id}" aria-pressed="${id === 'all'}" ${localized(tr, en)}>${escape(tr)}</button>`).join('');
-  const cards = stories.map((story, index) => `<article class="news-card${index === 0 ? ' news-wide' : ''}" id="story-${story.id}" data-category="${story.category}" data-published="${Date.parse(story.publishedAt)}" data-priority="${priority(story)}">
-    ${index < 3 ? `<a class="news-thumb" href="${articleUrl(story)}" tabindex="-1" aria-hidden="true">${storyImage(story, { thumbnail: true })}</a>` : ''}
-    <div class="card-copy">${meta(story)}<h3>${link(story, copy(story.title.tr, story.title.en))}</h3>${publication(story)}${details(story)}
-    <div class="story-link">${link(story, readStory)}</div></div></article>`).join('');
-  const sections = { featured: featuredHtml, brief, ticker: status.ticker, filters, cards,
+  const cards = stories.map(story => `<article class="news-card" id="story-${story.id}" data-category="${story.category}" data-published="${Date.parse(story.publishedAt)}" data-priority="${priority(story)}"${surfaced.has(story.id)?' data-surfaced':''}>
+    ${meta(story)}<div class="card-copy"><h3>${headline(story)}</h3>${details(story)}</div>${publication(story)}</article>`).join('');
+  const sections = { featured: featuredHtml, selections, projects, shortcuts, 'snapshot-metrics':metrics, ticker: status.ticker, filters, cards,
     'video-strip': videoStrip(videos), 'radar-strip': radarStrip(), 'tools-strip': homepageTools(), 'security-strip': homepageSecurity() };
   return replaceHeader(readFileSync(new URL('index.html', root), 'utf8'), '/')
     .replace('<aside class="bulletin"', `<aside class="bulletin"${status.ticker ? '' : ' hidden'}`)
-    .replace('<body>', `<body data-status-expires="${status.expires}">`)
-    .replace(/<!-- (featured|brief|ticker|filters|cards|video-strip|radar-strip|tools-strip|security-strip) -->/g, (_, section) => sections[section]);
+    .replace('<body>', `<body class="experience experience-home" data-status-expires="${status.expires}">`)
+    .replace(/<!-- (featured|selections|projects|shortcuts|snapshot-metrics|ticker|filters|cards|video-strip|radar-strip|tools-strip|security-strip) -->/g, (_, section) => sections[section]);
 }
 
 function header(current) {
@@ -276,7 +309,7 @@ function page(route, title, description, content, attrs = '', articleMeta = '') 
     ${articleMeta}
     <meta name="color-scheme" content="dark light"><title>${escape(tr)} | Erdogan Ozdemir</title>
     <link rel="canonical" href="${domain + route}"><link rel="icon" href="/portal/icon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/portal/portal.css"><script type="module" src="/portal/contact.js"></script></head>
+    <link rel="stylesheet" href="/portal/portal.css">${attrs.includes('class="experience') ? '<link rel="stylesheet" href="/portal/experience.css"><link rel="stylesheet" href="/portal/command.css"><script type="module" src="/portal/command.js"></script>' : ''}<script type="module" src="/portal/contact.js"></script></head>
     <body data-title-en="${escape(en)} | Erdogan Ozdemir" ${attrs}>
     <a class="skip" href="#main">${copy('İçeriğe geç', 'Skip to content')}</a>${header(route)}
     <main id="main" class="wrap editorial-page">${content}</main>
@@ -294,12 +327,17 @@ function articlePage(story, stories, reviewRoutes = new Map()) {
   const paragraphs = story.body.tr.map((paragraph, index) =>
     `<p ${localized(paragraph, story.body.en[index])}>${escape(paragraph)}</p>`).join('');
   const localReview = reviewRoutes.has(story.id);
-  const cover = approvedMedia(story, localReview).find(item => item.mediaType !== 'video' && mediaAsset(item.imageUrl));
+  const stock = !localReview && representativePhoto(story);
+  const curated = !localReview && (experienceVisual(story) ?? stock);
+  const cover = curated || approvedMedia(story, localReview).find(item => item.mediaType !== 'video' && mediaAsset(item.imageUrl));
   const rest = { media: (story.media ?? []).filter(item => item !== cover) };
   const caption = cover
-    ? `<figcaption>${mediaCaption(cover)}${cover.localReview ? ' · ' + copy('Görsel incelemesi bekleniyor', 'Image review pending') : ''}</figcaption>`
+    ? `<figcaption>${stock ? copy('Temsili fotoğraf', 'Representative photograph') + ' · ' : ''}${mediaCaption(stock?{...cover,mediaType:'photo'}:cover)}${cover.localReview ? ' · ' + copy('Görsel incelemesi bekleniyor', 'Image review pending') : ''}</figcaption>`
     : `<figcaption>${copy('Kategori illüstrasyonu', 'Category illustration')}</figcaption>`;
   const url = domain + route;
+  const schematic = !localReview&&story.slug==='source-8e6b1c07d0ac437b'
+    ? '<figure class="article-schematic"><img src="/portal/experience-vehicle.svg" width="1040" height="620" loading="lazy" alt=""><figcaption>'+
+      copy('Temsili sayısal tasarım illüstrasyonu','Illustrative digital design study')+'</figcaption></figure>' : '';
   const incident = story.incident;
   const context = incident ? `<dl class="article-facts">
     <dt>${copy('Sağlayıcı', 'Provider')}</dt><dd>${escape(story.sourceName)}</dd>
@@ -308,23 +346,32 @@ function articlePage(story, stories, reviewRoutes = new Map()) {
     <dt>${copy('Başlangıç', 'Started')}</dt><dd>${timestamp(incident.startedAt, true)}</dd>
     <dt>${copy('Son doğrulanmış güncelleme', 'Latest verified update')}</dt><dd>${timestamp(incident.updatedAt, true)}</dd>
     <dt>${copy('Kaynakta bildirilen durum', 'Status reported by source')}</dt><dd>${escape(incident.state)}</dd></dl>` : '';
-  return page(route, [tr, en], story.summary.tr, `<div class="article-layout">
-    <article class="article-main" data-category="${story.category}">
+  return page(route, [tr, en], story.summary.tr, `<section class="command-article-hero" data-category="${story.category}">
+    <figure class="article-cover${cover ? '' : ' is-fallback'}">${cover ? mediaImage(cover,{eager:true,sizes:'(max-width: 760px) 100vw, 65vw'}) : storyImage(story, {eager:true}, localReview)}${caption}</figure>
+    <div class="command-article-lede">
       <a class="back-link" href="/#latest">${copy('Haber akışına dön', 'Back to news')}</a>
       ${meta(story)}<h1>${copy(tr, en)}</h1>
-      ${publication(story)}${story.updatedAt ? `<p class="publication">${copy('Güncellendi', 'Updated')} ${timestamp(story.updatedAt, true)}</p>` : ''}
       <div class="article-summary">${details(story)}</div>
-      <figure class="article-cover${cover ? '' : ' is-fallback'}">${storyImage(story, { eager: true, sizes: '(max-width: 760px) 100vw, 850px' }, localReview)}${caption}</figure>
-      <div class="article-copy">${paragraphs}${context}${gallery(rest)}</div>
-      <div class="article-actions"><a class="action-link" href="${escape(story.sourceUrl)}">${copy('Orijinal kaynağı aç', 'Read the original source')}</a>
+      ${publication(story)}${story.updatedAt ? `<p class="publication">${copy('Güncellendi', 'Updated')} ${timestamp(story.updatedAt, true)}</p>` : ''}
+    </div></section>
+    <div class="reading-toolbar"><progress data-reading-progress max="100" value="0" aria-label="Reading progress"></progress>
+      <div><button type="button" data-font-step="-1" aria-label="Decrease text size">A−</button><button type="button" data-font-step="1" aria-label="Increase text size">A+</button>
         <button class="action-link" type="button" data-share="${url}">${copy('Paylaş', 'Share')}</button>
         <a class="action-link" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}">LinkedIn</a>
         <p class="sr-only" data-share-status role="status"></p>
-      </div>
+      </div></div>
+    <div class="article-layout command-reading">
+    <nav class="reading-nav" aria-label="Article"><h2>${copy('Bu yazıda','In this article')}</h2><a href="#article-text">${copy('Haberin tamamı','Full story')}</a><a href="#article-source">${copy('Orijinal kaynak','Original source')}</a><a href="#article-related">${copy('İlgili haberler','Related stories')}</a></nav>
+    <article class="article-main" data-category="${story.category}">
+      <div class="article-copy" id="article-text">${paragraphs.replace('</p>','</p>'+schematic)}${context}${gallery(rest)}</div>
+      <div id="article-source" class="article-actions"><a class="action-link" href="${escape(story.sourceUrl)}">${copy('Orijinal kaynağı aç', 'Read the original source')}</a></div>
     </article>
-    <aside class="article-related"><h2>${copy('İlgili haberler', 'Related stories')}</h2>
-      ${related.map(item => `<article data-category="${item.category}">${meta(item)}<h3><a href="${reviewRoutes.get(item.id) ?? articleUrl(item)}">${copy(item.title.tr, item.title.en)}</a></h3>${timestamp(item.publishedAt)}</article>`).join('')}</aside></div>`,
-    '', localReview ? '' : `<meta property="article:published_time" content="${escape(story.publishedAt)}">
+    <aside class="article-related" id="article-related"><section class="reading-takeaway"><h2>${copy('Kısa özet','At a glance')}</h2>${details(story)}</section><h2>${copy('İlgili haberler', 'Related stories')}</h2>
+      ${related.map(item => {
+        const image=experienceVisual(item)??representativePhoto(item);
+        return `<article data-category="${item.category}">${image?mediaImage(image,{thumbnail:true}):''}<div>${meta(item)}<h3><a href="${reviewRoutes.get(item.id) ?? articleUrl(item)}">${copy(item.title.tr, item.title.en)}</a></h3>${timestamp(item.publishedAt)}</div></article>`;
+      }).join('')}</aside></div>`,
+    'class="experience experience-article"', localReview ? '' : `<meta property="article:published_time" content="${escape(story.publishedAt)}">
     ${cover ? `<meta property="og:image" content="${escape(domain + cover.imageUrl)}">` : ''}`);
 }
 
@@ -354,10 +401,19 @@ function radarPage(root, stories, useLocalStatus) {
     ['cloud', 'Bulut', 'Cloud', stories.filter(story => story.category === 'cloud' || story.category === 'guides')]
   ];
   return page('/radar/', ['Teknoloji Radarı', 'Tech Radar'], 'Kaynağı doğrulanmış servis olayları, CVE, AI, GitHub ve bulut kayıtları.',
-    `<section class="page-intro"><h1>${copy('Teknoloji Radarı', 'Tech Radar')}</h1><p>${copy('Resmî sağlayıcı kayıtları ve doğrulanmış yayınlar.', 'Official provider snapshots and verified publications.')}</p></section>
-    <nav class="radar-links" aria-label="Radar"><a href="#status">${copy('Sistem Durumu', 'System Status')}</a><a href="#cve">CVE</a>${groups.map(([id, tr, en]) => `<a href="#${id}">${copy(tr, en)}</a>`).join('')}</nav>
+    `<div class="radar-command"><nav class="radar-links" aria-label="Radar"><strong>${copy('Teknoloji Radarı','Tech Radar')}</strong><a href="#operations">${copy('Operasyon Merkezi','Operations Center')}</a><a href="#status">${copy('Sistem Durumu', 'System Status')}</a><a href="#cve">CVE</a>${groups.map(([id, tr, en]) => `<a href="#${id}">${copy(tr, en)}</a>`).join('')}</nav>
+    <div class="radar-workspace"><header class="radar-command-header" id="operations"><span class="eyebrow">${copy('TEKNOLOJİ RADARI','TECH RADAR')}</span><h1>${copy('Operasyon Merkezi','Operations Center')}</h1><p>${copy('Resmî sağlayıcı kayıtları ve doğrulanmış yayınlar.', 'Official provider snapshots and verified publications.')}</p></header>
+    <div class="radar-stage"><div class="radar-constellation">${commandGlobe()}
+    <div class="radar-nodes">${Object.keys(statusSources).map((name,i)=>`<button type="button" data-provider-pick="${escape(name)}" aria-pressed="false">${['<img src="/portal/brand-cloudflare.svg" width="43" height="28" alt="">','<img src="/portal/brand-github-dark.svg" width="32" height="32" alt="">','<b aria-hidden="true">◈</b>'][i]}<span>${escape(['Cloudflare','GitHub','Google Cloud'][i])}</span></button>`).join('')}</div>
+    <small>${copy('Temsili kaynak görünümü','Illustrative source view')}</small></div>
+    <aside class="radar-overview"><section><h2>${copy('Hizmet durumu','Service status')}</h2><div class="radar-health-summary"><div class="radar-health-ring" data-health-ring aria-hidden="true"><strong>${Object.keys(statusSources).length}</strong></div><ul data-health-counts></ul></div><ul data-provider-health></ul></section>
+    <section><h2>${copy('Son kayıtlı olaylar','Latest recorded incidents')}</h2><ol data-radar-feed></ol></section></aside></div>
     <section id="status" class="radar-status"><h2>${copy('Sistem Durumu', 'System Status')}</h2>
     <p class="status-note" data-status-delivery>${copy('Son yayımlanan anlık görüntü', 'Last published snapshot')}</p>
+    <div class="radar-provider-filter" data-provider-filter hidden><label>${copy('Olay kaynağı','Incident source')} <select>
+    <option value="all" ${localized('Tüm sağlayıcılar','All providers')}>Tüm sağlayıcılar</option>
+    ${Object.keys(statusSources).map(name=>`<option value="${escape(name)}">${escape(name)}</option>`).join('')}
+    </select></label></div>
     <div class="status-grid" data-status-live>${status.providers}</div></section>
     <div class="radar-grid"><section id="cve"><h2>CVE</h2>
     <p>${copy('CISA KEV anlık görüntüsü · En son eklenenler', 'CISA KEV snapshot · Latest additions')}</p>
@@ -366,8 +422,8 @@ function radarPage(root, stories, useLocalStatus) {
     <a href="/security/kev/">${copy('KEV kataloğunu aç', 'Open KEV catalog')}</a></section>
     ${groups.map(([id, tr, en, entries]) => `<section id="${id}"><h2>${copy(tr, en)}</h2>
     ${entries.length ? entries.map(item => `<article><h3>${link(item, copy(item.title.tr, item.title.en))}</h3>${publication(item)}</article>`).join('')
-    : `<p>${copy('Yayımlanmış kayıt yok · editoryal inceleme bekleniyor.', 'No published records · editorial review pending.')}</p>`}</section>`).join('')}</div>`,
-    `data-status-expires="${status.expires}"`, '<script type="module" src="/portal/status-live.js"></script>');
+    : `<p>${copy('Yayımlanmış kayıt yok · editoryal inceleme bekleniyor.', 'No published records · editorial review pending.')}</p>`}</section>`).join('')}</div></div></div>`,
+    `class="experience experience-radar" data-status-expires="${status.expires}"`, '<script type="module" src="/portal/status-live.js"></script>');
 }
 
 function videoCard(item) {

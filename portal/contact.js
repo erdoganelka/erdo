@@ -4,7 +4,6 @@ import { updateVideoLabels } from './media-player.js';
 const root = document.documentElement;
 const themeButton = document.querySelector('#theme');
 const languageButton = document.querySelector('#language');
-const preferredTheme = matchMedia('(prefers-color-scheme: light)');
 const turkishTitle = document.title;
 const translations = Array.from(document.querySelectorAll('[data-en]'), element => [element, element.textContent]);
 
@@ -58,10 +57,7 @@ languageButton?.addEventListener('click', () => {
   setLanguage(language);
   preference('portal-language', language);
 });
-preferredTheme.addEventListener('change', () => {
-  if (!preference('portal-theme')) setTheme(preferredTheme.matches ? 'light' : 'dark');
-});
-setTheme(preference('portal-theme') || (preferredTheme.matches ? 'light' : 'dark'));
+setTheme(root.dataset.theme === 'light' ? 'light' : 'dark');
 setLanguage(preference('portal-language') === 'en' ? 'en' : 'tr');
 
 for (const button of document.querySelectorAll('[data-share]')) {
