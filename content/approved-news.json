@@ -1147,10 +1147,63 @@
           "approvedLocal": true
         }
       ]
+    },
+    {
+      "id": "7421282d21c4bc20",
+      "slug": "source-7421282d21c4bc20",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "cloud",
+      "sourceName": "Cloudflare Blog",
+      "sourceUrl": "https://blog.cloudflare.com/1111-withdrawal-from-belgium",
+      "sourceHeadline": "Cloudflare’s forced withdrawal of 1.1.1.1 from Belgium",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-10T10:00:00.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Cloudflare 1.1.1.1 DNS Hizmetini Belçika'dan Çekiyor",
+        "en": "Cloudflare Pulls 1.1.1.1 DNS Service From Belgium"
+      },
+      "summary": {
+        "tr": "Cloudflare, bir mahkeme kararı sonrası Belçika kullanıcıları için 1.1.1.1 DNS çözümleyicisini sonlandıracağını duyurdu; bu durum internet erişimi ve açık internet ilkeleri üzerinde endişelere yol açıyor.",
+        "en": "Cloudflare announced it will discontinue its public DNS resolver 1.1.1.1 for Belgian users following a court order, raising concerns about internet accessibility and open‑internet principles."
+      },
+      "body": {
+        "tr": [
+          "2 Ocak 2027'de, Cloudflare bir mahkeme kararı sonrası 1.1.1.1 DNS çözümleyicisini Belçika kullanıcılarına sunmayı durdurdu. Şirket, Belçika internet kullanıcıları ve açık internet üzerindeki geniş etkiler konusunda endişe duydu.",
+          "1.1.1.1 hizmeti, alan adlarını IP adreslerine çeviren küresel bir halka açık DNS çözümleyicisi olarak çalışır. Belçika'dan çekilmesiyle Cloudflare, birçok kullanıcı ve hizmetin hızlı, güvenilir ad çözümlemesi için kullandığı yaygın bir düşük gecikmeli DNS yolunu ortadan kaldırıyor.",
+          "Çekilme, Belçika kullanıcılarını alternatif DNS sağlayıcılarına yönlendirerek gecikmeyi artırabilir ve ad çözümlemesinde yedekliliği azaltabilir. Değişiklik internet erişimini durdurmasa da, 1.1.1.1’in hızı ve güvenilirliğine bağlı hizmetleri etkileyebilir, açık internetin dayanıklılığı konusunda endişelere yol açar."
+        ],
+        "en": [
+          "On January 2, 2027, Cloudflare stopped offering its public DNS resolver 1.1.1.1 to users in Belgium after a court order. The company stated it is concerned about the impact on Belgian internet users and the broader implications for the open Internet.",
+          "The 1.1.1.1 service operates as a global public DNS resolver, translating domain names into IP addresses for internet traffic. By withdrawing it from Belgium, Cloudflare is effectively removing a widely used, low‑latency DNS path that many users and services rely on for fast, reliable name resolution.",
+          "The removal limits Belgian users to alternative DNS providers, potentially increasing latency and reducing redundancy in name resolution. While the change may not halt internet access, it could affect performance for services that depend on 1.1.1.1’s speed and reliability, raising concerns about the resilience of the open Internet."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-7421282d21c4bc20-0.svg",
+          "mediaType": "editorial-illustration",
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/news/source-7421282d21c4bc20/",
+          "license": "First-party editorial illustration",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Sunucu rafı çizimi: Cloudflare 1.1.1.1 DNS Hizmetini Belçika'dan Çekiyor",
+            "en": "Server rack diagram: Cloudflare Pulls 1.1.1.1 DNS Service From Belgium"
+          },
+          "approvedLocal": true
+        }
+      ]
     }
   ],
   "editorialFreshness": {
-    "sourceCheckAt": "2026-12-10T06:18:14.344Z",
-    "publishedAt": "2026-12-10T06:18:27.523Z"
+    "sourceCheckAt": "2026-12-10T12:18:09.140Z",
+    "publishedAt": "2026-12-10T12:18:29.364Z"
   }
 }
