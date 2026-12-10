@@ -2,11 +2,12 @@ import { readFileSync } from 'node:fs';
 import { approvedMedia, embedSource, mediaAsset, officialVideos } from './media.mjs';
 import { homepageTools, renderToolPages } from './render-tools.mjs';
 import { homepageSecurity, renderSecurity } from './render-security.mjs';
+import { editorialLabels, topicCategories } from './automation/topics.mjs';
 
 const categories = {
   all: ['Tümü', 'All'], ai: ['Yapay Zekâ', 'AI'], security: ['Siber Güvenlik', 'Cybersecurity'],
   cloud: ['Cloud & Altyapı', 'Cloud & Infrastructure'], oss: ['Açık Kaynak', 'Open Source'],
-  guides: ['Teknik Rehberler', 'Technical Guides'], projects: ['Projelerimiz', 'Our Projects']
+  ...topicCategories, guides: ['Teknik Rehberler', 'Technical Guides'], projects: ['Projelerimiz', 'Our Projects']
 };
 const marks = { ai: '✦', security: '◇', cloud: '☁', oss: '⌘', guides: '▤', projects: '↗' };
 const statusSources = {
@@ -43,7 +44,7 @@ function approvedNews(root, catalog = read(root, 'content/approved-news.json')) 
   for (const story of articles) {
     if (story.origin === 'fixture' || story.status !== 'source-verified' || story.reviewStatus !== 'approved' ||
         typeof story.id !== 'string' || !/^[a-z0-9-]+$/.test(story.id) ||
-        !Object.hasOwn(marks, story.category) || !safeUrl(story.sourceUrl) ||
+        !Object.hasOwn(categories, story.category) || story.category === 'all' || !safeUrl(story.sourceUrl) ||
         !Number.isFinite(Date.parse(story.publishedAt)) ||
         ![story.sourceName, story.title?.tr, story.title?.en, story.summary?.tr, story.summary?.en]
           .every(value => typeof value === 'string' && value.trim())) {
@@ -84,11 +85,15 @@ function timestamp(value, withTime = false) {
 }
 
 function publication(story) {
+  if (story.origin === 'fixture') return '<p class="publication">' + copy('Yerel test örneği · Yayın tarihi yok','Local test fixture · No publication date') + '</p>';
   return `<div class="publication"><a href="${escape(story.sourceUrl)}" data-story-source>${escape(story.sourceName)}</a>${timestamp(story.publishedAt)}</div>`;
 }
 
 function meta(story) {
-  return `<div class="meta">${copy(...categories[story.category])}</div>`;
+  const label = editorialLabels[story.editorialLabel];
+  const local = story.origin === 'fixture' ? copy('TEST ÖRNEĞİ','TEST FIXTURE') :
+    story.origin === 'local-review' ? copy('YEREL İNCELEME','LOCAL REVIEW') : '';
+  return `<div class="meta">${copy(...categories[story.category])}${label ? ' · ' + copy(...label) : ''}${local ? ' · ' + local : ''}</div>`;
 }
 
 function mediaImage(item, { thumbnail = false, eager = false, sizes = '100vw' } = {}) {
@@ -96,7 +101,7 @@ function mediaImage(item, { thumbnail = false, eager = false, sizes = '100vw' } 
   const source = thumbnail ? small : item.imageUrl;
   const variants = !thumbnail && small !== source && Number.isInteger(item.width) && item.width > 480
     ? ` srcset="${small} 480w, ${source} ${item.width}w" sizes="${sizes}"` : '';
-  return `<img src="${source}"${variants} alt="${escape(item.altText.tr)}"
+  return `<img${item.mediaType === 'brand-mark' ? ' class="editorial-brand-image"' : ''} src="${source}"${variants} alt="${escape(item.altText.tr)}"
     data-alt-tr="${escape(item.altText.tr)}" data-alt-en="${escape(item.altText.en)}"
     ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
@@ -104,7 +109,7 @@ function mediaImage(item, { thumbnail = false, eager = false, sizes = '100vw' } 
 function storyImage(story, options = {}, localReview = false) {
   const item = approvedMedia(story, localReview).find(media => media.mediaType !== 'video' && mediaAsset(media.imageUrl));
   return item ? mediaImage(item, options)
-    : `<img src="/portal/category-${story.category}.svg" alt="" ${options.eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+    : `<img src="/portal/category-${Object.hasOwn(marks,story.category) ? story.category : 'guides'}.svg" alt="" ${options.eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
 
 function video(item) {
@@ -116,11 +121,11 @@ function video(item) {
 }
 
 function mediaCaption(item) {
-  return `${item.mediaType === 'editorial-illustration' ? copy('Temsili illüstrasyon', 'Editorial illustration') + ' · ' : ''}
+  return `${item.mediaType === 'brand-mark' ? copy('Marka görseli','Brand image') + ' · ' : item.representative ? copy('Temsili fotoğraf','Representative photo') + ' · ' : item.mediaType === 'editorial-illustration' ? copy('Temsili illüstrasyon', 'Editorial illustration') + ' · ' : ''}
     ${escape(item.credit)} · <a href="${escape(item.sourceUrl)}">${copy('Görsel kaynağı', 'Media source')}</a>
     ${item.licenseUrl === 'https://www.pexels.com/license/' ? ' · <a href="https://www.pexels.com/">Pexels</a>' : ''}
-    ${['https://pixabay.com/service/license-summary/','https://www.pexels.com/license/'].includes(item.licenseUrl)
-      ? ` · <a href="${item.licenseUrl}">${copy('Lisans', 'License')}</a>` : ''}`;
+    ${safeUrl(item.licenseUrl) ? ` · <a href="${escape(item.licenseUrl)}">${escape(item.license)}</a>` : ''}
+    ${item.transformed ? ' · ' + copy('Yeniden boyutlandırıldı ve WebP biçimine dönüştürüldü','Resized and converted to WebP') : ''}`;
 }
 
 function gallery(record, className = '') {
@@ -204,7 +209,16 @@ export function renderPortal(root, useLocalStatus = false, stories = approvedNew
   const status = statusEdition(root, useLocalStatus);
   const announcement = stories.find(story => story.id === 'loopwords-launch');
   const latest = stories.filter(story => story !== announcement);
-  const featured = [latest[0], announcement, ...latest.slice(1)].filter(Boolean).slice(0, 5);
+  const featured = [];
+  const candidates = [...latest];
+  while (featured.length < 4 && candidates.length) {
+    const score = item => (item.origin === 'local-review' ? 200 : 0) +
+      (Number.isFinite(item.topicScore) && Date.now() - Date.parse(item.publishedAt) <= 72 * hour ? item.topicScore : 0) +
+      (approvedMedia(item).length ? 5 : 0) - 24 * featured.filter(other => other.category === item.category).length;
+    candidates.sort((a,b) => score(b)-score(a) || b.publishedAt.localeCompare(a.publishedAt));
+    featured.push(candidates.shift());
+  }
+  if (announcement) featured.splice(Math.min(1,featured.length),0,announcement);
   const readStory = copy('Haberi incele', 'Read the story');
   const slides = featured.map((story, index) => `<article class="feature" data-category="${story.category}" aria-label="${index + 1} / ${featured.length}">
     <div class="feature-content">${meta(story)}
@@ -219,20 +233,29 @@ export function renderPortal(root, useLocalStatus = false, stories = approvedNew
       <button class="icon-button" type="button" data-direction="1" aria-controls="headline-track" aria-label="Sonraki manşet">›</button>
       <button class="headline-play" type="button" aria-controls="headline-track">${copy('Duraklat', 'Pause')}</button>
     </div></div>`;
-  const brief = `<aside class="brief"><h2>${copy('Son Gelişmeler', 'Latest Updates')}</h2><div class="brief-list">${stories.slice(0, 4).map(story =>
+  const recent = stories.slice(0,8);
+  const leadIds = new Set(featured.map(story=>story.id));
+  const updates = [...recent.filter(story=>!leadIds.has(story.id)), ...recent.filter(story=>leadIds.has(story.id))].slice(0,4);
+  const brief = `<aside class="brief"><h2>${copy('Son Gelişmeler', 'Latest Updates')}</h2><div class="brief-list">${updates.map(story =>
     `<article class="brief-card" data-category="${story.category}">${storyImage(story, { thumbnail: true })}<div>${meta(story)}<h3>${link(story, copy(story.title.tr, story.title.en))}</h3>${publication(story)}</div></article>`).join('')}</div></aside>`;
-  const filters = Object.entries(categories).filter(([id]) => id !== 'guides').map(([id, [tr, en]]) =>
+  const filters = Object.entries(categories).map(([id, [tr, en]]) =>
     `<button type="button" data-category="${id}" aria-pressed="${id === 'all'}" ${localized(tr, en)}>${escape(tr)}</button>`).join('');
-  const cards = stories.map((story, index) => `<article class="news-card${index === 0 ? ' news-wide' : ''}" id="story-${story.id}" data-category="${story.category}" data-published="${Date.parse(story.publishedAt)}" data-priority="${priority(story)}">
-    ${index < 3 ? `<a class="news-thumb" href="${articleUrl(story)}" tabindex="-1" aria-hidden="true">${storyImage(story, { thumbnail: true })}</a>` : ''}
+  const cards = stories.map((story, index) => `<article class="news-card${index === 0 ? ' news-wide' : ''}" id="story-${story.id}" data-category="${story.category}" data-published="${Date.parse(story.publishedAt) || 0}" data-priority="${priority(story)}">
+    ${(index < 3 || approvedMedia(story).length) ? `<a class="news-thumb" href="${articleUrl(story)}" tabindex="-1" aria-hidden="true">${storyImage(story, { thumbnail: true })}</a>` : ''}
     <div class="card-copy">${meta(story)}<h3>${link(story, copy(story.title.tr, story.title.en))}</h3>${publication(story)}${details(story)}
     <div class="story-link">${link(story, readStory)}</div></div></article>`).join('');
-  const sections = { featured: featuredHtml, brief, ticker: status.ticker, filters, cards,
+  const trending = latest.filter(story => Number.isFinite(story.topicScore) && (story.origin !== undefined || Date.now() - Date.parse(story.publishedAt) <= 72 * hour))
+    .sort((a,b)=>Number(leadIds.has(a.id))-Number(leadIds.has(b.id)) || b.topicScore-a.topicScore).slice(0,4);
+  const trendingHtml = trending.length ? `<section class="popular-news" aria-labelledby="popular-title">
+    <h2 id="popular-title">${copy('Gündemdeki Konular','Trending Topics')}</h2>
+    <div class="popular-grid">${trending.map(story=>`<article>${storyImage(story,{thumbnail:true})}<div>${meta(story)}
+      <h3>${link(story,copy(story.title.tr,story.title.en))}</h3>${publication(story)}</div></article>`).join('')}</div></section>` : '';
+  const sections = { featured: featuredHtml, brief, ticker: status.ticker, filters, cards, trending: trendingHtml,
     'video-strip': videoStrip(videos), 'radar-strip': radarStrip(), 'tools-strip': homepageTools(), 'security-strip': homepageSecurity() };
   return replaceHeader(readFileSync(new URL('index.html', root), 'utf8'), '/')
     .replace('<aside class="bulletin"', `<aside class="bulletin"${status.ticker ? '' : ' hidden'}`)
     .replace('<body>', `<body data-status-expires="${status.expires}">`)
-    .replace(/<!-- (featured|brief|ticker|filters|cards|video-strip|radar-strip|tools-strip|security-strip) -->/g, (_, section) => sections[section]);
+    .replace(/<!-- (featured|brief|ticker|filters|cards|trending|video-strip|radar-strip|tools-strip|security-strip) -->/g, (_, section) => sections[section]);
 }
 
 function header(current) {
@@ -289,13 +312,22 @@ function page(route, title, description, content, attrs = '', articleMeta = '') 
 function articlePage(story, stories, reviewRoutes = new Map()) {
   const route = articleUrl(story);
   const [tr, en] = [story.title.tr, story.title.en];
-  const related = stories.filter(other => other !== story)
-    .sort((a, b) => Number(b.category === story.category) - Number(a.category === story.category)).slice(0, 3);
+  const ignored = new Set(['with','from','this','that','more','report','reports','reportedly','adds','news','after','through','new']);
+  const words = item => new Set((item.sourceHeadline ?? item.title.en).toLowerCase().match(/[\p{L}\d]{4,}/gu)?.filter(word=>!ignored.has(word)) ?? []);
+  const lead = words(story);
+  const related = stories.filter(other => other !== story).map(other=>({
+    other, score: [...words(other)].filter(word=>lead.has(word)).length * 3 + Number(other.category === story.category) * 2
+  })).filter(row=>row.score >= 5).sort((a,b)=>b.score-a.score || b.other.publishedAt.localeCompare(a.other.publishedAt))
+    .slice(0,3).map(row=>row.other);
   const paragraphs = story.body.tr.map((paragraph, index) =>
     `<p ${localized(paragraph, story.body.en[index])}>${escape(paragraph)}</p>`).join('');
-  const localReview = reviewRoutes.has(story.id);
+  const localReview = reviewRoutes.has(story.id) || story.origin === 'local-review' || story.origin === 'fixture';
   const cover = approvedMedia(story, localReview).find(item => item.mediaType !== 'video' && mediaAsset(item.imageUrl));
   const rest = { media: (story.media ?? []).filter(item => item !== cover) };
+  const references = (story.references ?? []).filter(ref => safeUrl(ref.url));
+  const reviewNotice = story.reviewValidation === 'pass'
+    ? copy('Groq doğrulaması geçti · Sahip incelemesi bekliyor','Groq validation passed · Owner review pending')
+    : story.reviewValidation ? copy('Groq taslağı · Doğrulama geçmedi, yalnız inceleme','Groq draft · Validation failed, review only') : '';
   const caption = cover
     ? `<figcaption>${mediaCaption(cover)}${cover.localReview ? ' · ' + copy('Görsel incelemesi bekleniyor', 'Image review pending') : ''}</figcaption>`
     : `<figcaption>${copy('Kategori illüstrasyonu', 'Category illustration')}</figcaption>`;
@@ -312,19 +344,23 @@ function articlePage(story, stories, reviewRoutes = new Map()) {
     <article class="article-main" data-category="${story.category}">
       <a class="back-link" href="/#latest">${copy('Haber akışına dön', 'Back to news')}</a>
       ${meta(story)}<h1>${copy(tr, en)}</h1>
+      ${reviewNotice ? `<p class="status-note">${reviewNotice}</p>` : ''}
+      ${story.reviewNote ? `<p class="status-note">${copy(...story.reviewNote)}</p>` : ''}
       ${publication(story)}${story.updatedAt ? `<p class="publication">${copy('Güncellendi', 'Updated')} ${timestamp(story.updatedAt, true)}</p>` : ''}
       <div class="article-summary">${details(story)}</div>
       <figure class="article-cover${cover ? '' : ' is-fallback'}">${storyImage(story, { eager: true, sizes: '(max-width: 760px) 100vw, 850px' }, localReview)}${caption}</figure>
       <div class="article-copy">${paragraphs}${context}${gallery(rest)}</div>
+      ${references.length ? `<section class="article-references"><h2>${copy('Kaynaklar','Sources')}</h2><ul>${references.map(ref =>
+        `<li><a href="${escape(ref.url)}">${escape(ref.name)}</a>${Number.isFinite(Date.parse(ref.publishedAt)) ? ' · ' + timestamp(ref.publishedAt) : ''}</li>`).join('')}</ul></section>` : ''}
       <div class="article-actions"><a class="action-link" href="${escape(story.sourceUrl)}">${copy('Orijinal kaynağı aç', 'Read the original source')}</a>
         <button class="action-link" type="button" data-share="${url}">${copy('Paylaş', 'Share')}</button>
         <a class="action-link" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}">LinkedIn</a>
         <p class="sr-only" data-share-status role="status"></p>
       </div>
     </article>
-    <aside class="article-related"><h2>${copy('İlgili haberler', 'Related stories')}</h2>
-      ${related.map(item => `<article data-category="${item.category}">${meta(item)}<h3><a href="${reviewRoutes.get(item.id) ?? articleUrl(item)}">${copy(item.title.tr, item.title.en)}</a></h3>${timestamp(item.publishedAt)}</article>`).join('')}</aside></div>`,
-    '', localReview ? '' : `<meta property="article:published_time" content="${escape(story.publishedAt)}">
+    ${related.length ? `<aside class="article-related"><h2>${copy('İlgili haberler', 'Related stories')}</h2>
+      ${related.map(item => `<article data-category="${item.category}">${meta(item)}<h3><a href="${reviewRoutes.get(item.id) ?? articleUrl(item)}">${copy(item.title.tr, item.title.en)}</a></h3>${item.origin === 'fixture' ? '' : timestamp(item.publishedAt)}</article>`).join('')}</aside>` : ''}</div>`,
+    '', localReview ? '<meta name="robots" content="noindex, nofollow">' : `<meta property="article:published_time" content="${escape(story.publishedAt)}">
     ${cover ? `<meta property="og:image" content="${escape(domain + cover.imageUrl)}">` : ''}`);
 }
 
@@ -408,8 +444,8 @@ function radarStrip() {
     ${links.map(([hash, tr, en]) => `<a href="/radar/#${hash}">${copy(tr, en)}</a>`).join('')}</nav>`;
 }
 
-export function renderPages(root, useLocalStatus = false, catalog) {
-  const stories = approvedNews(root, catalog);
+export function renderPages(root, useLocalStatus = false, catalog, fixtures = []) {
+  const stories = [...fixtures, ...approvedNews(root, catalog)];
   const freshness = catalog?.editorialFreshness;
   const date = value => Number.isFinite(Date.parse(value))
     ? '<time datetime="' + new Date(value).toISOString() + '">' + new Date(value).toISOString().slice(0,16).replace('T',' ') + ' UTC</time>'
@@ -431,7 +467,7 @@ export function renderPages(root, useLocalStatus = false, catalog) {
     ...renderSecurity(root,page),
     ['/news/index.html', page('/news/', ['Haber Arşivi', 'News Archive'], 'Teknoloji haberleri arşivi.',
       `<section class="page-intro"><h1>${copy('Haber Arşivi', 'News Archive')}</h1>${freshnessNote}</section>
-      <ul>${stories.map(story => `<li>${timestamp(story.publishedAt)} · ${copy(...categories[story.category])} · ${link(story, copy(story.title.tr, story.title.en))}</li>`).join('')}</ul>`)],
+      <ul>${stories.map(story => `<li>${story.origin === 'fixture' ? copy('Test örneği','Test fixture') : timestamp(story.publishedAt)} · ${copy(...categories[story.category])} · ${link(story, copy(story.title.tr, story.title.en))}</li>`).join('')}</ul>`)],
     ...stories.map(story => [articleUrl(story) + 'index.html', articlePage(story, stories)])
   ]);
 }

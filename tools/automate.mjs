@@ -40,7 +40,7 @@ async function collector(file, options=[]) {
     const states=response.stdout.trim().split(/\r?\n/).filter(line=>/^[a-zA-Z0-9 ._/-]+: [a-zA-Z0-9 ()-]+$/.test(line));
     const lastLine = response.stdout.trim().split(/\r?\n/).at(-1);
     const counts = file === 'tools/collect-news.mjs' && lastLine?.startsWith('{') ? JSON.parse(lastLine) : undefined;
-    return {ok:true,states,...(counts ? {discovered:counts.discovered, unique:counts.fresh} : {})};
+    return {ok:true,states,...(counts ? {discovered:counts.discovered, unique:counts.fresh,providers:counts.sources} : {})};
   }catch(error){
     const states = (error.stdout ?? '').trim().split(/\r?\n/).filter(line=>/^[a-zA-Z0-9 ._/-]+: [a-zA-Z0-9 ()-]+$/.test(line));
     return {ok:false,states:states.length ? states : ['Collector failed; existing archive preserved']};
@@ -95,10 +95,12 @@ if (preparePublication && !offline && !fixture) {
   const healthy=new Set(collection?.states.filter(line=>line.includes(': ok (')).map(line=>line.split(':')[0]));
   summary.automatedEdition=collection?.ok && healthy.size
     ? await prepareEdition(raw.articles.filter(item=>healthy.has(item.sourceId)),baseline,
-      {groq:confirmedFree?process.env.GROQ_API_KEY:undefined,pixabay:pixabayKey,sourceCheckAt:raw.collectedAt,
+      {groq:confirmedFree?process.env.GROQ_API_KEY:undefined,pixabay:pixabayKey,sourceCheckAt:raw.collectedAt,commons:true,
         pexels:args.has('--confirm-pexels-free')?process.env.PEXELS_API_KEY:undefined,
         allowTextOnly:args.has('--canary-text-only')})
     : {candidates:0,published:false,reason:'source-outage'};
+  summary.automatedEdition.unavailableCandidates=raw.articles.filter(item=>!healthy.has(item.sourceId))
+    .map(item=>({id:item.id,source:item.sourceId,state:'rejected',code:'source_unavailable'}));
 } else if (collectsNews && mode!=='disabled' && !offline) {
   const candidates=available.filter(item=>(scope!=='security'||item.category==='security')&&
     (!['news','news-videos'].includes(scope)||item.category!=='security')&&(fixture||item.evidence)&&

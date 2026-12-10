@@ -3,31 +3,36 @@ import { execFile } from 'node:child_process';
 import { copyFile, mkdir, readFile, writeFile, rename } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import { draftBatch } from '../draft-news.mjs';
-import { duplicate, sourceIssue, editorialIssue, assessArticle } from './editorial-quality.mjs';
+import { duplicate, editorialIssue } from './editorial-quality.mjs';
+import { editorialBudget, generateValidated } from './editorial-recovery.mjs';
 import { pixabayMedia } from './pixabay.mjs';
 import { pexelsMedia } from './pexels.mjs';
 import { editorialIllustration } from './editorial-illustration.mjs';
+import { commonsMedia, validCommonsCredit } from './commons.mjs';
+import { reasonCode, screenTopics } from './editorial-selection.mjs';
 import { canonicalUrl, fingerprint, readJson, repo, save, state } from './state.mjs';
 
 const run = promisify(execFile);
 const approvedFile = 'content/approved-news.json';
-const digestFor = item => fingerprint([1,item.sourceUrl,item.publishedAt,item.title.en,item.evidence]);
+const digestFor = item => fingerprint([4,item.sourceUrl,item.publishedAt,item.title.en,item.evidence,item.editorialLabel,item.factSheet,item.sourceExcerpts]);
 const priority = item => Math.max(item.priority ?? 0, item.exploited ? 4 : (item.severity?.score ?? 0) >= 7 ? 3 : 0);
 const draftArticle = (item, draft, photo) => ({
   id: item.id, slug: 'source-' + item.id,
   status: 'source-verified', reviewStatus: 'approved', editorialApproval: { type: 'AUTOMATED_VALIDATION', version: 1 },
   category: item.category, sourceName: item.sourceName, sourceUrl: canonicalUrl(item.sourceUrl),
   sourceHeadline: item.sourceHeadline ?? item.title.en, sourceLanguage: item.sourceLanguage ?? 'en',
+  editorialLabel: item.editorialLabel, references: item.references, topicScore: item.topicScore,
   publishedAt: item.publishedAt, dateKind: item.dateKind ?? 'published',
   priority: priority(item), ...(item.cve ? { cve: item.cve } : {}),
   ...(item.severity ? { severity: item.severity } : {}), ...(item.exploited ? { exploited: true } : {}),
   title: { tr: draft.titleTr, en: draft.titleEn }, summary: { tr: draft.summaryTr, en: draft.summaryEn },
   body: { tr: draft.bodyTr, en: draft.bodyEn }, media: [{
-    imageUrl: '/portal/news-' + photo.file, mediaType: 'editorial-illustration',
+    imageUrl: '/portal/news-' + photo.file, mediaType: photo.file.endsWith('.svg') ? 'editorial-illustration' : 'photo',
     credit: photo.credit, sourceUrl: photo.sourceUrl, license: photo.license, licenseUrl: photo.licenseUrl,
     licenseVerificationStatus: 'verified', altText: photo.altText,
     ...(photo.approvedLocal ? {approvedLocal:true} : {}),
+    ...(!photo.approvedLocal || photo.representative ? {representative:true} : {}),
+    ...(photo.transformed ? {transformed:true} : {}),
     ...(photo.thumbnail ? {thumbnail:'/portal/news-'+photo.thumbnail,width:photo.width} : {})
   }]
 });
@@ -52,7 +57,7 @@ export async function stageCatalog(baseline, articles, mediaDirectory, sourceChe
       hosts.includes(source.hostname) && source.pathname.startsWith(prefix));
     const localValid = image?.approvedLocal === true && source?.protocol === 'https:' && image.license && image.credit;
     if (!file?.startsWith(item.id + '-') || image.licenseVerificationStatus !== 'verified' ||
-        !(providerValid || localValid) || source.protocol !== 'https:' ||
+        !(providerValid || localValid || validCommonsCredit(image,source)) || source.protocol !== 'https:' ||
         source.username || source.password || source.port || source.search || source.hash ||
         !image.altText?.tr || !image.altText?.en) throw new Error('Invalid publication media metadata.');
     unique.push(item);
@@ -81,30 +86,30 @@ export async function stageCatalog(baseline, articles, mediaDirectory, sourceChe
   return manifest;
 }
 
-export async function prepareEdition(raw, baseline, { groq, pixabay, pexels, sourceCheckAt, allowTextOnly = false, now = Date.now() }) {
+export async function prepareEdition(raw, baseline, { groq, pixabay, pexels, sourceCheckAt, commons = false, allowTextOnly = false, now = Date.now() }) {
   const previous = await readJson(state, 'editorial-quarantine.json', { records: [] });
   const quarantined = new Map(previous.records.map(item => [item.id,item]));
   const cache = await readJson(state, 'editorial-validated-drafts.json', { records: [] });
   const reusable = new Map(cache.records.map(record => [record.id,record]));
-  const stats = { generationRequests:0, validationRequests:0, groqTokens:0, reusedDrafts:0, duplicates:0, quarantined:0 };
-  const selected = [];
+  const budget = editorialBudget();
+  const stats = { reusedDrafts:0, duplicates:0, quarantined:0 };
+  const priorIssue=item=>{
+    const prior=quarantined.get(item.id);
+    return prior?.fingerprint===fingerprint(item.evidence)&&(!prior.retryAfter||prior.retryAfter>now) ? prior.reason : null;
+  };
+  const {selected,decisions}=screenTopics(raw,baseline.articles,now,3,priorIssue);
+  stats.duplicates=decisions.filter(row=>row.code==='duplicate').length;
+  stats.quarantined=decisions.filter(row=>row.state==='rejected'&&row.code!=='duplicate').length;
+  stats.decisions=decisions;
   const reject = (item, reason, retry = false) => {
     quarantined.set(item.id, { id:item.id, reason, fingerprint:fingerprint(item.evidence),
       ...(retry ? { retryAfter:now + 6 * 3600000 } : {}) });
     stats.quarantined++;
+    const decision=decisions.find(row=>row.id===item.id&&row.source===item.sourceId&&row.state==='selected');
+    if(decision)Object.assign(decision,{state:'rejected',code:reasonCode(reason),detail:reason});
   };
-  const recent = item => now - Date.parse(item.publishedAt) <= 24 * 3600000;
-  for (const item of [...raw].sort((a,b)=>Number(recent(b))-Number(recent(a))||priority(b)-priority(a)||Date.parse(b.publishedAt)-Date.parse(a.publishedAt))) {
-    if (selected.length === 3) break;
-    if (duplicate(item,[...baseline.articles,...selected])) { stats.duplicates++; continue; }
-    const prior = quarantined.get(item.id);
-    if (prior?.fingerprint === fingerprint(item.evidence) && (!prior.retryAfter || prior.retryAfter > now)) continue;
-    const reason = sourceIssue(item, now);
-    if (reason) { reject(item,reason); continue; }
-    selected.push(item);
-  }
   stats.selected=selected.map(item=>({id:item.id,source:item.sourceId,publishedAt:item.publishedAt}));
-  if (!selected.length || !groq) return { ...stats, candidates:0, reason:selected.length ? 'missing-groq-key' : 'no-eligible-candidate' };
+  if (!selected.length || !groq) return { ...stats,...budget, candidates:0, reason:selected.length ? 'missing-groq-key' : 'no-eligible-candidate' };
   const parsed = new Map();
   let groqCoolingDown = false;
   for (const item of selected) {
@@ -116,20 +121,14 @@ export async function prepareEdition(raw, baseline, { groq, pixabay, pexels, sou
     }
     if (groqCoolingDown) { reject(item,'groq-rate-limit',true); continue; }
     try {
-      stats.generationRequests++;
-      const [draft] = await draftBatch([item], { key:groq, confirmedFree:true, fullArticle:true,
-        onUsage: tokens => { stats.groqTokens += tokens; } });
-      const reason = editorialIssue(item,draft);
-      if (reason) { reject(item,reason); continue; }
-      stats.validationRequests++;
-      const verdict = await assessArticle(item,draft,groq);
-      stats.groqTokens += verdict.tokens;
-      if (!verdict.accepted) { reject(item,'factual-or-bilingual-review'); continue; }
+      const {draft,reason} = await generateValidated(item,groq,budget);
+      if (!draft) { reject(item,reason,reason === 'editorial-budget'); continue; }
       parsed.set(item.id,draft);
       reusable.set(item.id,{id:item.id,digest:digestFor(item),draft});
     } catch (error) {
       groqCoolingDown = /^HTTP 429$/.test(error.message);
-      reject(item,groqCoolingDown?'groq-rate-limit':'generation-or-validation-unavailable',true);
+      reject(item,groqCoolingDown?'groq-rate-limit':error.providerCode
+        ? 'validation-provider-'+error.providerCode : 'generation-or-validation-unavailable',true);
     }
   }
   await save('editorial-validated-drafts.json',{records:[...reusable.values()].slice(-90)});
@@ -139,32 +138,40 @@ export async function prepareEdition(raw, baseline, { groq, pixabay, pexels, sou
     return id ? [Number(id)] : [];
   });
   const candidates=selected.filter(item=>parsed.has(item.id));
-  const primary = await pexelsMedia(candidates,pexels,{excluded:publishedMedia.map(item=>item.sourceUrl)});
-  const imageResults = await pixabayMedia(candidates.filter(item=>!primary.selected.has(item.id)),pixabay,
-    { requireRelevance:true, excludedIds:usedImages });
+  const excludeUrls = publishedMedia.map(item=>item.sourceUrl);
   const reusableMedia = await readJson(repo,'content/media-candidates.json',{records:[]});
+  const localImages=new Map();
+  for(const item of candidates){
+    const local=reusableMedia.records.find(record=>record.articleId===item.id&&record.approvedLocal===true&&
+      /^\/portal\/[a-z0-9-]+\.webp$/.test(record.imageUrl??'')&&record.licenseVerificationStatus==='verified'&&
+      !publishedMedia.some(media=>media.imageUrl===record.imageUrl||media.sourceUrl===record.sourceUrl));
+    if(!local)continue;
+    const file=item.id+'-0.webp';
+    await mkdir(new URL('review-media/',state),{recursive:true});
+    await copyFile(new URL(local.imageUrl.slice(1),repo),new URL('review-media/'+file,state));
+    localImages.set(item.id,{...local,file,thumbnail:undefined});
+  }
+  const openMedia = commons ? await commonsMedia(candidates.filter(item=>!localImages.has(item.id)),new URL('review-media/',state),excludeUrls)
+    : {selected:new Map(),stats:{searches:0,downloadRequests:0,downloads:0}};
+  const other = candidates.filter(item=>!localImages.has(item.id)&&!openMedia.selected.has(item.id));
+  const primary = await pexelsMedia(other,pexels,{excluded:excludeUrls});
+  const imageResults = await pixabayMedia(other.filter(item=>!primary.selected.has(item.id)),pixabay,
+    { requireRelevance:true, excludedIds:usedImages });
   const articles = [];
   for (const item of candidates) {
-    let image = primary.selected.get(item.id) ?? imageResults.selected.get(item.id);
+    let image = localImages.get(item.id) ?? openMedia.selected.get(item.id) ?? primary.selected.get(item.id) ?? imageResults.selected.get(item.id);
     if (!image && !allowTextOnly) {
-      const local = reusableMedia.records.find(record=>record.articleId===item.id && record.approvedLocal===true &&
-        /^\/portal\/[a-z0-9-]+\.webp$/.test(record.imageUrl??'') && record.licenseVerificationStatus==='verified' &&
-        !publishedMedia.some(media=>media.imageUrl===record.imageUrl||media.sourceUrl===record.sourceUrl));
-      if (local) {
-        const file=item.id+'-0.webp';
-        await mkdir(new URL('review-media/',state),{recursive:true});
-        await copyFile(new URL(local.imageUrl.slice(1),repo),new URL('review-media/'+file,state));
-        image={...local,file,thumbnail:undefined};
-      }
       image ??= await editorialIllustration(item,parsed.get(item.id),new URL('review-media/',state));
     }
     if (!image) { reject(item,pexels||pixabay?'image-unavailable-or-irrelevant':'unattended-image-permission-required',true); continue; }
     articles.push(draftArticle(item,parsed.get(item.id),image));
+    const decision=decisions.find(row=>row.id===item.id&&row.source===item.sourceId&&row.state==='selected');
+    if(decision)decision.state='validated';
     quarantined.delete(item.id);
   }
   await save('editorial-quarantine.json',{records:[...quarantined.values()].slice(-180)});
   const manifest = await stageCatalog(baseline,articles,new URL('review-media/',state),sourceCheckAt);
-  return { ...stats, validatedText:parsed.size, media:imageResults.stats, pexels:primary.stats,
+  return { ...stats,...budget, validatedText:parsed.size, media:imageResults.stats, pexels:primary.stats, commons:openMedia.stats,
     candidates:articles.length, reason: manifest ? 'validated-package' : 'no-candidate-passed-editorial-and-media-gates', manifest };
 }
 

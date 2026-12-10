@@ -5,6 +5,8 @@ import { pathToFileURL } from 'node:url';
 import { sources } from './news-sources.mjs';
 import { NewsError, requestClient } from './news-fetch.mjs';
 import { canonicalUrl } from './automation/state.mjs';
+import { editorialLabel, topicCategory } from './automation/topics.mjs';
+import { feedText as text, parseFeed } from './news-xml.mjs';
 
 const now = new Date();
 const store = process.env.PORTAL_AUTOMATION_STATE
@@ -12,32 +14,14 @@ const store = process.env.PORTAL_AUTOMATION_STATE
   : new URL('../.wrangler/', import.meta.url);
 const archive = new URL('portal-news.json', store);
 const scope = process.argv[2] || 'all';
-if (!['all', 'general', 'security'].includes(scope)) throw new Error('Invalid news collection scope.');
-const active = sources.filter(source => scope === 'all' || (source.category === 'security') === (scope === 'security'));
+if (!['all', 'general', 'security','turkish'].includes(scope)) throw new Error('Invalid news collection scope.');
+const selectedIds=new Set(process.argv.slice(3));
+if ([...selectedIds].some(id=>!sources.some(source=>source.id===id))) throw new Error('Invalid source ID');
+const active = sources.filter(source => (!selectedIds.size||selectedIds.has(source.id)) && (scope === 'all' ||
+  (scope === 'turkish' ? source.language === 'tr' || source.topicAnchors?.length : (source.category === 'security') === (scope === 'security'))));
 const request = requestClient({ requests: active.length * 2 });
 const limitPerSource = 3;
 const headers = { 'User-Agent': 'erdoganozdemir-portal-preview/1.0', Accept: 'application/rss+xml, application/json, application/xml' };
-
-const entities = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
-function text(value = '') {
-  return value.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
-    .replace(/<[^>]*>/g, ' ')
-    .replace(/&(#x[\da-f]+|#\d+|amp|lt|gt|quot|apos|nbsp);/gi, (match, entity) => {
-      if (entity[0] !== '#') return entities[entity.toLowerCase()] ?? match;
-      const hex = entity[1].toLowerCase() === 'x';
-      const point = Number.parseInt(entity.slice(hex ? 2 : 1), hex ? 16 : 10);
-      return point > 0 && point <= 0x10FFFF && !(point >= 0xD800 && point <= 0xDFFF) ? String.fromCodePoint(point) : '';
-    }).replace(/\s+/g, ' ').trim();
-}
-
-function rss(payload) {
-  if (!/<rss(?:\s|>)/i.test(payload)) throw new NewsError('expected an RSS document');
-  return Array.from(payload.matchAll(/<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/gi), ([, item]) => {
-    const field = (tag) => text(item.match(new RegExp('<' + tag + '(?:\\s[^>]*)?>([\\s\\S]*?)</' + tag + '>', 'i'))?.[1]);
-    const excerpt = field('description');
-    return { title: field('title'), url: field('link'), date: field('pubDate'), evidence: excerpt.length <= 450 ? excerpt : null };
-  });
-}
 
 function nvd(record) {
   const { id, published, metrics = {}, vulnStatus } = record.cve;
@@ -57,8 +41,16 @@ function nvd(record) {
 }
 
 function decode(source, payload) {
-  if (source.format === 'rss') return rss(payload);
+  if (['rss','atom'].includes(source.format)) return parseFeed(payload,{base:source.url,format:source.format==='atom'?'atom':undefined});
   const data = JSON.parse(payload);
+  if (source.format === 'steam-announcement') {
+    if (data.appnews?.appid !== source.appId) throw new NewsError('unexpected Steam app');
+    return data.appnews.newsitems.filter(item => item.feedname === 'steam_community_announcements' &&
+      Number.isSafeInteger(item.date)).map(item => ({
+      title:item.title,url:item.url,date:new Date(item.date*1000).toISOString(),
+      evidence:text(String(item.contents ?? '').replace(/\[[^\]]*\]/g,' ')).slice(0,450)
+    }));
+  }
   if (source.format === 'github') {
     return data.filter(item => !item.draft && !item.prerelease).map(item => ({
       title: item.name || item.tag_name, url: item.html_url, date: item.published_at
@@ -84,21 +76,31 @@ function decode(source, payload) {
 
 function normalize(source, item) {
   if (!item.title || item.title.length > 350 || !item.date || !URL.canParse(item.url)) return null;
+  if (source.titleFilter && !source.titleFilter.test(item.title)) return null;
   const url = new URL(item.url);
-  if (url.protocol !== 'https:' || url.username || url.password) return null;
+  if(source.upgradeFeedLinks && source.hosts.includes(url.host) && url.protocol==='http:') url.protocol='https:';
+  if (url.protocol !== 'https:' || url.port || url.username || url.password) return null;
   if (source.hosts && !source.hosts.includes(url.host)) return null;
+  if (source.pathPrefix && !url.pathname.startsWith(source.pathPrefix)) return null;
   url.hash = '';
   for (const key of [...url.searchParams.keys()]) if (/^utm_|^fbclid$|^gclid$/i.test(key)) url.searchParams.delete(key);
   url.searchParams.sort();
   const date = new Date(item.date);
   if (!Number.isFinite(date.getTime()) || date > now) return null;
+  const normalizedHeadline = item.title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ');
+  const topicAnchor = source.topicAnchors?.find(anchor=>normalizedHeadline.includes(anchor));
   return {
     id: createHash('sha256').update(item.cve || canonicalUrl(url.href)).digest('hex').slice(0, 16),
-    status: 'source-verified', reviewStatus: 'pending-review', category: source.category, sourceId: source.id, sourceName: source.name,
+    status: 'source-verified', reviewStatus: 'pending-review',
+    category: ['security','guides'].includes(source.category) ? source.category : topicCategory(item.title, source.category === 'cloud' && source.id === 'apple' ? 'mobile' : source.category),
+    sourceId: source.id, sourceName: source.name,
+    discoveryOnly: Boolean(source.discoveryOnly), publisherGroup: source.publisherGroup ?? (source.id === 'msrc' || source.id === 'azure' ? 'microsoft' : source.id),
+    editorialLabel: editorialLabel(item.title, !source.discoveryOnly),
+    ...(topicAnchor ? {topicAnchor} : {}),
     sourceLanguage: source.language ?? 'en',
-    sourceUrl: url.href, publishedAt: date.toISOString(), dateKind: item.dateKind || 'published',
+    sourceUrl: url.href, publishedAt: date.toISOString(), dateKind: source.revisionFeed ? 'updated' : item.dateKind || 'published',
     sourceHeadline: item.title, title: source.language === 'tr' ? { en: item.title, tr: item.title } : { en: item.title, tr: null },
-    summary: { en: null, tr: null }, evidence: item.evidence || null,
+    summary: { en: null, tr: null }, evidence: source.discoveryOnly ? null : (item.evidence || null),
     ...(item.cve ? { cve: item.cve, severity: item.severity ?? null, exploited: item.exploited ?? null } : {})
   };
 }
@@ -128,16 +130,26 @@ const results = await Promise.all(active.map(async (source) => {
     const token = process.env.GITHUB_TOKEN;
     const github = new URL(url).origin === 'https://api.github.com' && token;
     const payload = await request(url, github ? { headers:{...headers,Authorization:'Bearer '+token},redirect:'error' } : { headers });
-    const articles = decode(source, payload).map(item => normalize(source, item)).filter(Boolean)
-      .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, limitPerSource);
-    return { source: source.id, articles, status: articles.length ? 'ok' : 'empty' };
+    const decisions = decode(source, payload).map((item,index) => ({
+      index,record:normalize(source,item),
+      code:source.titleFilter && !source.titleFilter.test(item.title) ? 'source_policy' : 'invalid_metadata'
+    }));
+    const articles = decisions.flatMap(item=>item.record?[item.record]:[])
+      .sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt)).slice(0,limitPerSource);
+    const rejected=decisions.filter(item=>!item.record).map(({index,code})=>({index,code}));
+    return {source:source.id,articles,rejected,status:articles.length?'ok':'empty'};
   } catch (error) {
-    return { source: source.id, articles: [], status: error instanceof NewsError ? error.message : 'unsupported response' };
+    return { source: source.id, articles: [], status: error instanceof NewsError ? error.message : error instanceof SyntaxError ? 'invalid JSON response' : 'unexpected source schema' };
   }
 }));
 
 const fresh = results.flatMap(result => result.articles);
 for (const result of results) console.log(result.source + ': ' + result.status + ' (' + result.articles.length + ')');
+const sourceReport=results.map(({source,status,articles,rejected})=>({
+  source,status,count:articles.length,...(rejected ? {rejected} : {code:'source_unavailable'})
+}));
+await mkdir(store, {recursive:true});
+await writeFile(new URL('portal-source-report.json',store),JSON.stringify({checkedAt:now.toISOString(),sources:sourceReport})+'\n');
 if (!fresh.length) {
   console.error('No fresh records. The existing local archive is preserved.');
   process.exitCode = 1;
@@ -154,5 +166,5 @@ if (!fresh.length) {
   await writeFile(temp, JSON.stringify({ collectedAt: now.toISOString(), articles }, null, 2) + '\n', { flag: 'wx' });
   await rename(temp, archive);
   const counts = articles.reduce((result, item) => ({ ...result, [item.category]: (result[item.category] ?? 0) + 1 }), {});
-  console.log(JSON.stringify({ discovered: fresh.length, fresh: deduplicate(fresh).length, archived: articles.length, categories: counts }));
+  console.log(JSON.stringify({ discovered: fresh.length, fresh: deduplicate(fresh).length, archived: articles.length, categories: counts, sources:sourceReport.map(({rejected,...entry})=>({...entry,rejected:rejected?.length??0})) }));
 }
