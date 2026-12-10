@@ -4,3 +4,8 @@ export function probabilityLabel(value) {
   if(value>0&&Number(rendered)===0) return '<0.01%';
   return rendered+'%';
 }
+
+export function freshnessAge(value, now = Date.now()) {
+  const age = now - Date.parse(value);
+  return Number.isFinite(age) && age >= 0 ? {hours:Math.floor(age / 3600000), stale:age >= 48 * 3600000} : null;
+}

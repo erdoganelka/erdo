@@ -53,6 +53,29 @@ export async function nvdWindow(get, cursor, through) {
   return rows;
 }
 
+// Three contiguous windows maximum. A failed interval never advances its cursor.
+export async function catchUpNvd(get, start, target, apply, limit = 3) {
+  let cursor = start;
+  let raw = 0;
+  try {
+    for (let window = 0; window < limit && cursor < target; window++) {
+      let through = Math.min(target, cursor + 2 * sixHours);
+      let rows = await nvdWindow(get, cursor, through);
+      if (rows === null) {
+        through = Math.min(through, cursor + sixHours / 2);
+        rows = await nvdWindow(get, cursor, through);
+      }
+      if (rows === null) throw Error('NVD window exceeds bounded page budget');
+      apply(rows);
+      raw += rows.length;
+      cursor = through;
+    }
+    return { cursor, raw, failed: false };
+  } catch {
+    return { cursor, raw, failed: true };
+  }
+}
+
 export function kevCatalog(bytes) {
   const data=json(bytes);
   if (!date(data.dateReleased)||!Array.isArray(data.vulnerabilities)||data.count<1000||

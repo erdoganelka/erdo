@@ -6,6 +6,6 @@
   "preview_urls": false,
   "observability": { "enabled": true },
   "triggers": {
-    "crons": ["17 0,6,12,18 * * *", "47 0,6,12,18 * * *"]
+    "crons": ["17 0,6,12,18 * * *", "47 0,6,12,18 * * *", "43 2,8,14,20 * * *"]
   }
 }

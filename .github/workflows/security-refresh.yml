@@ -1,4 +1,5 @@
 name: Security data refresh
+run-name: Security refresh ${{ inputs.scheduled_trigger_at || github.event_name }}
 on:
   workflow_dispatch:
     inputs:
@@ -6,6 +7,10 @@ on:
         description: Publish a validated security refresh on master when approved
         type: boolean
         default: false
+      scheduled_trigger_at:
+        description: Scheduled UTC timestamp supplied by the Cloudflare scheduler
+        type: string
+        default: ''
   pull_request:
     types: [opened]
     paths:
@@ -16,6 +21,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: portal-security-refresh
   cancel-in-progress: false
@@ -24,9 +30,9 @@ jobs:
   collect:
     if: >-
       ${{ vars.SECURITY_REFRESH_ACTIVATION != 'paused' && !github.event.repository.private &&
-        ((github.event_name == 'workflow_dispatch' && (!inputs.publish || (github.ref == 'refs/heads/master' && vars.SECURITY_REFRESH_ACTIVATION == 'approved'))) ||
+        ((github.event_name == 'workflow_dispatch' && (!inputs.publish || (github.ref == 'refs/heads/master' && vars.SECURITY_REFRESH_ACTIVATION == 'approved' && (!inputs.scheduled_trigger_at || vars.SECURITY_REFRESH_SCHEDULER == 'cloudflare')))) ||
          (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) ||
-         (github.event_name == 'schedule' && github.ref == 'refs/heads/master' && vars.SECURITY_REFRESH_ACTIVATION == 'approved')) }}
+         (github.event_name == 'schedule' && vars.SECURITY_REFRESH_SCHEDULER != 'cloudflare' && github.ref == 'refs/heads/master' && vars.SECURITY_REFRESH_ACTIVATION == 'approved')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 9
     outputs:
@@ -38,15 +44,6 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
-      - name: Reject scheduled reruns based on superseded snapshots
-        if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish) }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          git fetch --no-tags origin master
-          for file in content/security-snapshot.json content/advisory-snapshot.json; do
-            test "$(git rev-parse "$GITHUB_SHA:$file")" = "$(git rev-parse "FETCH_HEAD:$file")"
-          done
       - name: Set checkpoint cache key
         id: slot
         shell: bash
@@ -56,9 +53,34 @@ jobs:
           path: .wrangler/security-pilot/checkpoint.json
           key: security-checkpoint-v1-${{ github.ref_name }}-${{ steps.slot.outputs.key }}
           restore-keys: security-checkpoint-v1-${{ github.ref_name }}-
-      - run: node tools/refresh-security.mjs
+      - name: Check Cloudflare edition identity and previous completion
+        id: edition
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish && inputs.scheduled_trigger_at != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRIGGER_TIME: ${{ inputs.scheduled_trigger_at }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module -e 'import {securityEdition} from "./scheduler/security-window.mjs"; if (!securityEdition(process.env.TRIGGER_TIME)) process.exit(1)'
+          runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/security-refresh.yml/runs?branch=master&event=workflow_dispatch&status=success&per_page=25")
+          if jq -e --arg name "Security refresh $TRIGGER_TIME" '.workflow_runs | any(.display_title == $name)' <<< "$runs" >/dev/null; then
+            echo 'duplicate=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Reject scheduled reruns based on superseded snapshots
+        if: ${{ steps.edition.outputs.duplicate != 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish)) }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin master
+          for file in content/security-snapshot.json content/advisory-snapshot.json; do
+            test "$(git rev-parse "$GITHUB_SHA:$file")" = "$(git rev-parse "FETCH_HEAD:$file")"
+          done
+      - if: ${{ steps.edition.outputs.duplicate != 'true' }}
+        run: node tools/refresh-security.mjs
       - name: Verify staged data and build
         id: result
+        if: ${{ steps.edition.outputs.duplicate != 'true' }}
         shell: bash
         run: |
           candidate=.wrangler/security-pilot
@@ -77,6 +99,7 @@ jobs:
           path: .wrangler/security-pilot/checkpoint.json
           key: security-checkpoint-v1-${{ github.ref_name }}-${{ steps.slot.outputs.key }}
       - uses: actions/upload-artifact@v4
+        if: ${{ steps.edition.outputs.duplicate != 'true' }}
         with:
           name: security-candidate
           path: |

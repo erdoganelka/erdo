@@ -1,26 +1,61 @@
 import { scheduledEdition } from './window.mjs';
+import { securityEdition } from './security-window.mjs';
 
-const endpoint = 'https://api.github.com/repos/erdoganelka/erdo/actions/workflows/portal-edition.yml/dispatches';
+const workflows = 'https://api.github.com/repos/erdoganelka/erdo/actions/workflows/';
 
 export default {
   async scheduled(controller, env) {
-    const triggerTime = new Date(controller.scheduledTime).toISOString();
-    const window = scheduledEdition(triggerTime);
-    if (!window || controller.cron !== (window.recovery ? '47' : '17') + ' 0,6,12,18 * * *') {
-      console.warn('Ignored unexpected or expired editorial trigger:', triggerTime);
+    const now = Date.now();
+    const record = { event:'editorial_scheduler', scheduledUtc:null, invokedUtc:new Date(now).toISOString(),
+      editionKey:null, trigger:null, guard:'skip', skipReason:null, dispatchHttpStatus:null, dispatchResult:'not-attempted' };
+    const log = () => console.log(JSON.stringify(record));
+    if (!Number.isSafeInteger(controller.scheduledTime) || Math.abs(controller.scheduledTime) > 8.64e15) {
+      record.skipReason = 'invalid-scheduled-time';
+      log();
       return;
     }
-    if (!env.EDITORIAL_DISPATCH_TOKEN) throw new Error('Missing editorial dispatch secret.');
-    const response = await fetch(endpoint, {
-      method: 'POST', redirect: 'error', signal: AbortSignal.timeout(10000),
-      headers: { Authorization: 'Bearer ' + env.EDITORIAL_DISPATCH_TOKEN, Accept: 'application/vnd.github+json',
-        'Content-Type': 'application/json', 'User-Agent': 'erdoganozdemir-editorial-scheduler' },
-      body: JSON.stringify({ ref: 'master', inputs: { scheduled_trigger_at: triggerTime } })
-    });
-    await response.body?.cancel();
-    if (response.status !== 204 && response.status !== 200) {
+    // The configured trigger's scheduled UTC minute identifies the slot.
+    // Cron text is diagnostic metadata and may be formatted differently by the platform.
+    const triggerTime = new Date(Math.floor(controller.scheduledTime / 60000) * 60000).toISOString();
+    record.scheduledUtc = triggerTime;
+    const security = securityEdition(triggerTime, now);
+    const window = security ? {key: security, recovery: false} : scheduledEdition(triggerTime,now);
+    if (!window) {
+      record.skipReason = 'outside-edition-window';
+      log();
+      return;
+    }
+    record.editionKey = window.key;
+    if (security) record.event = 'security_scheduler';
+    record.trigger = window.recovery ? 'recovery' : 'main';
+    record.guard = 'pass';
+    if (!env.EDITORIAL_DISPATCH_TOKEN) {
+      record.skipReason = 'missing-dispatch-secret';
+      log();
+      throw new Error('Missing editorial dispatch secret.');
+    }
+    let response;
+    try {
+      const workflow = security ? 'security-refresh.yml' : 'portal-edition.yml';
+      response = await fetch(workflows + workflow + '/dispatches', {
+        method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(10000),
+        headers: { Authorization: 'Bearer ' + env.EDITORIAL_DISPATCH_TOKEN, Accept: 'application/vnd.github+json',
+          'Content-Type': 'application/json', 'User-Agent': 'erdoganozdemir-editorial-scheduler' },
+        body: JSON.stringify({ ref: 'master', inputs: {
+          scheduled_trigger_at: triggerTime, ...(security ? {publish:true} : {})
+        } })
+      });
+    } catch {
+      record.dispatchResult = 'network-error';
+      log();
+      throw new Error('GitHub dispatch request failed.');
+    }
+    record.dispatchHttpStatus = response.status;
+    record.dispatchResult = response.status === 204 || response.status === 200 ? 'accepted' : 'rejected';
+    log();
+    await response.body?.cancel().catch(()=>{});
+    if (record.dispatchResult === 'rejected') {
       throw new Error('GitHub rejected the editorial dispatch: HTTP ' + response.status);
     }
-    console.log(JSON.stringify({ ...window, triggerTime, status: response.status }));
   }
 };
