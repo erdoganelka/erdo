@@ -1200,10 +1200,116 @@
           "approvedLocal": true
         }
       ]
+    },
+    {
+      "id": "41662e5aecd5b067",
+      "slug": "source-41662e5aecd5b067",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "ai",
+      "sourceName": "OpenAI",
+      "sourceUrl": "https://openai.com/index/investing-in-san-francisco-housing",
+      "sourceHeadline": "Investing in San Francisco",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-10T15:00:00.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "OpenAI, San Francisco Konut Projelerini Canlandırmak İçin 100 Milyon Dolarlık Yatırım Yapar",
+        "en": "OpenAI Invests $100M to Revive San Francisco Housing Projects"
+      },
+      "summary": {
+        "tr": "OpenAI, San Francisco’daki durmuş konut projelerini yeniden başlatmak amacıyla Konut Hızlandırıcı Fonu’na 100 milyon dolarlık kredi desteği sağlamayı taahhüt ediyor.",
+        "en": "OpenAI is pledging up to $100 million in loans to the Housing Accelerator Fund, aiming to unlock stalled construction projects across San Francisco."
+      },
+      "body": {
+        "tr": [
+          "OpenAI, Konut Hızlandırıcı Fonu’na 100 milyon dolarlık kredi desteği taahhüt etti. Bu girişim, San Francisco’da durma noktasına gelen projeleri hedefleyerek yeni inşaatların başlamasını amaçlıyor.",
+          "Finansman, Konut Hızlandırıcı Fonu aracılığıyla sağlanacak krediler şeklinde yapılandırılacak; bu fon, geliştirme projelerini desteklemek için sermayeyi birleştirir. Finansal kaldıraç sunarak, geliştiricilerin riskini azaltır ve proje başlatılmasını kolaylaştırır.",
+          "Bu sermaye akışı, şehrin birçok durmuş projesini açığa çıkararak yüzlerce yeni konut birimi oluşturabilir. Ancak, birim sayısı ve zaman çizelgesi şu anda belirsizdir."
+        ],
+        "en": [
+          "OpenAI announced a commitment of up to $100 million in loans to the Housing Accelerator Fund. The initiative targets projects in San Francisco that have stalled, with the intent of enabling new construction to begin.",
+          "The funding will be structured as loans provided through the Housing Accelerator Fund, which aggregates capital to support development projects. By offering financial leverage, the fund can reduce the risk for developers and facilitate project initiation.",
+          "The infusion of capital is expected to unlock multiple stalled projects across the city, potentially creating hundreds of new housing units. However, the exact number of units and the timeline remain undetermined at this stage."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-41662e5aecd5b067-0.svg",
+          "mediaType": "editorial-illustration",
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/news/source-41662e5aecd5b067/",
+          "license": "First-party editorial illustration",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Kaynak kodu penceresi: OpenAI, San Francisco Konut Projelerini Canlandırmak İçin 100 Milyon Dolarlık Yatırım Yapar",
+            "en": "Source code window: OpenAI Invests $100M to Revive San Francisco Housing Projects"
+          },
+          "approvedLocal": true
+        }
+      ]
+    },
+    {
+      "id": "cf030aa2cfc26279",
+      "slug": "source-cf030aa2cfc26279",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "ai",
+      "sourceName": "OpenAI",
+      "sourceUrl": "https://openai.com/index/honoring-human-rights-defenders",
+      "sourceHeadline": "Honoring human rights defenders",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-10T14:00:00.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "OpenAI, İnsan Hakları Günü’nde İnsan Hakları Savunucuları İçin Yapay Zeka Kaynakları Paylaşıyor",
+        "en": "OpenAI Provides AI Resources for Human Rights Defenders on Human Rights Day"
+      },
+      "summary": {
+        "tr": "OpenAI, İnsan Hakları Savunucularının hesaplarını güvence altına almaları, verilerini yönetmeleri ve endişelerini bildirmeleri için rehberlik sunarak dijital çalışmalarını korumaya yönelik araçlar sağladı.",
+        "en": "OpenAI released guidance for human rights defenders on how to secure accounts, manage data, and report concerns, offering tools to protect their digital work."
+      },
+      "body": {
+        "tr": [
+          "İnsan Hakları Günü’nde OpenAI, yapay zeka kullanan insan hakları savunucularını desteklemek amacıyla bir dizi kaynak duyurdu. Kuruluş, hesap güvenliği, veri yönetimi ve raporlama mekanizmaları için en iyi uygulamaları öne çıkardı.",
+          "Rehberlik, çok faktörlü kimlik doğrulama kurulumundan hassas verilerin şifrelenmesine ve yapay zeka platformlarında gizlilik ayarlarının yapılandırılmasına kadar adım adım talimatlar içeriyor. Ayrıca endişelerin resmi raporlama kanalları aracılığıyla nasıl belgelenip gönderileceği açıklanıyor.",
+          "Bu kaynaklar, dijital ortamlarda insan hakları çalışmalarının güvenliğini ve dayanıklılığını güçlendirmeyi hedefliyor. Araçlar tüm savunucular için erişilebilir olsa da, etkinlikleri bireysel benimseme ve yerel düzenleyici bağlamlara bağlıdır."
+        ],
+        "en": [
+          "On Human Rights Day, OpenAI announced a set of resources aimed at supporting human rights defenders who use artificial intelligence. The organization highlighted best practices for account security, data management, and reporting mechanisms to help protect activists’ digital activities.",
+          "The guidance includes step‑by‑step instructions for setting up multi‑factor authentication, encrypting sensitive data, and configuring privacy settings on AI platforms. It also outlines how to document and submit concerns through official reporting channels.",
+          "These resources aim to strengthen the safety and resilience of human rights work in digital environments. While the tools are available to all defenders, their effectiveness depends on individual adoption and local regulatory contexts."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-cf030aa2cfc26279-0.svg",
+          "mediaType": "editorial-illustration",
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/news/source-cf030aa2cfc26279/",
+          "license": "First-party editorial illustration",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Birbirine bağlı düğümler: OpenAI, İnsan Hakları Günü’nde İnsan Hakları Savunucuları İçin Yapay Zeka Kaynakları Paylaşıyor",
+            "en": "Interconnected nodes: OpenAI Provides AI Resources for Human Rights Defenders on Human Rights Day"
+          },
+          "approvedLocal": true
+        }
+      ]
     }
   ],
   "editorialFreshness": {
-    "sourceCheckAt": "2026-12-10T12:18:09.140Z",
-    "publishedAt": "2026-12-10T12:18:29.364Z"
+    "sourceCheckAt": "2026-12-10T18:18:07.531Z",
+    "publishedAt": "2026-12-10T18:18:46.792Z"
   }
 }
