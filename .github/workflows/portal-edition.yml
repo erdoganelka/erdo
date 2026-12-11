@@ -29,6 +29,9 @@ jobs:
       actions: read
     outputs:
       directory: ${{ steps.edition.outputs.directory }}
+      recover_run: ${{ steps.window.outputs.recover_run }}
+      recover_package: ${{ steps.window.outputs.recover_package }}
+      edition_key: ${{ steps.window.outputs.key || steps.window.outputs.recover_key }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -100,11 +103,33 @@ jobs:
             const r = JSON.parse(fs.readFileSync(".wrangler/automation/release-report-" + process.argv[1] + ".json"));
             const digest = r.automatedEdition?.manifest?.digest;
             if (/^[a-f0-9]{64}$/.test(digest ?? "")) fs.appendFileSync(process.env.GITHUB_OUTPUT, "directory=publication-" + digest + "\n");
+            const terminal = r.automatedEdition?.terminal;
+            if (terminal) {
+              fs.writeFileSync(".wrangler/edition/outcome.json", JSON.stringify({terminal,reason:r.automatedEdition.reason}));
+              fs.appendFileSync(process.env.GITHUB_OUTPUT,"terminal="+terminal+"\n");
+            }
             const claim = JSON.parse(fs.readFileSync(".wrangler/edition/claim.json"));
             fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, ["### Editorial preparation", "", "~~~json",
               JSON.stringify({ ...claim, sources: r.sources.news, discovered: r.editorial.sourceRecords, edition: r.automatedEdition }, null, 2),
               "~~~", ""].join("\n"));
           ' "$COLLECTION_SCOPE"
+      - name: Record preparation step error
+        if: failure() && steps.edition.outcome == 'failure'
+        id: prepare_error
+        run: |
+          echo '{"terminal":"FAILED_WITH_REASON","reason":"preparation-step-error"}' > .wrangler/edition/outcome.json
+          echo 'FAILED_WITH_REASON: preparation-step-error' >> "$GITHUB_STEP_SUMMARY"
+          echo 'terminal=FAILED_WITH_REASON' >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: always() && (steps.edition.outputs.terminal != '' || steps.prepare_error.outputs.terminal != '')
+        with:
+          name: ${{ steps.window.outputs.key }}-${{ steps.edition.outputs.terminal || steps.prepare_error.outputs.terminal }}
+          path: .wrangler/edition/outcome.json
+          include-hidden-files: true
+          retention-days: 3
+      - name: Report preparation failure
+        if: steps.edition.outputs.terminal == 'FAILED_WITH_REASON'
+        run: exit 1
       - uses: actions/upload-artifact@v4
         if: steps.edition.outputs.directory != ''
         with:
@@ -120,40 +145,80 @@ jobs:
             .wrangler/automation/${{ steps.edition.outputs.directory }}/portal/*.svg
   publish:
     needs: prepare
-    if: ${{ vars.PORTAL_PUBLICATION_ACTIVATION == 'approved' && github.ref == 'refs/heads/master' && needs.prepare.outputs.directory != '' }}
+    if: ${{ vars.PORTAL_PUBLICATION_ACTIVATION == 'approved' && github.ref == 'refs/heads/master' && (needs.prepare.outputs.directory != '' || needs.prepare.outputs.recover_run != '') }}
     runs-on: ubuntu-latest
     timeout-minutes: 6
     permissions:
       contents: write
+      actions: read
     env:
       PORTAL_ACTIVATION: ${{ vars.PORTAL_PUBLICATION_ACTIVATION }}
+      RECOVER_RUN: ${{ needs.prepare.outputs.recover_run }}
     steps:
       - uses: actions/checkout@v5
         with:
+          ref: master
           fetch-depth: 0
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
       - uses: actions/download-artifact@v4
         with:
-          name: validated-edition-${{ github.run_attempt }}
+          name: ${{ needs.prepare.outputs.recover_package || format('validated-edition-{0}', github.run_attempt) }}
+          run-id: ${{ needs.prepare.outputs.recover_run || github.run_id }}
+          github-token: ${{ github.token }}
           path: .wrangler/automation
       - name: Preflight, publish and verify
         run: |
           set -euo pipefail
+          mkdir -p .wrangler/edition
+          stage=preflight
+          trap 'printf "%s\n" "$stage" > .wrangler/edition/failed-stage' ERR
           git fetch origin master
           test "$(git rev-parse HEAD)" = "$(git rev-parse origin/master)"
           live=$(node tools/publish-edition.mjs live-sha)
           git merge-base --is-ancestor "$live" HEAD
-          git diff --quiet "$live" HEAD -- . ':(exclude).github/workflows/**' ':(exclude)docs/**'
-          node tools/publish-edition.mjs verify-baseline "$live"
-          node tools/publish-edition.mjs apply
-          node tools/site.mjs --build
-          git add -- content/approved-news.json portal/
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish validated editorial edition'
-          git push origin HEAD:refs/heads/master
+          stage=artifact-or-catalog
+          applied=$(node tools/publish-edition.mjs apply)
+          if [ "$applied" != already-present ]; then
+            stage=build-baseline
+            git diff --quiet "$live" HEAD -- . ':(exclude).github/workflows/**' ':(exclude)docs/**' || test -n "$RECOVER_RUN"
+            node tools/publish-edition.mjs verify-baseline "$live"
+            node tools/site.mjs --build
+            stage=git-publication
+            git add -- content/approved-news.json portal/
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish validated editorial edition'
+            git push origin HEAD:refs/heads/master
+          fi
           sha=$(git rev-parse HEAD)
           echo "Publication commit: $sha" >> "$GITHUB_STEP_SUMMARY"
+          stage=public-verification
           result=$(node tools/publish-edition.mjs verify "$sha")
           echo "$result"
           echo "$result" >> "$GITHUB_STEP_SUMMARY"
+      - name: Record terminal publication result
+        if: always()
+        id: terminal
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          mkdir -p .wrangler/edition
+          terminal=FAILED_WITH_REASON
+          reason=$(cat .wrangler/edition/failed-stage 2>/dev/null || echo setup-download-or-cancellation)
+          verified=null
+          if [ "$JOB_STATUS" = success ]; then
+            terminal=PUBLISHED
+            reason=public-routes-verified
+            verified=$(node -p "require('./.wrangler/automation/validated-publication.json').slugs.length")
+            if [ -n "$RECOVER_RUN" ]; then terminal=RECOVERED; fi
+          fi
+          printf '{"terminal":"%s","run":"%s","reason":"%s","verifiedArticles":%s}\n' "$terminal" "$GITHUB_RUN_ID" "$reason" "$verified" > .wrangler/edition/outcome.json
+          echo "$terminal: $reason" >> "$GITHUB_STEP_SUMMARY"
+          echo "value=$terminal" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.terminal.outputs.value != ''
+        with:
+          name: ${{ needs.prepare.outputs.edition_key }}-${{ steps.terminal.outputs.value }}
+          path: .wrangler/edition/outcome.json
+          include-hidden-files: true
+          retention-days: 3

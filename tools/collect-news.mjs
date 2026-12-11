@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { sources } from './news-sources.mjs';
+import { primaryEditorialIds, sources } from './news-sources.mjs';
 import { NewsError, requestClient } from './news-fetch.mjs';
 import { canonicalUrl } from './automation/state.mjs';
 import { feedText as text, parseFeed } from './news-xml.mjs';
@@ -93,7 +93,7 @@ function normalize(source, item) {
     status: 'source-verified', reviewStatus: 'pending-review',
     category: source.category,
     sourceId: source.id, sourceName: source.name,
-    discoveryOnly: Boolean(source.discoveryOnly || source.releaseDiscoveryOnly || source.revisionFeed || item.dateKind==='updated'), publisherGroup: source.publisherGroup ?? (source.id === 'msrc' || source.id === 'azure' ? 'microsoft' : source.id),
+    discoveryOnly: Boolean(source.discoveryOnly || (source.releaseDiscoveryOnly && !primaryEditorialIds.has(source.id)) || source.revisionFeed || item.dateKind==='updated'), publisherGroup: source.publisherGroup ?? (source.id === 'msrc' || source.id === 'azure' ? 'microsoft' : source.id),
     ...(topicAnchor ? {topicAnchor} : {}),
     sourceLanguage: source.language ?? 'en',
     sourceUrl: url.href, publishedAt: date.toISOString(), dateKind: source.revisionFeed ? 'updated' : item.dateKind || 'published',
@@ -133,7 +133,7 @@ const results = await Promise.all(active.map(async (source) => {
       code:source.titleFilter && !source.titleFilter.test(item.title) ? 'source_policy' : 'invalid_metadata'
     }));
     const articles = decisions.flatMap(item=>item.record?[item.record]:[])
-      .sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt)).slice(0,limitPerSource);
+      .sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt)).slice(0,primaryEditorialIds.has(source.id) ? 5 : limitPerSource);
     const rejected=decisions.filter(item=>!item.record).map(({index,code})=>({index,code}));
     return {source:source.id,articles,rejected,status:articles.length?'ok':'empty'};
   } catch (error) {

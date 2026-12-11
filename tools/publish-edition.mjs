@@ -31,7 +31,7 @@ if (action === 'prepare-controlled') {
   console.log(sha);
 } else if (action === 'apply') {
   const manifest = await applyPublication();
-  console.log('Prepared locally: ' + manifest.slugs.join(', '));
+  console.log(manifest.already ? 'already-present' : 'Prepared locally: ' + manifest.slugs.join(', '));
 } else if (action === 'verify' || action === 'verify-baseline') {
   if (!/^[a-f0-9]{40}$/.test(expected ?? '')) throw new Error('An exact commit SHA is required.');
   const manifest = action === 'verify' ? await readJson(state,'validated-publication.json') : null;

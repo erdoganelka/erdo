@@ -98,7 +98,7 @@ if (preparePublication && !offline && !fixture) {
       {groq:confirmedFree?process.env.GROQ_API_KEY:undefined,pixabay:pixabayKey,sourceCheckAt:raw.collectedAt,
         pexels:args.has('--confirm-pexels-free')?process.env.PEXELS_API_KEY:undefined,
         allowTextOnly:args.has('--canary-text-only')})
-    : {candidates:0,published:false,reason:'source-outage'};
+    : {candidates:0,published:false,terminal:'FAILED_WITH_REASON',reason:'source-outage'};
 } else if (collectsNews && mode!=='disabled' && !offline) {
   const candidates=available.filter(item=>(scope!=='security'||item.category==='security')&&
     (!['news','news-videos'].includes(scope)||item.category!=='security')&&(fixture||item.evidence)&&

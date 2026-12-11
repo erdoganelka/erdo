@@ -1,5 +1,7 @@
 const nvd = new URL('https://services.nvd.nist.gov/rest/json/cves/2.0');
 
+export const primaryEditorialIds = new Set(['nasa','playstation','amd','samsung-tr','google-tr']);
+
 export const sources = [
   { id: 'gamer-tr', releaseDiscoveryOnly:true, name: 'Gamer.com.tr', category: 'gaming', url: 'https://www.gamer.com.tr/feed', format: 'rss', language: 'tr', discoveryOnly: true, hosts: ['www.gamer.com.tr'] },
   { id: 'basin-tech', releaseDiscoveryOnly:true, name: 'Basın Bültenleri Teknoloji', category: 'software', url: 'https://basinbultenleri.com/feed?kategori=teknoloji', format: 'rss', language: 'tr', discoveryOnly: true, publisherGroup: 'basinbultenleri', hosts: ['basinbultenleri.com'] },
