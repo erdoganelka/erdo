@@ -1306,10 +1306,118 @@
           "approvedLocal": true
         }
       ]
+    },
+    {
+      "id": "58d7fa41be5817fe",
+      "slug": "source-58d7fa41be5817fe",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "cloud",
+      "sourceName": "Cloudflare Blog",
+      "sourceUrl": "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos",
+      "sourceHeadline": "What we learned from scaling Git to 40 million repos in 3 months",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-10T14:02:57.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Cloudflare Artifacts GA Olarak Yayına Çıktı, 40 Milyondan Fazla Depoya Destek Veriyor",
+        "en": "Cloudflare Artifacts Goes GA, Supporting Over 40 Million Repositories"
+      },
+      "summary": {
+        "tr": "Cloudflare Artifacts, yalnızca üç ay içinde 40 milyondan fazla depoya destek vererek genel olarak kullanılabilir hale geldi ve ücretsiz tier sunuyor.",
+        "en": "Cloudflare Artifacts is now generally available and free, having been scaled to more than 40 million repositories in just three months."
+      },
+      "body": {
+        "tr": [
+          "Cloudflare, Artifacts hizmetinin artık genel olarak kullanılabilir (GA) olduğunu ve ücretsiz bir katman sunduğunu duyurdu. Platform, sadece üç ay içinde 40 milyondan fazla depoyu işleyebilecek şekilde ölçeklendi, bu da önemli bir büyüme ve kapasite gösteriyor.",
+          "Ölçekleme çabası, büyük sayıda depoyu desteklemek için Cloudflare’ın altyapısını optimize etmeyi içerdi, ölçeklendirilmiş performans ve güvenilirlik sağladı. Ücretsiz katman, geliştiricilerin hizmete maliyetsiz erişim sağlamasına olanak tanır, daha geniş benimsenmeyi teşvik eder.",
+          "Artifacts’ı genel olarak kullanılabilir ve ücretsiz kılmak, Cloudflare’ın geliştirici ekosistemini genişletir, daha fazla ekibin ölçeklenebilir şekilde artefaktları etkin bir şekilde yönetmesini sağlar."
+        ],
+        "en": [
+          "Cloudflare announced that its Artifacts service is now generally available (GA) and includes a free tier. The platform has been scaled to handle more than 40 million repositories within a three‑month period, demonstrating significant growth and capacity.",
+          "The scaling effort involved optimizing Cloudflare’s infrastructure to support a vast number of repositories, ensuring performance and reliability at scale. The free tier allows developers to access the service without cost, encouraging broader adoption.",
+          "By making Artifacts generally available and free, Cloudflare expands its developer ecosystem, enabling more teams to manage artifacts efficiently at scale."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-58d7fa41be5817fe-0.svg",
+          "mediaType": "editorial-illustration",
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/news/source-58d7fa41be5817fe/",
+          "license": "First-party editorial illustration",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Sunucu rafı çizimi: Cloudflare Artifacts GA Olarak Yayına Çıktı, 40 Milyondan Fazla Depoya Destek Veriyor",
+            "en": "Server rack diagram: Cloudflare Artifacts Goes GA, Supporting Over 40 Million Repositories"
+          },
+          "approvedLocal": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-11T12:18:31.718Z"
+    },
+    {
+      "id": "d639f4d01bd2fe48",
+      "slug": "source-d639f4d01bd2fe48",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "gaming",
+      "sourceName": "PlayStation Blog",
+      "sourceUrl": "https://blog.playstation.com/2026/12/10/20261211-top",
+      "sourceHeadline": "[Asia] PlayStation Store: November 2026’s top downloads",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-11T04:44:32.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Grand Theft Auto VI, Kasım Ayında Asya’da PS5 İndirme Listesinde Zirveye Çıktı",
+        "en": "Grand Theft Auto VI Tops PS5 Downloads in Asia for November"
+      },
+      "summary": {
+        "tr": "Kasım ayında Grand Theft Auto VI, Asya genelinde PS5 indirme listelerinde birinci oldu; ardından Phantom Blade Zero geldi.",
+        "en": "In November, Grand Theft Auto VI led PS5 download charts across Asia, followed by Phantom Blade Zero."
+      },
+      "body": {
+        "tr": [
+          "PlayStation Store verileri, Kasım 2026’da Asya’da Grand Theft Auto VI’nın en çok indirilen PS5 başlığı olduğunu, Phantom Blade Zero’nun ise ikinci sırada yer aldığını gösteriyor.",
+          "PlayStation Store’un indirme analitiği, PS5, PS4, PS VR2 ve ücretsiz oyunlardaki kullanıcı etkinliğini izleyerek aylık sıralamalar oluşturdu.",
+          "Sıralama, PS5 platformundaki büyük başlıkların sürdürülebilir popülaritesini gösteriyor."
+        ],
+        "en": [
+          "PlayStation Store data shows Grand Theft Auto VI was the most downloaded PS5 title in Asia during November 2026, with Phantom Blade Zero ranking second.",
+          "The PlayStation Store’s download analytics tracked user activity across PS5, PS4, PS VR2, and free-to-play games, compiling monthly rankings.",
+          "The ranking highlights the sustained popularity of blockbuster titles on the PS5 platform."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-d639f4d01bd2fe48-0.svg",
+          "mediaType": "editorial-illustration",
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/news/source-d639f4d01bd2fe48/",
+          "license": "First-party editorial illustration",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Kaynak kodu penceresi: Grand Theft Auto VI, Kasım Ayında Asya’da PS5 İndirme Listesinde Zirveye Çıktı",
+            "en": "Source code window: Grand Theft Auto VI Tops PS5 Downloads in Asia for November"
+          },
+          "approvedLocal": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-11T12:18:31.718Z"
     }
   ],
   "editorialFreshness": {
-    "sourceCheckAt": "2026-12-10T18:18:07.531Z",
-    "publishedAt": "2026-12-10T18:18:46.792Z"
+    "sourceCheckAt": "2026-12-11T12:18:07.331Z",
+    "publishedAt": "2026-12-11T12:18:31.718Z"
   }
 }
