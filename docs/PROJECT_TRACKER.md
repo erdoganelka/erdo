@@ -1,5 +1,17 @@
 # Proje takibi
 
+## Editoryal üretkenlik ve recovery · Yerel inceleme
+
+11 Aralık Dubai 04:17 koşusu iki adayı doğrulamaya gönderdi ve onaylı paket üretmedi. 10:17 koşusunda aday seçilemedi. İki recovery, önceki edisyon kaydı yüzünden atlandı. GitHub çıktıları aday bazında kesin geçmiş red gerekçesi sunmuyor. 03.9F arşivinde Apple belirsizlik etiketi eksiği ve Tesla doğrulamasında HTTP 400 ayrı nedenler olarak korunuyor.
+
+Yerel replay’de aynı 29 kaynak kaydının kaynak ve tazelik kapılarını geçme sayısı 3’ten 10’a çıktı. Bunlar yayın veya Groq onayı değildir. Mevcut resmî NASA, PlayStation, AMD, Samsung Türkiye ve Google Türkiye akışları birincil kaynak olarak değerlendiriliyor. Söylenti, izin verilmemiş keşif kaynakları, kaynak kanıtı ve olgusal denetimler korunuyor. Kısa olgusal yazılar yapay alt uzunluk sınırlarına takılmıyor. Bir düzeltme aynı 3+3 bütçesine dahil.
+
+Recovery, edisyon kaydını terminal sonuçtan ayırıyor. Doğrulanmış paket korunuyor ve aynı içerik yayındaysa yalnızca canlı doğrulama sürüyor. Gerçek #29 artifact’ı mevcut master kataloğunda yeniden uygulamadan tanındı. Üretim koşusu, sonraki otomatik recovery ve genişleyen Türkçe kaynakların üretim performansı onay ve canlı kanıt bekliyor.
+
+Nothing Lost kayıtları korunur. Ayrı dinamik görsel dalı PARTIAL durumundadır. Türkçe yayın kapsamı ve doğal yazım, gerçek ürün görselleri, güvenlik otomasyonu ve veri doğrulamaları, kota ve eşzamanlı Git riskleri ile ertelenen tasarım ve regresyon maddeleri önceki kayıtlarıyla takipte kalır.
+
+11 Aralık 2026. Editoryal güvenilirlik yayını sahip tarafından onaylandı. İlk doğal edisyon ve recovery kanıtı açık kalır. Görsel keşif dalı ayrı tutulur. WhatsApp ve Telegram bildirimleri ertelenmiş durumdadır.
+
 ## 10 Aralık 2026 · Editoryal edisyon 29
 
 [Ana koşu](https://github.com/erdoganelka/erdo/actions/runs/48614517632) 18:17 UTC edisyonu için iki doğrulanmış haberi `ee7ef96fcc7e148996a7b61bf160945906a8f976` commit'iyle master'a yazdı. 06.1B birleşimi `3a654d0` preflight sırasında zaten canlıydı ve yayın commit'inin doğrudan ebeveynidir. Cloudflare build `dd5ae447-9c6a-4e70-806e-8191724fe175` 18:20:47 UTC'de başarılı oldu. Yayın işi 18:20:51 UTC'de makale detay kontrolündeki `Error: Unexpected public HTTP status.` ile başarısız işaretlendi. O andaki HTTP kodu ve yol logda yok. Sonraki salt okunur kontrol iki makaleyi, dizin ve sitemap kayıtlarını, iki SVG dosyasını ve canlı SHA'yı doğruladı.

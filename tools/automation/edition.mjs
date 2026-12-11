@@ -3,8 +3,8 @@ import { execFile } from 'node:child_process';
 import { copyFile, mkdir, readFile, writeFile, rename } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import { draftBatch } from '../draft-news.mjs';
-import { duplicate, sourceIssue, editorialIssue, assessArticle } from './editorial-quality.mjs';
+import { duplicate, sourceIssue, editorialIssue } from './editorial-quality.mjs';
+import { generateValidated } from './editorial-recovery.mjs';
 import { pixabayMedia } from './pixabay.mjs';
 import { pexelsMedia } from './pexels.mjs';
 import { editorialIllustration } from './editorial-illustration.mjs';
@@ -86,27 +86,56 @@ export async function prepareEdition(raw, baseline, { groq, pixabay, pexels, sou
   const quarantined = new Map(previous.records.map(item => [item.id,item]));
   const cache = await readJson(state, 'editorial-validated-drafts.json', { records: [] });
   const reusable = new Map(cache.records.map(record => [record.id,record]));
-  const stats = { generationRequests:0, validationRequests:0, groqTokens:0, reusedDrafts:0, duplicates:0, quarantined:0 };
+  const stats = { generationRequests:0, validationRequests:0, corrections:0, groqTokens:0, reusedDrafts:0,
+    duplicates:0, quarantined:0, decisions:[] };
+  const decision = (item,stage,code,extras={})=>stats.decisions.push({id:item.id,source:item.sourceId,
+    category:item.category,publisher:item.publisherGroup ?? item.sourceId,stage,code,...extras});
   const selected = [];
+  const eligible = [];
   const reject = (item, reason, retry = false) => {
-    quarantined.set(item.id, { id:item.id, reason, fingerprint:fingerprint(item.evidence),
+    quarantined.set(item.id, { id:item.id, reason, policy:2, fingerprint:fingerprint(item.evidence),
       ...(retry ? { retryAfter:now + 6 * 3600000 } : {}) });
     stats.quarantined++;
   };
   const recent = item => now - Date.parse(item.publishedAt) <= 24 * 3600000;
   for (const item of [...raw].sort((a,b)=>Number(recent(b))-Number(recent(a))||priority(b)-priority(a)||Date.parse(b.publishedAt)-Date.parse(a.publishedAt))) {
-    if (selected.length === 3) break;
-    if (duplicate(item,[...baseline.articles,...selected])) { stats.duplicates++; continue; }
+    if (duplicate(item,[...baseline.articles,...eligible])) { stats.duplicates++; decision(item,'screen','duplicate'); continue; }
     const prior = quarantined.get(item.id);
-    if (prior?.fingerprint === fingerprint(item.evidence) && (!prior.retryAfter || prior.retryAfter > now)) continue;
+    if (prior?.policy===2 && prior.fingerprint === fingerprint(item.evidence) && (!prior.retryAfter || prior.retryAfter > now)) {
+      decision(item,'quarantine',prior.reason);
+      continue;
+    }
     const reason = sourceIssue(item, now);
-    if (reason) { reject(item,reason); continue; }
-    selected.push(item);
+    if (reason) { reject(item,reason); decision(item,'screen',reason); continue; }
+    eligible.push(item);
   }
+  const publishers=new Set();
+  const categories=new Set();
+  stats.eligible=eligible.length;
+  while (eligible.length && selected.length<3) {
+    const group=item=>item.publisherGroup ?? item.sourceId;
+    const newestTier=eligible.filter(item=>recent(item)===recent(eligible[0]));
+    const next=newestTier.find(item=>!publishers.has(group(item))&&!categories.has(item.category))
+      ?? newestTier.find(item=>!publishers.has(group(item))) ?? eligible[0];
+    eligible.splice(eligible.indexOf(next),1);
+    publishers.add(group(next));
+    categories.add(next.category);
+    selected.push(next);
+    decision(next,'rank','selected');
+  }
+  for (const item of eligible) decision(item,'rank','edition-capacity');
   stats.selected=selected.map(item=>({id:item.id,source:item.sourceId,publishedAt:item.publishedAt}));
-  if (!selected.length || !groq) return { ...stats, candidates:0, reason:selected.length ? 'missing-groq-key' : 'no-eligible-candidate' };
+  const unresolved = stats.decisions.some(row=>row.stage==='quarantine' &&
+    /^(?:provider-|(?:generation|validation)-)/.test(row.code));
+  if (!selected.length || !groq) {
+    await save('editorial-quarantine.json',{records:[...quarantined.values()].slice(-180)});
+    return { ...stats, candidates:0,
+      terminal:selected.length || unresolved ? 'FAILED_WITH_REASON' : 'NO_ELIGIBLE_NEWS',
+      reason:selected.length ? 'missing-groq-key' : unresolved ? 'provider-quarantine' : 'no-eligible-candidate' };
+  }
   const parsed = new Map();
   let groqCoolingDown = false;
+  let operationalFailure=false;
   for (const item of selected) {
     const cached = reusable.get(item.id);
     if (cached?.digest === digestFor(item) && !editorialIssue(item,cached.draft)) {
@@ -114,23 +143,17 @@ export async function prepareEdition(raw, baseline, { groq, pixabay, pexels, sou
       stats.reusedDrafts++;
       continue;
     }
-    if (groqCoolingDown) { reject(item,'groq-rate-limit',true); continue; }
-    try {
-      stats.generationRequests++;
-      const [draft] = await draftBatch([item], { key:groq, confirmedFree:true, fullArticle:true,
-        onUsage: tokens => { stats.groqTokens += tokens; } });
-      const reason = editorialIssue(item,draft);
-      if (reason) { reject(item,reason); continue; }
-      stats.validationRequests++;
-      const verdict = await assessArticle(item,draft,groq);
-      stats.groqTokens += verdict.tokens;
-      if (!verdict.accepted) { reject(item,'factual-or-bilingual-review'); continue; }
-      parsed.set(item.id,draft);
-      reusable.set(item.id,{id:item.id,digest:digestFor(item),draft});
-    } catch (error) {
-      groqCoolingDown = /^HTTP 429$/.test(error.message);
-      reject(item,groqCoolingDown?'groq-rate-limit':'generation-or-validation-unavailable',true);
+    if (groqCoolingDown) { decision(item,'validation','provider-quota'); continue; }
+    const result=await generateValidated(item,groq,stats);
+    decision(item,'validation',result.reason ?? 'validated',{attempts:result.attempts});
+    if (!result.draft) {
+      groqCoolingDown=result.reason==='provider-quota';
+      operationalFailure ||= Boolean(result.failed) || result.reason==='editorial-budget';
+      if (result.reason!=='editorial-budget') reject(item,result.reason,result.failed);
+      continue;
     }
+    parsed.set(item.id,result.draft);
+    reusable.set(item.id,{id:item.id,digest:digestFor(item),draft:result.draft});
   }
   await save('editorial-validated-drafts.json',{records:[...reusable.values()].slice(-90)});
   const publishedMedia = baseline.articles.flatMap(item=>item.media??[]);
@@ -165,7 +188,9 @@ export async function prepareEdition(raw, baseline, { groq, pixabay, pexels, sou
   await save('editorial-quarantine.json',{records:[...quarantined.values()].slice(-180)});
   const manifest = await stageCatalog(baseline,articles,new URL('review-media/',state),sourceCheckAt);
   return { ...stats, validatedText:parsed.size, media:imageResults.stats, pexels:primary.stats,
-    candidates:articles.length, reason: manifest ? 'validated-package' : 'no-candidate-passed-editorial-and-media-gates', manifest };
+    candidates:articles.length, ...(!manifest ? {terminal:operationalFailure || parsed.size ? 'FAILED_WITH_REASON':'NO_ELIGIBLE_NEWS'} : {}),
+    reason: manifest ? 'validated-package' : operationalFailure ? 'editorial-infrastructure-or-budget'
+      : parsed.size ? 'unavailable-publication-media' : 'editorial-rejections', manifest };
 }
 
 export async function applyPublication() {
@@ -180,22 +205,46 @@ export async function applyPublication() {
   const stage = new URL(manifest.directory+'/',state);
   const baseline = await readJson(repo,approvedFile);
   const next = await readJson(stage,'catalog.json');
-  if (fingerprint(baseline) !== manifest.base || fingerprint(next) !== manifest.digest ||
-      fingerprint(next.articles.slice(0,baseline.articles.length)) !== fingerprint(baseline.articles) ||
-      next.articles.length <= baseline.articles.length || fingerprint(await readJson(stage,'manifest.json')) !==
+  if (!Array.isArray(manifest.slugs) || !manifest.slugs.length || manifest.slugs.length>3 ||
+      new Set(manifest.slugs).size!==manifest.slugs.length || fingerprint(next) !== manifest.digest ||
+      fingerprint(await readJson(stage,'manifest.json')) !==
         fingerprint(Object.fromEntries(Object.entries(manifest).filter(([key])=>key!=='directory')))) {
-    throw new Error('Publication baseline or validated manifest changed.');
+    throw new Error('Validated manifest changed.');
+  }
+  const approved = next.articles.slice(-manifest.slugs.length);
+  if (approved.some((item,index)=>item.slug!==manifest.slugs[index])) throw new Error('Invalid manifest articles.');
+  const present = approved.map(item=>baseline.articles.find(existing=>existing.slug===item.slug));
+  const payload = ({portalPublishedAt,...item})=>fingerprint(item);
+  const already = present.every((item,index)=>item && payload(item)===payload(approved[index]));
+  const original=next.articles.slice(0,-approved.length);
+  const compatible=fingerprint(original)===fingerprint(baseline.articles.slice(0,original.length));
+  if (!already && (!compatible || approved.some(item=>duplicate(item,baseline.articles)))) {
+    throw new Error('Publication baseline changed or the edition conflicts with the current catalog.');
   }
   for (const image of manifest.media) {
-    if (!/^portal\/news-[a-f0-9]{16}-(?:\d+(?:-small)?\.webp|0\.svg)$/.test(image.path) ||
-        fingerprint((await readFile(new URL(image.path,stage))).toString('base64')) !== image.digest) {
+    if (!/^portal\/news-[a-f0-9]{16}-(?:\d+(?:-small)?\.webp|0\.svg)$/.test(image.path)) {
       throw new Error('Publication media failed its integrity check.');
     }
+    const staged=await readFile(new URL(image.path,stage));
+    if (fingerprint(staged.toString('base64'))!==image.digest) throw new Error('Publication media failed its integrity check.');
+    if (already) {
+      const installed=await readFile(new URL(image.path,repo));
+      // Git can change line endings on checkout; the downloaded artifact was checked byte-for-byte above.
+      const comparable=bytes=>image.path.endsWith('.svg') ? Buffer.from(bytes.toString('utf8').replace(/\r\n/g,'\n')) : bytes;
+      if (!comparable(installed).equals(comparable(staged))) throw new Error('Published media differs from the validated package.');
+    }
   }
+  if (already) return {...manifest,already:true};
   for (const image of manifest.media) await copyFile(new URL(image.path,stage),new URL(image.path,repo));
   const temporary = new URL('content/.approved-news.next',repo);
-  if (next.editorialFreshness) next.editorialFreshness.publishedAt = new Date().toISOString();
-  await writeFile(temporary,JSON.stringify(next,null,2)+'\n');
+  const now=new Date().toISOString();
+  for (const item of approved) item.portalPublishedAt=now;
+  const updated={...baseline, articles:[...baseline.articles,...approved]};
+  if (next.editorialFreshness || baseline.editorialFreshness) {
+    const sourceCheckAt=[next.editorialFreshness?.sourceCheckAt,baseline.editorialFreshness?.sourceCheckAt].filter(Boolean).sort().at(-1);
+    updated.editorialFreshness={sourceCheckAt,publishedAt:now};
+  }
+  await writeFile(temporary,JSON.stringify(updated,null,2)+'\n');
   await rename(temporary,new URL(approvedFile,repo));
   return manifest;
 }

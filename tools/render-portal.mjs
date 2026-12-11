@@ -8,15 +8,19 @@ import { homepageSecurity, renderSecurity } from './render-security.mjs';
 const categories = {
   all: ['Tümü', 'All'], ai: ['Yapay Zekâ', 'AI'], security: ['Siber Güvenlik', 'Cybersecurity'],
   cloud: ['Cloud & Altyapı', 'Cloud & Infrastructure'], oss: ['Açık Kaynak', 'Open Source'],
-  guides: ['Teknik Rehberler', 'Technical Guides'], projects: ['Projelerimiz', 'Our Projects']
+  guides: ['Teknik Rehberler', 'Technical Guides'], projects: ['Projelerimiz', 'Our Projects'],
+  gaming:['Oyun','Gaming'], mobile:['Mobil','Mobile'], hardware:['Donanım','Hardware'],
+  software:['Yazılım','Software'], science:['Bilim','Science'], ev:['Otomotiv','Automotive']
 };
-const marks = { ai: '✦', security: '◇', cloud: '☁', oss: '⌘', guides: '▤', projects: '↗' };
+const marks = { ai: '✦', security: '◇', cloud: '☁', oss: '⌘', guides: '▤', projects: '↗',
+  gaming:'◇',mobile:'▤',hardware:'⌘',software:'⌘',science:'✦',ev:'↗' };
 const statusSources = {
   'Cloudflare Status': 'https://www.cloudflarestatus.com/',
   'GitHub Status': 'https://www.githubstatus.com/',
   'Google Cloud Service Health': 'https://status.cloud.google.com/'
 };
 const hour = 3600000;
+const newsTime = story => Date.parse(story.portalPublishedAt ?? story.publishedAt) || Date.parse(story.publishedAt);
 
 const escape = value => String(value).replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -71,7 +75,7 @@ function approvedNews(root, catalog = read(root, 'content/approved-news.json')) 
   if (!articles.some(story => story.id === 'loopwords-launch' && story.sourceUrl === 'https://erdoganozdemir.com/loopwords/')) {
     throw new Error('Approved LoopWords announcement is missing.');
   }
-  return articles.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+  return articles.sort((a, b) => newsTime(b)-newsTime(a) || Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
 }
 
 function priority(story) {
@@ -215,10 +219,11 @@ export function renderPortal(root, useLocalStatus = false, stories = approvedNew
   const snapshot = read(root,'content/security-snapshot.json');
   const announcement = stories.find(story => story.id === 'loopwords-launch');
   const latest = stories.filter(story => story !== announcement);
-  const featureMedia = story=>experienceVisual(story) ?? representativePhoto(story);
-  const newest = Date.parse(latest[0]?.publishedAt);
-  const recent = latest.filter(story=>newest-Date.parse(story.publishedAt)<=7*24*hour);
-  const featured = recent.find(story=>story.slug==='source-8e6b1c07d0ac437b') ?? recent.find(featureMedia) ?? latest[0] ?? announcement;
+  const featureMedia = story=>experienceVisual(story) ?? representativePhoto(story) ??
+    approvedMedia(story).find(item=>item.mediaType!=='video' && mediaAsset(item.imageUrl));
+  const newest = latest[0] ? newsTime(latest[0]) : 0;
+  const recent = latest.filter(story=>newest-newsTime(story)<=7*24*hour);
+  const featured = latest[0] ?? announcement;
   const pictured = [...recent.filter(story => story !== featured && featureMedia(story)), ...recent.filter(story => story !== featured && !featureMedia(story))].slice(0,3);
   const headline = story => link(story, copy(story.title.tr, story.title.en));
   const photo = (story, options) => {
@@ -258,7 +263,7 @@ export function renderPortal(root, useLocalStatus = false, stories = approvedNew
     copy(tr,en)+'</strong><small>'+copy(subTr,subEn)+'</small></span></a>').join('')+'</nav>';
   const filters = Object.entries(categories).map(([id, [tr, en]]) =>
     `<button type="button" data-category="${id}" aria-pressed="${id === 'all'}" ${localized(tr, en)}>${escape(tr)}</button>`).join('');
-  const cards = stories.map(story => `<article class="news-card" id="story-${story.id}" data-category="${story.category}" data-published="${Date.parse(story.publishedAt)}" data-priority="${priority(story)}"${surfaced.has(story.id)?' data-surfaced':''}>
+  const cards = stories.map(story => `<article class="news-card" id="story-${story.id}" data-category="${story.category}" data-published="${newsTime(story)}" data-priority="${priority(story)}"${surfaced.has(story.id)?' data-surfaced':''}>
     ${meta(story)}<div class="card-copy"><h3>${headline(story)}</h3>${details(story)}</div>${publication(story)}</article>`).join('');
   const sections = { featured: featuredHtml, selections, projects, shortcuts, 'snapshot-metrics':metrics, ticker: status.ticker, filters, cards,
     'video-strip': videoStrip(videos), 'radar-strip': radarStrip(), 'tools-strip': homepageTools(), 'security-strip': homepageSecurity() };

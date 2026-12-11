@@ -4,6 +4,7 @@ import { copyFile, mkdir, mkdtemp, readFile, rm, stat } from 'node:fs/promises';
 import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { test } from 'node:test';
 import { scheduledEdition } from '../../scheduler/window.mjs';
+import { recoveryState } from '../edition-window.mjs';
 
 const workspace = resolve('.wrangler');
 await mkdir(workspace, { recursive:true });
@@ -11,6 +12,7 @@ const temporary = await mkdtemp(join(workspace,'edition-test-'));
 process.env.PORTAL_AUTOMATION_STATE = temporary;
 const { assessArticle, duplicate, editorialIssue, sourceIssue } = await import('./editorial-quality.mjs');
 const { stageCatalog, prepareEdition, applyPublication } = await import('./edition.mjs');
+const { generateValidated } = await import('./editorial-recovery.mjs');
 const { readJson, repo, state, fingerprint } = await import('./state.mjs');
 const catalog = await readJson(repo,'content/approved-news.json');
 const approved = catalog.articles.filter(item=>item.editorialApproval?.type === 'HUMAN_APPROVED');
@@ -40,6 +42,16 @@ test('Primary and recovery cron share an edition key and expire after two hours'
   assert.equal(scheduledEdition('2026-12-05T12:47:00.000Z',Date.parse('2026-12-05T12:30:00Z')),null);
 });
 
+test('Recovery distinguishes active claims, terminal outcomes and reusable packages', () => {
+  const key='edition-claim-2026-12-11-00';
+  const pkg={name:'validated-edition-1'};
+  assert.match(recoveryState(key,'in_progress',[pkg],true).outcome,/^ACTIVE/);
+  assert.equal(recoveryState(key,'completed',[pkg],true).packageName,pkg.name);
+  assert.equal(recoveryState(key,'completed',[pkg,{name:key+'-PUBLISHED'}],true).outcome,'PUBLISHED');
+  assert.equal(recoveryState(key,'completed',[{name:key+'-NO_ELIGIBLE_NEWS'}],true).outcome,'NO_ELIGIBLE_NEWS');
+  assert.match(recoveryState(key,'completed',[{...pkg,expired:true}],true).outcome,/^FAILED_WITH_REASON/);
+});
+
 test('Source URL, freshness, injection and duplicate prevention', () => {
   assert.equal(sourceIssue(evidence, now),null);
   assert.equal(sourceIssue({...evidence,sourceUrl:'https://blog.cloudflare.com.example.net/test'},now),'source-metadata');
@@ -64,7 +76,7 @@ test('A negative model verdict and a provider outage fail closed without contact
     globalThis.fetch = async () => {
       calls++;
       return new Response(JSON.stringify({choices:[{finish_reason:'stop',message:{content:
-        JSON.stringify({supported:false,consistent:true,complete:true,natural:true})}}]}));
+        JSON.stringify({supported:false,contradicted:false,consistent:true,complete:true,natural:true})}}]}));
     };
     assert.equal((await assessArticle(evidence,draft,'fixture-key')).accepted,false);
     globalThis.fetch = async () => {
@@ -73,6 +85,8 @@ test('A negative model verdict and a provider outage fail closed without contact
     };
     const result = await prepareEdition([evidence],catalog,{now,groq:'fixture-key',pixabay:'fixture-key'});
     assert.equal(result.candidates,0);
+    assert.equal(result.terminal,'FAILED_WITH_REASON');
+    assert.equal(result.decisions.at(-1).code,'provider-quota');
     assert.equal(result.quarantined,1);
     assert.equal(result.media.requests,0);
     assert.equal(calls,2);
@@ -119,10 +133,40 @@ test('Approved edition builds with the complete catalog; empty and failed propos
   assert.equal(unavailable.reason,'missing-groq-key');
   const empty = await prepareEdition([],catalog,{now,groq:'fixture-key',pixabay:'fixture-key'});
   assert.equal(empty.candidates,0);
+  assert.equal(empty.terminal,'NO_ELIGIBLE_NEWS');
   assert.equal(empty.generationRequests + empty.validationRequests,0);
   assert.equal((await readJson(state,'validated-publication.json')).digest,manifest.digest);
   assert.deepEqual(await readJson(repo,'content/approved-news.json'),catalog);
   await assert.rejects(applyPublication(), /activation is disabled/);
+  const settings={PORTAL_ACTIVATION:'approved',GITHUB_REF:'refs/heads/master',GITHUB_ACTIONS:'true'};
+  const old=Object.fromEntries(Object.keys(settings).map(key=>[key,process.env[key]]));
+  Object.assign(process.env,settings);
+  try {
+    assert.equal((await applyPublication()).already,true);
+    assert.deepEqual(await readJson(repo,'content/approved-news.json'),catalog);
+  } finally {
+    for(const [key,value] of Object.entries(old)) {
+      if (value===undefined) delete process.env[key]; else process.env[key]=value;
+    }
+  }
+});
+
+test('A short factual draft can be corrected once without exceeding the edition budget', async () => {
+  const short={...draft,bodyTr:['Etiketler eklendi.','Ayarlar gruplanıyor.','Gruplar panelde görünüyor.'],
+    bodyEn:['Tags were added.','Settings can be grouped.','Groups appear on the dashboard.']};
+  assert.equal(editorialIssue(evidence,short),null);
+  const budget={generationRequests:0,validationRequests:0,corrections:0,groqTokens:0};
+  const generated=[];
+  let validated=0;
+  const providers={
+    generate:async (_items,{correction})=>{generated.push(correction);return [short];},
+    validate:async ()=>++validated===1 ? {accepted:false,reasons:['natural'],tokens:3} : {accepted:true,tokens:3}
+  };
+  assert.ok((await generateValidated(evidence,'offline',budget,providers)).draft);
+  assert.equal(generated[1].findings,'writing-unnatural');
+  assert.ok((await generateValidated(evidence,'offline',budget,providers)).draft);
+  assert.equal((await generateValidated(evidence,'offline',budget,providers)).reason,'editorial-budget');
+  assert.deepEqual([budget.generationRequests,budget.validationRequests,budget.corrections],[3,3,1]);
 });
 
 process.once('beforeExit', async () => {
