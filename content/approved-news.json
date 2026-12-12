@@ -1576,10 +1576,118 @@
         }
       ],
       "portalPublishedAt": "2026-12-12T12:18:33.187Z"
+    },
+    {
+      "id": "dadef9197da8f982",
+      "slug": "source-dadef9197da8f982",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "gaming",
+      "sourceName": "PlayStation Blog",
+      "sourceUrl": "https://blog.playstation.com/2026/12/10/behind-the-gran-turismo-7-spec-iv-update-an-interview-with-series-producer-kazunori-yamauchi",
+      "sourceHeadline": "Behind the Gran Turismo 7 Spec IV Update: An Interview with Series Producer Kazunori Yamauchi",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-10T13:00:15.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Gran Turismo 7, Spec IV Güncellemesiyle Yeni Arabalar ve Aile Modu Eklendi",
+        "en": "Gran Turismo 7 Receives Spec IV Update with New Cars and Family Mode"
+      },
+      "summary": {
+        "tr": "Gran Turismo 7 için ücretsiz Spec IV güncellemesi, 10 Aralık'ta yayınlandı; yeni arabalar, klasik bir pist ve yeni Aile Modu ile yeni başlayan sürücülere yardımcı oluyor.",
+        "en": "The free Spec IV update for Gran Turismo 7, released on December 10, adds new car line‑ups, a classic circuit, and a new Family Mode to aid beginner drivers."
+      },
+      "body": {
+        "tr": [
+          "Ücretsiz Gran Turismo 7 Spec IV güncellemesinin 2. bölümü 10 Aralık'ta yayınlandı; yedi yeni araba, yeni düzenlemelerle geri dönen klasik Autumn Ring pist ve oyuncuların sürüş temellerini eğlenceli bir şekilde öğrenmelerine yardımcı olacak Aile Modu eklendi.",
+          "Güncelleme, yedi yeni araba modeli ekliyor ve oyunun mevcut fizik motoru içinde sürüş eğitimleri ve pratik pistleri sunan Aile Modu tanıtıyor.",
+          "Güncelleme, Gran Turismo 7’nin içerik kütüphanesini genişletiyor ve yeni başlayanlar için kullanıcı dostu bir özellik sunarak oyuncu katılımı ve sürdürülmesini artırabilir."
+        ],
+        "en": [
+          "Part 2 of the free Gran Turismo 7 Spec IV update launched on December 10, bringing seven new cars, the return of the classic Autumn Ring circuit with new layouts, and a Family Mode feature designed to help players learn driving fundamentals while having fun.",
+          "The update adds seven new car models and introduces a Family Mode that provides driving tutorials and practice tracks within the game’s existing physics engine.",
+          "The update expands Gran Turismo 7’s content library and offers a beginner-friendly feature, potentially increasing player engagement and retention."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-dadef9197da8f982-0.svg",
+          "mediaType": "editorial-illustration",
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/news/source-dadef9197da8f982/",
+          "license": "First-party editorial illustration",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Kaynak kodu penceresi: Gran Turismo 7, Spec IV Güncellemesiyle Yeni Arabalar ve Aile Modu Eklendi",
+            "en": "Source code window: Gran Turismo 7 Receives Spec IV Update with New Cars and Family Mode"
+          },
+          "approvedLocal": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-12T18:18:31.442Z"
+    },
+    {
+      "id": "2c97200c636fa2ef",
+      "slug": "source-2c97200c636fa2ef",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "mobile",
+      "sourceName": "Samsung Türkiye Newsroom",
+      "sourceUrl": "https://news.samsung.com/tr/samsung-electronics-ces-2027-oncesi-genis-yeni-urun-yelpazesini-the-first-look-etkinliginde-tanitacak",
+      "sourceHeadline": "Samsung Electronics, CES 2027 öncesi geniş yeni ürün yelpazesini “The First Look” etkinliğinde tanıtacak",
+      "sourceLanguage": "tr",
+      "publishedAt": "2026-12-10T11:13:26.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Samsung Electronics, CES 2027 Öncesinde Genişletilmiş Ürün Yelpazesini Tanıtacak",
+        "en": "Samsung Electronics to Showcase Expanded Product Line at CES 2027 Preview Event"
+      },
+      "summary": {
+        "tr": "Samsung Electronics, CES 2027 öncesinde düzenlenen “The First Look” etkinliğinde genişletilmiş ürün yelpazesini tanıtacak.",
+        "en": "Samsung Electronics will unveil its expanded product lineup during the “The First Look” event held before CES 2027."
+      },
+      "body": {
+        "tr": [
+          "Samsung Electronics, dünyanın en büyük tüketici elektroniği ve bilişim teknolojileri fuarı CES® 2027 öncesinde düzenlenen “The First Look” etkinliğinde geniş yeni ürün yelpazesini tanıtacak.",
+          "Etkinlik, Samsung’un tüketici elektroniği ve bilişim çözümlerindeki en son yeniliklerini sergileyecek, şirketin küresel fuara öncülük eden teknolojik gelişmelere olan bağlılığını vurgulayacak.",
+          "Bu duyuru, Samsung’un pazar konumunu güçlendirme ve büyük endüstri etkinliğinden önce öncü ürünleri sergileme stratejisini gösteriyor."
+        ],
+        "en": [
+          "Samsung Electronics announced that it will present a broad new product range at the “The First Look” event held prior to CES® 2027, the world’s largest consumer electronics and information technology trade show.",
+          "The event will feature Samsung’s latest innovations across consumer electronics and IT solutions, highlighting the company’s commitment to advancing technology ahead of the global trade show.",
+          "The announcement signals Samsung’s strategy to strengthen its market presence and showcase cutting‑edge products before the major industry event."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-2c97200c636fa2ef-0.svg",
+          "mediaType": "editorial-illustration",
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/news/source-2c97200c636fa2ef/",
+          "license": "First-party editorial illustration",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Kaynak kodu penceresi: Samsung Electronics, CES 2027 Öncesinde Genişletilmiş Ürün Yelpazesini Tanıtacak",
+            "en": "Source code window: Samsung Electronics to Showcase Expanded Product Line at CES 2027 Preview Event"
+          },
+          "approvedLocal": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-12T18:18:31.442Z"
     }
   ],
   "editorialFreshness": {
-    "sourceCheckAt": "2026-12-12T12:18:05.702Z",
-    "publishedAt": "2026-12-12T12:18:33.187Z"
+    "sourceCheckAt": "2026-12-12T18:18:13.106Z",
+    "publishedAt": "2026-12-12T18:18:31.442Z"
   }
 }
