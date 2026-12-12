@@ -1468,10 +1468,118 @@
         }
       ],
       "portalPublishedAt": "2026-12-12T06:18:40.675Z"
+    },
+    {
+      "id": "87d64e08ad9e1ac6",
+      "slug": "source-87d64e08ad9e1ac6",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "cloud",
+      "sourceName": "Cloudflare Blog",
+      "sourceUrl": "https://blog.cloudflare.com/introducing-cloud-workload-security",
+      "sourceHeadline": "Introducing Cloud Workload Security: A policy check before cloud changes",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-10T14:00:00.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Bulut İş Yükü Güvenliği, Yanlış Yapılandırmaları Olay Öncesi Engelliyor",
+        "en": "Cloud Workload Security Blocks Misconfigurations Before They Happen"
+      },
+      "summary": {
+        "tr": "Yeni güvenlik araçları, dağıtım sonrası ortaya çıkacak yanlış yapılandırmaları önleyerek, riskli bulut API çağrılarını yürütülmeden önce engelliyor.",
+        "en": "New security tools stop risky cloud API calls before they are executed, preventing misconfigurations that would otherwise appear after deployment."
+      },
+      "body": {
+        "tr": [
+          "Çoğu bulut güvenlik çözümü, yanlış yapılandırmaları yalnızca canlı olduklarında tespit eder. Bulut İş Yükü Güvenliği, AWS, Google Cloud ve Cloudflare API çağrılarını yürütülmeden önce inceleyip engelleyerek bunu değiştiriyor.",
+          "Bu yaklaşım, politikaları kontrol eden ve API isteklerini engelleyen bir mekanizma üzerine kurulu, yalnızca uyumlu yapılandırmaların bulut ortamına ulaşmasını sağlar.",
+          "Kaynaktan yanlış yapılandırmaları engelleyerek, kuruluşlar güvenlik ihlali riskini ve maliyetli düzeltme çabalarını azaltır."
+        ],
+        "en": [
+          "Most cloud security solutions detect misconfigurations only after they are live. Cloud Workload Security changes this by inspecting and blocking dangerous AWS, Google Cloud, and Cloudflare API calls before they take effect.",
+          "The approach relies on policy checks that intercept API requests, ensuring that only compliant configurations reach the cloud environment.",
+          "By preventing misconfigurations at source, organizations reduce the risk of security breaches and costly remediation efforts."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-87d64e08ad9e1ac6-0.svg",
+          "mediaType": "editorial-illustration",
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/news/source-87d64e08ad9e1ac6/",
+          "license": "First-party editorial illustration",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Kalkan ve doğrulama işareti: Bulut İş Yükü Güvenliği, Yanlış Yapılandırmaları Olay Öncesi Engelliyor",
+            "en": "Shield and verification mark: Cloud Workload Security Blocks Misconfigurations Before They Happen"
+          },
+          "approvedLocal": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-12T12:18:33.187Z"
+    },
+    {
+      "id": "262bf506e3e1dae9",
+      "slug": "source-262bf506e3e1dae9",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "ai",
+      "sourceName": "OpenAI",
+      "sourceUrl": "https://openai.com/policies/au-privacy-information",
+      "sourceHeadline": "Additional privacy information for Australian users",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-10T12:00:00.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "OpenAI, Avustralyalı Kullanıcılar İçin Ek Gizlilik Bilgisi Yayınladı",
+        "en": "OpenAI Releases Additional Privacy Information for Australian Users"
+      },
+      "summary": {
+        "tr": "OpenAI, Avustralyalı kullanıcıların hesaplarını yönetmek ve hizmetleri kişiselleştirmek için kişisel verileri nasıl kullanabileceğini açıklayan yeni gizlilik bilgilerini yayınladı.",
+        "en": "OpenAI has published new privacy details explaining how its computer programs may use personal data to manage accounts and personalize services for users in Australia."
+      },
+      "body": {
+        "tr": [
+          "Bu duyuru, Avustralya hesaplarına uygulanan özel gizlilik uygulamalarını kullanıcılarla paylaşmak amacıyla yapıldı.",
+          "Bu bilgi, OpenAI’nin gizlilik açıklamalarını bölgesel yasal gerekliliklere uyumlu hale getirme çabalarının bir parçasıdır.",
+          "Kullanıcıların verilerinin nasıl işlendiğini daha iyi anlamalarına ve Avustralya’da OpenAI hizmetlerini kullanma konusunda bilinçli kararlar vermelerine yardımcı olabilir."
+        ],
+        "en": [
+          "The announcement was made to inform users of the specific privacy practices applied to Australian accounts.",
+          "The information is part of OpenAI’s ongoing efforts to align its privacy disclosures with regional legal requirements.",
+          "It may help users better understand how their data is handled and make informed decisions about using OpenAI services in Australia."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-262bf506e3e1dae9-0.svg",
+          "mediaType": "editorial-illustration",
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/news/source-262bf506e3e1dae9/",
+          "license": "First-party editorial illustration",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Kaynak kodu penceresi: OpenAI, Avustralyalı Kullanıcılar İçin Ek Gizlilik Bilgisi Yayınladı",
+            "en": "Source code window: OpenAI Releases Additional Privacy Information for Australian Users"
+          },
+          "approvedLocal": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-12T12:18:33.187Z"
     }
   ],
   "editorialFreshness": {
-    "sourceCheckAt": "2026-12-12T06:18:16.414Z",
-    "publishedAt": "2026-12-12T06:18:40.675Z"
+    "sourceCheckAt": "2026-12-12T12:18:05.702Z",
+    "publishedAt": "2026-12-12T12:18:33.187Z"
   }
 }
