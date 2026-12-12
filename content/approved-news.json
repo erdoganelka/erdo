@@ -1414,10 +1414,64 @@
         }
       ],
       "portalPublishedAt": "2026-12-11T12:18:31.718Z"
+    },
+    {
+      "id": "878e3f83e46c03b9",
+      "slug": "source-878e3f83e46c03b9",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "gaming",
+      "sourceName": "PlayStation Blog",
+      "sourceUrl": "https://blog.playstation.com/2026/12/11/the-music-of-until-dawn-2-composer-revealed-soundtrack-detailed",
+      "sourceHeadline": "The music of Until Dawn 2: composer revealed, soundtrack detailed",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-12T04:08:37.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Until Dawn 2 Canlı Sunumunda Başlık Parçası Açıklandı",
+        "en": "Until Dawn 2 Live Showcase Unveils Title Track"
+      },
+      "summary": {
+        "tr": "Canlı etkinlik, oyunun “Your Eyes” başlık parçasını gösterdi ve Akishima Adası’na yakından bakış sundu.",
+        "en": "The live event revealed the game’s title track “Your Eyes” and offered a closer look at Akishima Island."
+      },
+      "body": {
+        "tr": [
+          "Alamo Drafthouse canlı yayını sırasında, sunum “Your Eyes” başlık parçasını ilk kez yayınladı ve yeni oyun oynanışı, oyuncu paneli ve Akishima Adası hakkında ek bilgiler sundu.",
+          "Etkinlik, izleyiciler için tam bir yeniden oynatma sunmuş ve müzik canlı olarak sergilenmiştir.",
+          "Sunum, atmosferik müziği vurguladı ve oyunun ortamına olan ilgiyi artırdı"
+        ],
+        "en": [
+          "During the Alamo Drafthouse livestream, the showcase premiered the title track “Your Eyes” and showcased new gameplay, a panel with the cast, and additional details about Akishima Island.",
+          "The event featured a full replay available for viewers, and the music was performed live during the showcase.",
+          "The presentation highlighted the atmospheric soundtrack and deepened interest in the game’s setting."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-878e3f83e46c03b9-0.svg",
+          "mediaType": "editorial-illustration",
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/news/source-878e3f83e46c03b9/",
+          "license": "First-party editorial illustration",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Kaynak kodu penceresi: Until Dawn 2 Canlı Sunumunda Başlık Parçası Açıklandı",
+            "en": "Source code window: Until Dawn 2 Live Showcase Unveils Title Track"
+          },
+          "approvedLocal": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-12T06:18:40.675Z"
     }
   ],
   "editorialFreshness": {
-    "sourceCheckAt": "2026-12-11T12:18:07.331Z",
-    "publishedAt": "2026-12-11T12:18:31.718Z"
+    "sourceCheckAt": "2026-12-12T06:18:16.414Z",
+    "publishedAt": "2026-12-12T06:18:40.675Z"
   }
 }
