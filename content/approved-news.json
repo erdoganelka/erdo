@@ -1774,10 +1774,65 @@
         }
       ],
       "portalPublishedAt": "2026-12-12T18:18:31.442Z"
+    },
+    {
+      "id": "0d4448afbc1a7485",
+      "slug": "source-0d4448afbc1a7485",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "gaming",
+      "sourceName": "PlayStation Blog",
+      "sourceUrl": "https://blog.playstation.com/2026/12/11/share-of-the-week-grand-theft-auto-vi",
+      "sourceHeadline": "Share of the Week: Grand Theft Auto VI",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-11T17:00:32.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Grand Theft Auto VI Öne Çıkan Anlar Fanlar Tarafından Paylaşıldı",
+        "en": "Grand Theft Auto VI Highlights Shared by Fans"
+      },
+      "summary": {
+        "tr": "Geçen hafta, oyuncular GTA VI'den favori anlarını sosyal medyada paylaştılar ve öne çıkma şansı elde ettiler.",
+        "en": "Last week, players shared their favorite GTA VI moments on social media for a chance to be featured."
+      },
+      "body": {
+        "tr": [
+          "Oyuncular, #PSshare ve #PSBlog hashtag’lerini kullanarak en iyi GTA VI anlarını paylaşmaya davet edildi. Öne çıkanlar arasında SheikhSadi80’ın Lucia ve Jason ile yat partisi sahnesi, Photomode_Raro’nun aynı karakterlerle motosiklet sürüşü ve adambomb2mk’in yürüyerek ayrılma klibi yer aldı.",
+          "Kampanya, kullanıcı oluşturulmuş içeriği toplamak için sosyal medya paylaşım araçları ve hashtag izleme kullandı.",
+          "İnisiyatif, topluluk katılımını artırdı ve çeşitli oyun anlarını sergiledi."
+        ],
+        "en": [
+          "Players were encouraged to post their best GTA VI moments using #PSshare and #PSBlog. Highlights included SheikhSadi80’s yacht party scene with Lucia and Jason, Photomode_Raro’s motorcycle ride with the same characters, and adambomb2mk’s walk-away clip.",
+          "The campaign leveraged social media sharing tools and hashtag tracking to gather user-generated content.",
+          "The initiative increased community engagement and showcased diverse gameplay moments."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-0d4448afbc1a7485-0.svg",
+          "mediaType": "editorial-illustration",
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/news/source-0d4448afbc1a7485/",
+          "license": "First-party editorial illustration",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Soyut dalga deseni",
+            "en": "Abstract wave pattern"
+          },
+          "approvedLocal": true,
+          "headlineFree": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-13T18:18:40.789Z"
     }
   ],
   "editorialFreshness": {
-    "sourceCheckAt": "2026-12-12T18:18:13.106Z",
-    "publishedAt": "2026-12-12T18:18:31.442Z"
+    "sourceCheckAt": "2026-12-13T18:18:18.542Z",
+    "publishedAt": "2026-12-13T18:18:40.789Z"
   }
 }
