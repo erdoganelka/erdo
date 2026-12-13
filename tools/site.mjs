@@ -9,6 +9,7 @@ import { vendorAssets } from './render-security.mjs';
 import { approvedMedia } from './media.mjs';
 import { safeEditorialSvg } from './automation/editorial-illustration.mjs';
 import { experienceAssets } from './experience.mjs';
+import { editorialImages } from './editorial-images.mjs';
 
 const root = new URL('../', import.meta.url);
 const stage = process.env.PORTAL_PUBLICATION_STAGE
@@ -58,7 +59,8 @@ const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://w
   [...pages.keys()].filter(path => path.endsWith('.html')).map(path => '<url><loc>https://erdoganozdemir.com' + path.replace(/index\.html$/, '') + '</loc></url>').join('\n') +
   '\n</urlset>\n';
 pages.set('/sitemap.xml', sitemap);
-const files = [...pages.keys(), '/style.css', '/erdo_guncel.png', ...portalAssets, ...experienceAssets, ...newsAssets.keys()];
+const files = [...pages.keys(), '/style.css', '/erdo_guncel.png', ...portalAssets, ...experienceAssets,
+  ...editorialImages.map(image => image.imageUrl), ...newsAssets.keys()];
 const directories = new Set();
 for (const file of files) {
   for (let folder = posix.dirname(file); folder !== '/'; folder = posix.dirname(folder)) directories.add(folder);
@@ -151,7 +153,18 @@ if (shipping) {
   const drafts = (process.argv.includes('--automation-preview') || process.argv.includes('--editorial-review')) && existsSync(draftFile)
     ? JSON.parse(readFileSync(draftFile, 'utf8')).records : [];
   const editorialReview = process.argv.includes('--editorial-review');
+  const imageReview = process.argv.includes('--image-review');
   const reviewImages = new Map();
+  const imageDrafts = imageReview
+    ? JSON.parse(readFileSync(new URL('.wrangler/image-review/articles.json', root), 'utf8')).records.map(item => ({
+      ...item, article:{...item.article,media:(item.article.media ?? []).map(image=>{
+        if (!/^\/portal\/review-[a-f0-9]{16}-(?:0\.svg|0\.webp)$/.test(image.imageUrl ?? '') ||
+            !image.imageUrl.startsWith('/portal/review-'+item.article.id+'-')) return image;
+        const source=new URL('.wrangler/image-review/review-media/'+image.imageUrl.slice('/portal/review-'.length),root);
+        if (existsSync(source)) reviewImages.set(image.imageUrl,source);
+        return image;
+      })}
+    })) : [];
   const editorialDrafts = editorialReview ? drafts.filter(item => item.origin === 'groq-draft').map(item => {
     const candidate = item.reviewCandidate;
     if (candidate?.licenseVerificationStatus !== 'pending-review' ||
@@ -164,7 +177,9 @@ if (shipping) {
       { ...candidate, imageUrl, localReview: true }, ...(item.article.media ?? [])
     ] } };
   }) : [];
-  const reviews = editorialReview
+  const reviews = imageReview
+    ? renderReviewPages(root, imageDrafts, true, true)
+    : editorialReview
     ? renderReviewPages(root, editorialDrafts, true)
     : process.argv.includes('--automation-preview') ? renderReviewPages(root, drafts)
     : new Map();

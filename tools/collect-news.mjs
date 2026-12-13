@@ -97,7 +97,7 @@ function normalize(source, item) {
     ...(topicAnchor ? {topicAnchor} : {}),
     sourceLanguage: source.language ?? 'en',
     sourceUrl: url.href, publishedAt: date.toISOString(), dateKind: source.revisionFeed ? 'updated' : item.dateKind || 'published',
-    sourceHeadline: item.title, title: source.language === 'tr' ? { en: item.title, tr: item.title } : { en: item.title, tr: null },
+    ...(item.image ? {feedImage:item.image} : {}), sourceHeadline: item.title, title: source.language === 'tr' ? { en: item.title, tr: item.title } : { en: item.title, tr: null },
     summary: { en: null, tr: null }, evidence: source.discoveryOnly ? null : (item.evidence || null),
     ...(item.cve ? { cve: item.cve, severity: item.severity ?? null, exploited: item.exploited ?? null } : {})
   };

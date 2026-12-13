@@ -70,6 +70,8 @@ jobs:
           path: |
             .wrangler/automation/pexels-cache-*.json
             .wrangler/automation/pixabay-cache-*.json
+            .wrangler/automation/image-discovery-v4.json
+            .wrangler/automation/image-discovery/
             .wrangler/automation/editorial-quarantine.json
             .wrangler/automation/editorial-validated-drafts.json
             .wrangler/automation/portal-news.json
@@ -80,7 +82,8 @@ jobs:
           key: portal-edition-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: portal-edition-v1-
       - name: Prepare WebP encoder
-        if: ${{ steps.window.outputs.key != '' && (vars.PORTAL_PEXELS_UNATTENDED == 'approved' || vars.PORTAL_PIXABAY_UNATTENDED == 'approved') }}
+        if: steps.window.outputs.key != ''
+        continue-on-error: true
         run: |
           if ! command -v ffmpeg >/dev/null; then
             sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 update

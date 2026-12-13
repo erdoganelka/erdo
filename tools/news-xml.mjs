@@ -32,7 +32,8 @@ export function parseFeed(payload,{base,format,allowLongExcerpt=true}={}) {
     const excerpt=atom?field('summary')||field('content'):field('description');
     // A short excerpt is evidence for the editor, never article copy.
     const evidence=excerpt.length>450 ? (allowLongExcerpt?excerpt.slice(0,450).replace(/\s+\S*$/u,''):null) : excerpt;
-    return {title:field('title'),url:link&&URL.canParse(link,base)?new URL(link,base).href:'',
+    const image = item.match(/<(?:media:(?:content|thumbnail)|enclosure)\b[^>]*\burl=["'](https:\/\/[^"']{1,600}\.(?:jpe?g|png))["']/i)?.[1];
+    return {...(image ? {image} : {}),title:field('title'),url:link&&URL.canParse(link,base)?new URL(link,base).href:'',
       date:published||updated,dateKind:published?'published':'updated',evidence:evidence||null};
   });
 }

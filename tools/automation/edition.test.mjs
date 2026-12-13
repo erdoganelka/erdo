@@ -174,3 +174,9 @@ process.once('beforeExit', async () => {
   if (!segment.startsWith('edition-test-') || segment.includes(sep) || isAbsolute(segment)) throw Error('Unsafe cleanup path.');
   await rm(temporary,{recursive:true,force:true});
 });
+
+test('confirmed translation and unsupported detail regressions',()=>{
+ assert.equal(editorialIssue({...evidence,evidence:'Open beta launched.'},draft),'translation-mismatch');
+ assert.equal(editorialIssue(evidence,{...draft,summaryEn:'New physics engine.'}),'unsupported-claim');
+ assert.equal(editorialIssue({...evidence,evidence:'The title track premiered.'},{...draft,summaryTr:'Başlık parçası tanıtıldı.'}),'writing-unnatural');
+});
