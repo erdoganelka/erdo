@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { experienceVisual } from './experience.mjs';
+import { editorialImageOptions } from './editorial-images.mjs';
 import { commandGlobe } from './command-art.mjs';
 import { approvedMedia, embedSource, mediaAsset, officialVideos } from './media.mjs';
 import { homepageTools, renderToolPages } from './render-tools.mjs';
@@ -90,7 +91,7 @@ function timestamp(value, withTime = false) {
 }
 
 function publication(story) {
-  return `<div class="publication"><a href="${escape(story.sourceUrl)}" data-story-source>${escape(story.sourceName)}</a>${timestamp(story.publishedAt)}</div>`;
+  return `<div class="publication"><a href="${escape(story.sourceUrl)}" data-story-source>${escape(story.sourceName)}</a>${timestamp(story.portalPublishedAt ?? story.publishedAt)}</div>`;
 }
 
 function representativePhoto(story) {
@@ -112,13 +113,26 @@ function mediaImage(item, { thumbnail = false, eager = false, sizes = '100vw' } 
     ? ` srcset="${small} ${item.thumbnailWidth??480}w, ${source} ${item.width}w" sizes="${sizes}"` : '';
   return `<img src="${source}"${variants} alt="${escape(item.altText.tr)}"
     data-alt-tr="${escape(item.altText.tr)}" data-alt-en="${escape(item.altText.en)}"
-    ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+    ${item.mediaType === 'brand' ? (item.darkMat ? 'data-editorial-brand data-dark-mat' : 'data-editorial-brand') : item.contain ? 'data-editorial-contain' : ''} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+}
+
+function legacyHeadlineImage(item) {
+  return !item.headlineFree && /^\/portal\/news-[a-f0-9]{16}-0\.svg$/.test(item.imageUrl ?? '');
 }
 
 function storyImage(story, options = {}, localReview = false) {
-  const item = approvedMedia(story, localReview).find(media => media.mediaType !== 'video' && mediaAsset(media.imageUrl));
+  const item = approvedMedia(story, localReview).find(media =>
+    media.mediaType !== 'video' && mediaAsset(media.imageUrl) && !legacyHeadlineImage(media));
   return item ? mediaImage(item, options)
     : `<img src="/portal/category-${story.category}.svg" alt="" ${options.eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+}
+
+function editorialCover(story) {
+  const published = approvedMedia(story).find(item =>
+    (['photo','brand'].includes(item.mediaType) || item.headlineFree) && mediaAsset(item.imageUrl));
+  const specific=experienceVisual(story);
+  if(specific?.mediaType==='photo' && (!published || published.representative || published.mediaType==='brand')) return specific;
+  return published ?? editorialImageOptions(story)[0] ?? specific ?? representativePhoto(story);
 }
 
 function video(item) {
@@ -133,8 +147,15 @@ function mediaCaption(item) {
   return `${item.mediaType === 'editorial-illustration' ? copy('Temsili illüstrasyon', 'Editorial illustration') + ' · ' : ''}
     ${escape(item.credit)}${item.sourceUrl ? ' · <a href="'+escape(item.sourceUrl)+'">'+copy('Görsel kaynağı', 'Media source')+'</a>' : ''}
     ${item.licenseUrl === 'https://www.pexels.com/license/' ? ' · <a href="https://www.pexels.com/">Pexels</a>' : ''}
-    ${['https://pixabay.com/service/license-summary/','https://www.pexels.com/license/','https://creativecommons.org/publicdomain/zero/1.0/','https://creativecommons.org/licenses/by-sa/3.0/'].includes(item.licenseUrl)
-      ? ` · <a href="${item.licenseUrl}">${copy('Lisans', 'License')}</a>` : ''}`;
+    ${safeUrl(item.licenseUrl) ? ` · <a href="${escape(item.licenseUrl)}">${escape(item.license || 'License')}</a>` : ''}
+    ${item.mediaType==='brand' ? ' · '+copy('Marka yalnızca haber konusunu tanımlamak için kullanılmıştır.', 'Brand shown for editorial identification only.') : ''}
+    ${item.license==='MIT' ? '<details><summary>MIT · © '+escape(item.credit)+'</summary><p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p></details>' : ''}
+    ${item.resized ? ' · ' + copy('WebP için boyutlandırıldı', 'Resized and converted to WebP') : ''}`;
+}
+
+function editorialFigure(image, options = {}) {
+  return `<figure class="editorial-image${image.mediaType === 'brand' ? ' is-brand' : ''}">${mediaImage(image, options)}
+    <figcaption>${image.representative ? copy('Temsili fotoğraf', 'Representative photograph') + ' · ' : ''}${mediaCaption(image)}</figcaption></figure>`;
 }
 
 function gallery(record, className = '') {
@@ -219,12 +240,11 @@ export function renderPortal(root, useLocalStatus = false, stories = approvedNew
   const snapshot = read(root,'content/security-snapshot.json');
   const announcement = stories.find(story => story.id === 'loopwords-launch');
   const latest = stories.filter(story => story !== announcement);
-  const featureMedia = story=>experienceVisual(story) ?? representativePhoto(story) ??
-    approvedMedia(story).find(item=>item.mediaType!=='video' && mediaAsset(item.imageUrl));
+  const featureMedia = editorialCover;
   const newest = latest[0] ? newsTime(latest[0]) : 0;
   const recent = latest.filter(story=>newest-newsTime(story)<=7*24*hour);
   const featured = latest[0] ?? announcement;
-  const pictured = [...recent.filter(story => story !== featured && featureMedia(story)), ...recent.filter(story => story !== featured && !featureMedia(story))].slice(0,3);
+  const pictured = recent.filter(story=>story!==featured).slice(0,3);
   const headline = story => link(story, copy(story.title.tr, story.title.en));
   const photo = (story, options) => {
     const image = featureMedia(story);
@@ -233,9 +253,8 @@ export function renderPortal(root, useLocalStatus = false, stories = approvedNew
   const credits = story => {
     const item = featureMedia(story);
     if(!item) return '';
-    const stock = representativePhoto(story);
-    return '<figcaption>' + (stock ? copy('Temsili fotoğraf', 'Representative photograph')+' · ' : '') +
-      mediaCaption(stock?{...item,mediaType:'photo'}:item) + '</figcaption>';
+    return '<figcaption><a href="'+articleUrl(story)+'#image-credit">'+
+      (item.representative ? copy('Temsili · Görsel kredisi','Representative · Credit') : copy('Görsel kredisi','Image credit'))+'</a></figcaption>';
   };
   const featuredHtml = `<article class="experience-lead" data-category="${featured.category}">
     ${featureMedia(featured)?`<figure><a href="${articleUrl(featured)}" tabindex="-1" aria-hidden="true">${photo(featured,{sizes:'(max-width: 760px) 100vw, 62vw'})}</a>${credits(featured)}</figure>`:''}
@@ -332,12 +351,12 @@ function articlePage(story, stories, reviewRoutes = new Map()) {
   const paragraphs = story.body.tr.map((paragraph, index) =>
     `<p ${localized(paragraph, story.body.en[index])}>${escape(paragraph)}</p>`).join('');
   const localReview = reviewRoutes.has(story.id);
-  const stock = !localReview && representativePhoto(story);
-  const curated = !localReview && (experienceVisual(story) ?? stock);
-  const cover = curated || approvedMedia(story, localReview).find(item => item.mediaType !== 'video' && mediaAsset(item.imageUrl));
-  const rest = { media: (story.media ?? []).filter(item => item !== cover) };
+  const stock = representativePhoto(story);
+  const cover = editorialCover(story) ?? approvedMedia(story, localReview).find(item =>
+    item.mediaType !== 'video' && mediaAsset(item.imageUrl) && !legacyHeadlineImage(item));
+  const rest = { media: (story.media ?? []).filter(item => item.imageUrl !== cover?.imageUrl && !legacyHeadlineImage(item)) };
   const caption = cover
-    ? `<figcaption>${stock ? copy('Temsili fotoğraf', 'Representative photograph') + ' · ' : ''}${mediaCaption(stock?{...cover,mediaType:'photo'}:cover)}${cover.localReview ? ' · ' + copy('Görsel incelemesi bekleniyor', 'Image review pending') : ''}</figcaption>`
+    ? `<figcaption id="image-credit" tabindex="-1">${cover.representative || cover === stock ? copy('Temsili fotoğraf', 'Representative photograph') + ' · ' : ''}${mediaCaption(cover === stock ? {...cover,mediaType:'photo'} : cover)}${cover.localReview ? ' · ' + copy('Görsel incelemesi bekleniyor', 'Image review pending') : ''}</figcaption>`
     : `<figcaption>${copy('Kategori illüstrasyonu', 'Category illustration')}</figcaption>`;
   const url = domain + route;
   const schematic = !localReview&&story.slug==='source-8e6b1c07d0ac437b'
@@ -352,13 +371,14 @@ function articlePage(story, stories, reviewRoutes = new Map()) {
     <dt>${copy('Son doğrulanmış güncelleme', 'Latest verified update')}</dt><dd>${timestamp(incident.updatedAt, true)}</dd>
     <dt>${copy('Kaynakta bildirilen durum', 'Status reported by source')}</dt><dd>${escape(incident.state)}</dd></dl>` : '';
   return page(route, [tr, en], story.summary.tr, `<section class="command-article-hero" data-category="${story.category}">
-    <figure class="article-cover${cover ? '' : ' is-fallback'}">${cover ? mediaImage(cover,{eager:true,sizes:'(max-width: 760px) 100vw, 65vw'}) : storyImage(story, {eager:true}, localReview)}${caption}</figure>
     <div class="command-article-lede">
       <a class="back-link" href="/#latest">${copy('Haber akışına dön', 'Back to news')}</a>
       ${meta(story)}<h1>${copy(tr, en)}</h1>
       <div class="article-summary">${details(story)}</div>
-      ${publication(story)}${story.updatedAt ? `<p class="publication">${copy('Güncellendi', 'Updated')} ${timestamp(story.updatedAt, true)}</p>` : ''}
-    </div></section>
+      ${publication(story)}${story.portalPublishedAt ? copy("Kaynak tarihi","Source date")+" "+timestamp(story.publishedAt) : ""}${story.updatedAt ? `<p class="publication">${copy('Güncellendi', 'Updated')} ${timestamp(story.updatedAt, true)}</p>` : ''}
+    </div>
+    <figure class="article-cover${cover?.mediaType === 'brand' ? ' is-brand' : ''}${cover ? '' : ' is-fallback'}">${cover ? mediaImage(cover,{eager:true,sizes:'(max-width: 760px) 100vw, 45vw'}) : storyImage(story, {eager:true}, localReview)}${caption}</figure>
+    </section>
     <div class="reading-toolbar"><progress data-reading-progress max="100" value="0" aria-label="Reading progress"></progress>
       <div><button type="button" data-font-step="-1" aria-label="Decrease text size">A−</button><button type="button" data-font-step="1" aria-label="Increase text size">A+</button>
         <button class="action-link" type="button" data-share="${url}">${copy('Paylaş', 'Share')}</button>
@@ -371,10 +391,10 @@ function articlePage(story, stories, reviewRoutes = new Map()) {
       <div class="article-copy" id="article-text">${paragraphs.replace('</p>','</p>'+schematic)}${context}${gallery(rest)}</div>
       <div id="article-source" class="article-actions"><a class="action-link" href="${escape(story.sourceUrl)}">${copy('Orijinal kaynağı aç', 'Read the original source')}</a></div>
     </article>
-    <aside class="article-related" id="article-related"><section class="reading-takeaway"><h2>${copy('Kısa özet','At a glance')}</h2>${details(story)}</section><h2>${copy('İlgili haberler', 'Related stories')}</h2>
+    <aside class="article-related" id="article-related"><h2>${copy('İlgili haberler', 'Related stories')}</h2>
       ${related.map(item => {
-        const image=experienceVisual(item)??representativePhoto(item);
-        return `<article data-category="${item.category}">${image?mediaImage(image,{thumbnail:true}):''}<div>${meta(item)}<h3><a href="${reviewRoutes.get(item.id) ?? articleUrl(item)}">${copy(item.title.tr, item.title.en)}</a></h3>${timestamp(item.publishedAt)}</div></article>`;
+        const image=editorialCover(item);
+        return `<article data-category="${item.category}">${image?mediaImage(image,{thumbnail:true}):''}<div>${meta(item)}<h3><a href="${reviewRoutes.get(item.id) ?? articleUrl(item)}">${copy(item.title.tr, item.title.en)}</a></h3>${timestamp(item.portalPublishedAt ?? item.publishedAt)}</div></article>`;
       }).join('')}</aside></div>`,
     'class="experience experience-article"', localReview ? '' : `<meta property="article:published_time" content="${escape(story.publishedAt)}">
     ${cover ? `<meta property="og:image" content="${escape(domain + cover.imageUrl)}">` : ''}`);
@@ -492,12 +512,12 @@ export function renderPages(root, useLocalStatus = false, catalog) {
     ...renderSecurity(root,page),
     ['/news/index.html', page('/news/', ['Haber Arşivi', 'News Archive'], 'Teknoloji haberleri arşivi.',
       `<section class="page-intro"><h1>${copy('Haber Arşivi', 'News Archive')}</h1>${freshnessNote}</section>
-      <ul>${stories.map(story => `<li>${timestamp(story.publishedAt)} · ${copy(...categories[story.category])} · ${link(story, copy(story.title.tr, story.title.en))}</li>`).join('')}</ul>`)],
+      <ul>${stories.map(story => `<li>${timestamp(story.portalPublishedAt ?? story.publishedAt)} · ${copy(...categories[story.category])} · ${link(story, copy(story.title.tr, story.title.en))}</li>`).join('')}</ul>`)],
     ...stories.map(story => [articleUrl(story) + 'index.html', articlePage(story, stories)])
   ]);
 }
 
-export function renderReviewPages(root, drafts, editorialIndex = false) {
+export function renderReviewPages(root, drafts, editorialIndex = false, imageReview = false) {
   const published = approvedNews(root);
   const candidates = drafts.filter(item => /^[a-z0-9-]+$/.test(item.article?.slug ?? ''));
   const reviewRoutes = new Map(candidates.map(({ article }) =>
@@ -510,19 +530,28 @@ export function renderReviewPages(root, drafts, editorialIndex = false) {
       const html = articlePage(article, related, reviewRoutes)
         .replace('<main id="main" class="wrap editorial-page">',
           '<main id="main" class="wrap editorial-page"><p class="status-note">LOCAL REVIEW ONLY · ' +
-          (item.origin === 'fixture' ? 'TEST FIXTURE · YAYIMLANAMAZ' : 'EDITORIAL REVIEW PENDING') + '</p>');
+          (item.origin === 'fixture' ? 'TEST FIXTURE · YAYIMLANAMAZ' :
+            item.origin === 'source-image-review' ? 'KAYNAK BAŞLIĞI · GÖRSEL İNCELEMESİ' : 'EDITORIAL REVIEW PENDING') + '</p>');
       return [path, html];
     }));
   if (editorialIndex) {
     const path = '/_automation/';
-    const videos = officialVideos(root, 'content/video-review.json');
-    const news = candidates.length
-      ? '<ul>' + candidates.map(({ article }) => '<li><a href="/_automation/news/' + article.slug + '/">' +
+    const videos = imageReview ? [] : officialVideos(root, 'content/video-review.json');
+    const news = imageReview
+      ? '<div class="experience-selection">' + candidates.map(({ article }) => {
+        const cover = editorialCover(article);
+        return '<article>' + (cover ? editorialFigure(cover) : '') + '<div>' + meta(article) +
+          '<h3><a href="' + reviewRoutes.get(article.id) + '">' + copy(article.title.tr, article.title.en) +
+          '</a></h3></div></article>';
+      }).join('') + '</div>'
+      : candidates.length ? '<ul>' + candidates.map(({ article }) => '<li><a href="' + reviewRoutes.get(article.id) + '">' +
         copy(article.title.tr, article.title.en) + '</a></li>').join('') + '</ul>'
       : '<p>' + copy('Groq haber adayı yok.', 'No Groq news candidates.') + '</p>';
     pages.set(path, page(path, ['Editoryal inceleme', 'Editorial review'], 'Local editorial review',
-      '<section class="page-intro"><h1>' + copy('Yerel editoryal inceleme', 'Local editorial review') +
-      '</h1>' + news + '</section><div class="video-grid">' + videos.map(videoCard).join('') + '</div>'));
+      '<section class="page-intro"><h1>' + (imageReview ? copy('Editoryal görsel inceleme', 'Editorial image review') :
+        copy('Yerel editoryal inceleme', 'Local editorial review')) + '</h1>' + news +
+      '</section>' + (videos.length ? '<div class="video-grid">' + videos.map(videoCard).join('') + '</div>' : ''),
+      imageReview ? 'class="experience experience-home"' : ''));
   }
   return pages;
 }

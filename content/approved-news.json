@@ -73,18 +73,20 @@
       },
       "media": [
         {
-          "mediaType": "editorial-illustration",
-          "imageUrl": "/portal/hero.jpg",
-          "thumbnail": "/portal/hero-small.jpg",
+          "imageUrl": "/portal/editorial-openai.webp",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:OpenAI_logo_with_magnifying_glass_(52916339167).jpg",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "credit": "Jernej Furman",
+          "license": "CC BY 2.0",
           "altText": {
-            "tr": "Mor ve mavi ışıkla aydınlatılmış bir işlemcinin temsili görseli",
-            "en": "Editorial illustration of a processor lit in purple and blue"
+            "tr": "OpenAI",
+            "en": "OpenAI"
           },
-          "credit": "Erdogan Ozdemir · Original editorial illustration",
-          "sourceUrl": "https://erdoganozdemir.com/",
-          "license": "Original project asset · editorial display",
-          "licenseVerificationStatus": "first-party",
-          "width": 1180
+          "mediaType": "photo",
+          "representative": true,
+          "approvedLocal": true,
+          "resized": true,
+          "licenseVerificationStatus": "verified"
         }
       ]
     },
@@ -117,18 +119,20 @@
       },
       "media": [
         {
-          "mediaType": "editorial-illustration",
-          "imageUrl": "/portal/security.jpg",
-          "thumbnail": "/portal/security-small.jpg",
+          "imageUrl": "/portal/editorial-ms.webp",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Microsoft_campus_from_building_36.jpg",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "credit": "Runner1928",
+          "license": "CC BY-SA 4.0",
           "altText": {
-            "tr": "Yeşil tonlu ağ güvenliği ekranının temsili görseli",
-            "en": "Editorial illustration of a green network security display"
+            "tr": "Microsoft Redmond kampüsü",
+            "en": "Microsoft · Redmond"
           },
-          "credit": "Erdogan Ozdemir · Original editorial illustration",
-          "sourceUrl": "https://erdoganozdemir.com/",
-          "license": "Original project asset · editorial display",
-          "licenseVerificationStatus": "first-party",
-          "width": 600
+          "mediaType": "photo",
+          "representative": true,
+          "approvedLocal": true,
+          "resized": true,
+          "licenseVerificationStatus": "verified"
         }
       ]
     },
@@ -161,18 +165,20 @@
       },
       "media": [
         {
-          "mediaType": "editorial-illustration",
-          "imageUrl": "/portal/cloud.jpg",
-          "thumbnail": "/portal/cloud-small.jpg",
+          "imageUrl": "/portal/editorial-aws.webp",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:AWS_-_Amazon_Web_Services_Office_in_Houston,_Texas_(46600198075).jpg",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "credit": "Tony Webster",
+          "license": "CC BY 2.0",
           "altText": {
-            "tr": "Mavi ışıklı veri merkezi koridoru temsili görseli",
-            "en": "Editorial illustration of a blue-lit data center aisle"
+            "tr": "Amazon Web Services · Houston",
+            "en": "Amazon Web Services · Houston"
           },
-          "credit": "Erdogan Ozdemir · Original editorial illustration",
-          "sourceUrl": "https://erdoganozdemir.com/",
-          "license": "Original project asset · editorial display",
-          "licenseVerificationStatus": "first-party",
-          "width": 600
+          "mediaType": "photo",
+          "representative": true,
+          "approvedLocal": true,
+          "resized": true,
+          "licenseVerificationStatus": "verified"
         }
       ]
     },
@@ -205,16 +211,20 @@
       },
       "media": [
         {
-          "mediaType": "editorial-illustration",
-          "imageUrl": "/portal/article-node-lts.svg",
+          "imageUrl": "/portal/editorial-node.webp",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Node.js_logo.svg",
+          "licenseUrl": "https://opensource.org/license/mit",
+          "credit": "Ryan Dahl",
+          "license": "MIT",
           "altText": {
-            "tr": "Node.js sürümü için temsili kod ve çalışma zamanı illüstrasyonu",
-            "en": "Editorial code and runtime illustration for the Node.js release"
+            "tr": "Node.js",
+            "en": "Node.js"
           },
-          "credit": "Erdogan Ozdemir",
-          "sourceUrl": "https://erdoganozdemir.com/news/nodejs-26-14-lithium/",
-          "license": "Original editorial SVG · project use",
-          "licenseVerificationStatus": "first-party"
+          "mediaType": "brand",
+          "representative": false,
+          "approvedLocal": true,
+          "resized": true,
+          "licenseVerificationStatus": "verified"
         }
       ]
     },
@@ -244,7 +254,25 @@
         "en": [
           "The write-up uses Country Road Group’s migration to explain how it replaced legacy middleware with AWS services. The team also shared a CDK library for applying the integration patterns in code."
         ]
-      }
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/editorial-aws.webp",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:AWS_-_Amazon_Web_Services_Office_in_Houston,_Texas_(46600198075).jpg",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "credit": "Tony Webster",
+          "license": "CC BY 2.0",
+          "altText": {
+            "tr": "Amazon Web Services · Houston",
+            "en": "Amazon Web Services · Houston"
+          },
+          "mediaType": "photo",
+          "representative": true,
+          "approvedLocal": true,
+          "resized": true,
+          "licenseVerificationStatus": "verified"
+        }
+      ]
     },
     {
       "id": "7dd96501f27b5a89",
@@ -276,17 +304,20 @@
       },
       "media": [
         {
-          "imageUrl": "/portal/news-7dd96501f27b5a89-3010309.webp",
-          "mediaType": "editorial-illustration",
-          "sourceUrl": "https://pixabay.com/photos/robot-woman-face-cry-sad-3010309/",
-          "credit": "51581 / Pixabay",
-          "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/",
-          "licenseVerificationStatus": "verified",
+          "imageUrl": "/portal/news-7dd96501f27b5a89-0.webp",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Person_holding_the_OpenAI_icon.jpg",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+          "credit": "FoxTPNL",
+          "license": "CC BY 4.0",
           "altText": {
-            "tr": "Mekanik parçalarla betimlenmiş insan yüzü",
-            "en": "Illustration of a human face with mechanical components"
-          }
+            "tr": "OpenAI",
+            "en": "OpenAI"
+          },
+          "mediaType": "photo",
+          "representative": true,
+          "approvedLocal": true,
+          "resized": true,
+          "licenseVerificationStatus": "verified"
         }
       ],
       "status": "source-verified",
@@ -328,16 +359,19 @@
       },
       "media": [
         {
-          "imageUrl": "/portal/news-8808231aa85923f2-1839406.webp",
-          "mediaType": "editorial-illustration",
-          "sourceUrl": "https://pixabay.com/photos/code-coding-computer-data-1839406/",
-          "credit": "Pexels / Pixabay",
-          "license": "Pixabay Content License",
-          "licenseUrl": "https://pixabay.com/service/license-summary/",
+          "imageUrl": "/portal/news-8808231aa85923f2-0.webp",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cloudflare_office_entrance_area.jpg",
+          "credit": "HaeB",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "approvedLocal": true,
+          "mediaType": "photo",
+          "representative": true,
+          "resized": true,
           "licenseVerificationStatus": "verified",
           "altText": {
-            "tr": "Kod düzenleyicide renklendirilmiş kaynak kodu",
-            "en": "Syntax-highlighted source code in an editor"
+            "tr": "Cloudflare office entrance area",
+            "en": "Cloudflare office entrance area"
           }
         }
       ],
@@ -498,17 +532,20 @@
       },
       "media": [
         {
-          "imageUrl": "/portal/news-4f74d0be62886077-0.svg",
-          "mediaType": "editorial-illustration",
-          "credit": "Erdogan Ozdemir · Original editorial illustration",
-          "sourceUrl": "https://erdoganozdemir.com/news/source-4f74d0be62886077/",
-          "license": "First-party editorial illustration",
-          "licenseVerificationStatus": "verified",
+          "imageUrl": "/portal/editorial-openai.webp",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:OpenAI_logo_with_magnifying_glass_(52916339167).jpg",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "credit": "Jernej Furman",
+          "license": "CC BY 2.0",
           "altText": {
-            "tr": "Kalkan ve doğrulama işareti: OpenAI ve Anthropic, Şifreleme Zayıflıklarını Vurguluyor, Hızlı Post‑Quantum Standartlara Geçişi Öneriyor",
-            "en": "Shield and verification mark: OpenAI and Anthropic Highlight Cryptography Weaknesses, Urge Quick Shift to Post‑Quantum Standards"
+            "tr": "OpenAI",
+            "en": "OpenAI"
           },
-          "approvedLocal": true
+          "mediaType": "photo",
+          "representative": true,
+          "approvedLocal": true,
+          "resized": true,
+          "licenseVerificationStatus": "verified"
         }
       ]
     },
@@ -551,17 +588,20 @@
       },
       "media": [
         {
-          "imageUrl": "/portal/news-d5586bff1aad9fb6-0.svg",
-          "mediaType": "editorial-illustration",
-          "credit": "Erdogan Ozdemir · Original editorial illustration",
-          "sourceUrl": "https://erdoganozdemir.com/news/source-d5586bff1aad9fb6/",
-          "license": "First-party editorial illustration",
-          "licenseVerificationStatus": "verified",
+          "imageUrl": "/portal/editorial-phone.webp",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:OpenAI_OpenAI_on_a_phone.jpg",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "credit": "Focal Foto",
+          "license": "CC BY-SA 4.0",
           "altText": {
-            "tr": "Birbirine bağlı düğümler: Sierra, Codex ile AI Platformu Geliştirmeyi Hızlandırdı",
-            "en": "Interconnected nodes: Sierra Accelerates AI Platform Development with Codex"
+            "tr": "OpenAI",
+            "en": "OpenAI"
           },
-          "approvedLocal": true
+          "mediaType": "photo",
+          "representative": true,
+          "approvedLocal": true,
+          "resized": true,
+          "licenseVerificationStatus": "verified"
         }
       ]
     },
@@ -604,17 +644,20 @@
       },
       "media": [
         {
-          "imageUrl": "/portal/news-343a6f28f0dcc919-0.svg",
-          "mediaType": "editorial-illustration",
-          "credit": "Erdogan Ozdemir · Original editorial illustration",
-          "sourceUrl": "https://erdoganozdemir.com/news/source-343a6f28f0dcc919/",
-          "license": "First-party editorial illustration",
-          "licenseVerificationStatus": "verified",
+          "imageUrl": "/portal/editorial-ms.webp",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Microsoft_campus_from_building_36.jpg",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "credit": "Runner1928",
+          "license": "CC BY-SA 4.0",
           "altText": {
-            "tr": "Kalkan ve doğrulama işareti: Microsoft, Q-Dir ve DesktopOK Kurulumlarında Python RAT’ı İnceliyor",
-            "en": "Shield and verification mark: Microsoft Investigates Python RAT in Q-Dir and DesktopOK Installers"
+            "tr": "Microsoft Redmond kampüsü",
+            "en": "Microsoft · Redmond"
           },
-          "approvedLocal": true
+          "mediaType": "photo",
+          "representative": true,
+          "approvedLocal": true,
+          "resized": true,
+          "licenseVerificationStatus": "verified"
         }
       ]
     },
@@ -657,17 +700,20 @@
       },
       "media": [
         {
-          "imageUrl": "/portal/news-3b96eac0672e46d4-0.svg",
-          "mediaType": "editorial-illustration",
-          "credit": "Erdogan Ozdemir · Original editorial illustration",
-          "sourceUrl": "https://erdoganozdemir.com/news/source-3b96eac0672e46d4/",
-          "license": "First-party editorial illustration",
-          "licenseVerificationStatus": "verified",
+          "imageUrl": "/portal/editorial-aws.webp",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:AWS_-_Amazon_Web_Services_Office_in_Houston,_Texas_(46600198075).jpg",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "credit": "Tony Webster",
+          "license": "CC BY 2.0",
           "altText": {
-            "tr": "Sunucu rafı çizimi: Bajaj Genel Sigorta, Amazon OpenSearch Service ile Log Arama Süresini Milisaniyeye Düşürdü",
-            "en": "Server rack diagram: Bajaj General Insurance Cuts Log Search Time to Milliseconds with Amazon OpenSearch Service"
+            "tr": "Amazon Web Services · Houston",
+            "en": "Amazon Web Services · Houston"
           },
-          "approvedLocal": true
+          "mediaType": "photo",
+          "representative": true,
+          "approvedLocal": true,
+          "resized": true,
+          "licenseVerificationStatus": "verified"
         }
       ]
     },
@@ -710,17 +756,20 @@
       },
       "media": [
         {
-          "imageUrl": "/portal/news-9d9823e93f22dcd6-0.svg",
-          "mediaType": "editorial-illustration",
-          "credit": "Erdogan Ozdemir · Original editorial illustration",
-          "sourceUrl": "https://erdoganozdemir.com/news/source-9d9823e93f22dcd6/",
-          "license": "First-party editorial illustration",
-          "licenseVerificationStatus": "verified",
+          "imageUrl": "/portal/editorial-openai.webp",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:OpenAI_logo_with_magnifying_glass_(52916339167).jpg",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "credit": "Jernej Furman",
+          "license": "CC BY 2.0",
           "altText": {
-            "tr": "Birbirine bağlı düğümler: Millennium, OpenAI Modellerine ve Uzmanlığına Erişimi Genişletiyor",
-            "en": "Interconnected nodes: Millennium Expands Access to OpenAI Models and Expertise"
+            "tr": "OpenAI",
+            "en": "OpenAI"
           },
-          "approvedLocal": true
+          "mediaType": "photo",
+          "representative": true,
+          "approvedLocal": true,
+          "resized": true,
+          "licenseVerificationStatus": "verified"
         }
       ]
     },
@@ -763,17 +812,20 @@
       },
       "media": [
         {
-          "imageUrl": "/portal/news-177e685bdb95002a-0.svg",
-          "mediaType": "editorial-illustration",
-          "credit": "Erdogan Ozdemir · Original editorial illustration",
-          "sourceUrl": "https://erdoganozdemir.com/news/source-177e685bdb95002a/",
-          "license": "First-party editorial illustration",
-          "licenseVerificationStatus": "verified",
+          "imageUrl": "/portal/editorial-ms.webp",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Microsoft_campus_from_building_36.jpg",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "credit": "Runner1928",
+          "license": "CC BY-SA 4.0",
           "altText": {
-            "tr": "Kalkan ve doğrulama işareti: Kripto Kullanıcılarını Hedefleyen Zararli Tarayıcı Eklentisi AI Kodlama Aracını Kullanıyor",
-            "en": "Shield and verification mark: Malicious Browser Extension Uses AI Coding Agent to Target Crypto Users"
+            "tr": "Microsoft Redmond kampüsü",
+            "en": "Microsoft · Redmond"
           },
-          "approvedLocal": true
+          "mediaType": "photo",
+          "representative": true,
+          "approvedLocal": true,
+          "resized": true,
+          "licenseVerificationStatus": "verified"
         }
       ]
     },
@@ -816,17 +868,20 @@
       },
       "media": [
         {
-          "imageUrl": "/portal/news-6e720a665ec56d08-0.svg",
-          "mediaType": "editorial-illustration",
-          "credit": "Erdogan Ozdemir · Original editorial illustration",
-          "sourceUrl": "https://erdoganozdemir.com/news/source-6e720a665ec56d08/",
-          "license": "First-party editorial illustration",
-          "licenseVerificationStatus": "verified",
+          "imageUrl": "/portal/editorial-perplexity.webp",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Perplexity_AI_Turquoise_on_White.png",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/File:Perplexity_AI_Turquoise_on_White.png",
+          "credit": "Perplexity AI",
+          "license": "Public domain",
           "altText": {
-            "tr": "Birbirine bağlı düğümler: Perplexity, AI Aramasını Codex ve Daybreak ile Geliştiriyor",
-            "en": "Interconnected nodes: Perplexity Enhances AI Search with Codex and Daybreak"
+            "tr": "Perplexity AI",
+            "en": "Perplexity AI"
           },
-          "approvedLocal": true
+          "mediaType": "brand",
+          "representative": false,
+          "approvedLocal": true,
+          "resized": true,
+          "licenseVerificationStatus": "verified"
         }
       ]
     },
@@ -975,17 +1030,21 @@
       },
       "media": [
         {
-          "imageUrl": "/portal/news-1b3739c84f599d9e-0.svg",
-          "mediaType": "editorial-illustration",
-          "credit": "Erdogan Ozdemir · Original editorial illustration",
-          "sourceUrl": "https://erdoganozdemir.com/news/source-1b3739c84f599d9e/",
-          "license": "First-party editorial illustration",
-          "licenseVerificationStatus": "verified",
+          "mediaType": "brand",
+          "sourceUrl": "https://www.cloudflare.com/press/press-kit/",
+          "credit": "Cloudflare",
+          "license": "Cloudflare press kit · editorial identification",
+          "licenseUrl": "https://www.cloudflare.com/trademark/",
           "altText": {
-            "tr": "Sunucu rafı çizimi: Cloudflare, Freedom House’in İnternet Özgürlüğü Raporunu Destekleyecek",
-            "en": "Server rack diagram: Cloudflare to Sponsor Freedom House’s Internet Freedom Report"
+            "tr": "Cloudflare logosu",
+            "en": "Cloudflare logo"
           },
-          "approvedLocal": true
+          "imageUrl": "/portal/editorial-cloudflare.webp",
+          "licenseVerificationStatus": "verified",
+          "approvedLocal": true,
+          "resized": true,
+          "representative": false,
+          "contain": false
         }
       ]
     },
@@ -1028,17 +1087,21 @@
       },
       "media": [
         {
-          "imageUrl": "/portal/news-ea35b30b4cf06622-0.svg",
-          "mediaType": "editorial-illustration",
-          "credit": "Erdogan Ozdemir · Original editorial illustration",
-          "sourceUrl": "https://erdoganozdemir.com/news/source-ea35b30b4cf06622/",
-          "license": "First-party editorial illustration",
-          "licenseVerificationStatus": "verified",
+          "mediaType": "brand",
+          "sourceUrl": "https://www.cloudflare.com/press/press-kit/",
+          "credit": "Cloudflare",
+          "license": "Cloudflare press kit · editorial identification",
+          "licenseUrl": "https://www.cloudflare.com/trademark/",
           "altText": {
-            "tr": "Kalkan ve doğrulama işareti: Yeni Açık Kaynaklı Güvenlik Denetim Aracı Modern Modellerde Gizli Hataları Buluyor",
-            "en": "Shield and verification mark: New Open‑Source Security‑Audit Tool Finds Hidden Bugs on Modern Models"
+            "tr": "Cloudflare logosu",
+            "en": "Cloudflare logo"
           },
-          "approvedLocal": true
+          "imageUrl": "/portal/editorial-cloudflare.webp",
+          "licenseVerificationStatus": "verified",
+          "approvedLocal": true,
+          "resized": true,
+          "representative": false,
+          "contain": false
         }
       ]
     },
@@ -1081,17 +1144,20 @@
       },
       "media": [
         {
-          "imageUrl": "/portal/news-d07834eb3d561c92-0.svg",
-          "mediaType": "editorial-illustration",
-          "credit": "Erdogan Ozdemir · Original editorial illustration",
-          "sourceUrl": "https://erdoganozdemir.com/news/source-d07834eb3d561c92/",
-          "license": "First-party editorial illustration",
-          "licenseVerificationStatus": "verified",
+          "imageUrl": "/portal/editorial-cool.webp",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Data_center_cooling_tower.jpg",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "credit": "Rsparks3",
+          "license": "CC0",
           "altText": {
-            "tr": "Birbirine bağlı düğümler: Yapay Zekanın Gizli Kaynak Ayak İzi: ChatGPT gibi Modeller Ne Kadar Su ve Elektrik Tüketir?",
-            "en": "Interconnected nodes: AI’s Hidden Resource Footprint: How Much Water and Electricity Do Models Like ChatGPT Consume?"
+            "tr": "Veri merkezi soğutma sistemi",
+            "en": "Data center cooling · Mesa"
           },
-          "approvedLocal": true
+          "mediaType": "photo",
+          "representative": true,
+          "approvedLocal": true,
+          "resized": true,
+          "licenseVerificationStatus": "verified"
         }
       ]
     },
@@ -1134,17 +1200,20 @@
       },
       "media": [
         {
-          "imageUrl": "/portal/news-64814cb5a3c8dc7e-0.svg",
-          "mediaType": "editorial-illustration",
-          "credit": "Erdogan Ozdemir · Original editorial illustration",
-          "sourceUrl": "https://erdoganozdemir.com/news/source-64814cb5a3c8dc7e/",
-          "license": "First-party editorial illustration",
-          "licenseVerificationStatus": "verified",
+          "imageUrl": "/portal/editorial-aws.webp",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:AWS_-_Amazon_Web_Services_Office_in_Houston,_Texas_(46600198075).jpg",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "credit": "Tony Webster",
+          "license": "CC BY 2.0",
           "altText": {
-            "tr": "Birbirine bağlı düğümler: AWS Local Zones, Türkiye’de Yapay Zeka için PII Güvenlik Duvarı Oluşturuyor",
-            "en": "Interconnected nodes: AWS Local Zones Create a PII Firewall for Generative AI in Turkey"
+            "tr": "Amazon Web Services · Houston",
+            "en": "Amazon Web Services · Houston"
           },
-          "approvedLocal": true
+          "mediaType": "photo",
+          "representative": true,
+          "approvedLocal": true,
+          "resized": true,
+          "licenseVerificationStatus": "verified"
         }
       ]
     },
@@ -1187,17 +1256,21 @@
       },
       "media": [
         {
-          "imageUrl": "/portal/news-7421282d21c4bc20-0.svg",
-          "mediaType": "editorial-illustration",
-          "credit": "Erdogan Ozdemir · Original editorial illustration",
-          "sourceUrl": "https://erdoganozdemir.com/news/source-7421282d21c4bc20/",
-          "license": "First-party editorial illustration",
-          "licenseVerificationStatus": "verified",
+          "mediaType": "brand",
+          "sourceUrl": "https://www.cloudflare.com/press/press-kit/",
+          "credit": "Cloudflare",
+          "license": "Cloudflare press kit · editorial identification",
+          "licenseUrl": "https://www.cloudflare.com/trademark/",
           "altText": {
-            "tr": "Sunucu rafı çizimi: Cloudflare 1.1.1.1 DNS Hizmetini Belçika'dan Çekiyor",
-            "en": "Server rack diagram: Cloudflare Pulls 1.1.1.1 DNS Service From Belgium"
+            "tr": "Cloudflare logosu",
+            "en": "Cloudflare logo"
           },
-          "approvedLocal": true
+          "imageUrl": "/portal/editorial-cloudflare.webp",
+          "licenseVerificationStatus": "verified",
+          "approvedLocal": true,
+          "resized": true,
+          "representative": false,
+          "contain": false
         }
       ]
     },
@@ -1240,17 +1313,20 @@
       },
       "media": [
         {
-          "imageUrl": "/portal/news-41662e5aecd5b067-0.svg",
-          "mediaType": "editorial-illustration",
-          "credit": "Erdogan Ozdemir · Original editorial illustration",
-          "sourceUrl": "https://erdoganozdemir.com/news/source-41662e5aecd5b067/",
-          "license": "First-party editorial illustration",
-          "licenseVerificationStatus": "verified",
+          "imageUrl": "/portal/editorial-phone.webp",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:OpenAI_OpenAI_on_a_phone.jpg",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "credit": "Focal Foto",
+          "license": "CC BY-SA 4.0",
           "altText": {
-            "tr": "Kaynak kodu penceresi: OpenAI, San Francisco Konut Projelerini Canlandırmak İçin 100 Milyon Dolarlık Yatırım Yapar",
-            "en": "Source code window: OpenAI Invests $100M to Revive San Francisco Housing Projects"
+            "tr": "OpenAI",
+            "en": "OpenAI"
           },
-          "approvedLocal": true
+          "mediaType": "photo",
+          "representative": true,
+          "approvedLocal": true,
+          "resized": true,
+          "licenseVerificationStatus": "verified"
         }
       ]
     },
@@ -1293,17 +1369,20 @@
       },
       "media": [
         {
-          "imageUrl": "/portal/news-cf030aa2cfc26279-0.svg",
-          "mediaType": "editorial-illustration",
-          "credit": "Erdogan Ozdemir · Original editorial illustration",
-          "sourceUrl": "https://erdoganozdemir.com/news/source-cf030aa2cfc26279/",
-          "license": "First-party editorial illustration",
-          "licenseVerificationStatus": "verified",
+          "imageUrl": "/portal/editorial-openai.webp",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:OpenAI_logo_with_magnifying_glass_(52916339167).jpg",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "credit": "Jernej Furman",
+          "license": "CC BY 2.0",
           "altText": {
-            "tr": "Birbirine bağlı düğümler: OpenAI, İnsan Hakları Günü’nde İnsan Hakları Savunucuları İçin Yapay Zeka Kaynakları Paylaşıyor",
-            "en": "Interconnected nodes: OpenAI Provides AI Resources for Human Rights Defenders on Human Rights Day"
+            "tr": "OpenAI",
+            "en": "OpenAI"
           },
-          "approvedLocal": true
+          "mediaType": "photo",
+          "representative": true,
+          "approvedLocal": true,
+          "resized": true,
+          "licenseVerificationStatus": "verified"
         }
       ]
     },
@@ -1325,38 +1404,40 @@
       "dateKind": "published",
       "priority": 0,
       "title": {
-        "tr": "Cloudflare Artifacts GA Olarak Yayına Çıktı, 40 Milyondan Fazla Depoya Destek Veriyor",
-        "en": "Cloudflare Artifacts Goes GA, Supporting Over 40 Million Repositories"
+        "tr": "Cloudflare Artifacts üç ayda 40 milyon depoyu aştı",
+        "en": "Cloudflare Artifacts passes 40 million repositories in three months"
       },
       "summary": {
-        "tr": "Cloudflare Artifacts, yalnızca üç ay içinde 40 milyondan fazla depoya destek vererek genel olarak kullanılabilir hale geldi ve ücretsiz tier sunuyor.",
-        "en": "Cloudflare Artifacts is now generally available and free, having been scaled to more than 40 million repositories in just three months."
+        "tr": "Cloudflare, Git depolarını barındıran Artifacts hizmetini ücretsiz plan dahil tüm müşterilerine açtı.",
+        "en": "Cloudflare has made its Git hosting service generally available, including on the free plan."
       },
       "body": {
         "tr": [
-          "Cloudflare, Artifacts hizmetinin artık genel olarak kullanılabilir (GA) olduğunu ve ücretsiz bir katman sunduğunu duyurdu. Platform, sadece üç ay içinde 40 milyondan fazla depoyu işleyebilecek şekilde ölçeklendi, bu da önemli bir büyüme ve kapasite gösteriyor.",
-          "Ölçekleme çabası, büyük sayıda depoyu desteklemek için Cloudflare’ın altyapısını optimize etmeyi içerdi, ölçeklendirilmiş performans ve güvenilirlik sağladı. Ücretsiz katman, geliştiricilerin hizmete maliyetsiz erişim sağlamasına olanak tanır, daha geniş benimsenmeyi teşvik eder.",
-          "Artifacts’ı genel olarak kullanılabilir ve ücretsiz kılmak, Cloudflare’ın geliştirici ekosistemini genişletir, daha fazla ekibin ölçeklenebilir şekilde artefaktları etkin bir şekilde yönetmesini sağlar."
+          "Şirketin verilerine göre depo sayısı son 90 günde yaklaşık beş katına çıktı. Her gün 500 binden fazla yeni depo oluşturuluyor.",
+          "Cloudflare, bu büyümeyi tek bir büyük depoda çalışan ekiplerden çok, ayrı ayrı depolar oluşturan platformlar ve yazılım ajanlarıyla ilişkilendiriyor."
         ],
         "en": [
-          "Cloudflare announced that its Artifacts service is now generally available (GA) and includes a free tier. The platform has been scaled to handle more than 40 million repositories within a three‑month period, demonstrating significant growth and capacity.",
-          "The scaling effort involved optimizing Cloudflare’s infrastructure to support a vast number of repositories, ensuring performance and reliability at scale. The free tier allows developers to access the service without cost, encouraging broader adoption.",
-          "By making Artifacts generally available and free, Cloudflare expands its developer ecosystem, enabling more teams to manage artifacts efficiently at scale."
+          "The company says the number of repositories grew roughly fivefold in 90 days. Customers now create more than 500,000 repositories a day.",
+          "Cloudflare attributes the growth to platforms and agents spinning up separate repositories instead of sharing one large codebase."
         ]
       },
       "media": [
         {
-          "imageUrl": "/portal/news-58d7fa41be5817fe-0.svg",
-          "mediaType": "editorial-illustration",
-          "credit": "Erdogan Ozdemir · Original editorial illustration",
-          "sourceUrl": "https://erdoganozdemir.com/news/source-58d7fa41be5817fe/",
-          "license": "First-party editorial illustration",
-          "licenseVerificationStatus": "verified",
+          "mediaType": "brand",
+          "sourceUrl": "https://www.cloudflare.com/press/press-kit/",
+          "credit": "Cloudflare",
+          "license": "Cloudflare press kit · editorial identification",
+          "licenseUrl": "https://www.cloudflare.com/trademark/",
           "altText": {
-            "tr": "Sunucu rafı çizimi: Cloudflare Artifacts GA Olarak Yayına Çıktı, 40 Milyondan Fazla Depoya Destek Veriyor",
-            "en": "Server rack diagram: Cloudflare Artifacts Goes GA, Supporting Over 40 Million Repositories"
+            "tr": "Cloudflare logosu",
+            "en": "Cloudflare logo"
           },
-          "approvedLocal": true
+          "imageUrl": "/portal/editorial-cloudflare.webp",
+          "licenseVerificationStatus": "verified",
+          "approvedLocal": true,
+          "resized": true,
+          "representative": false,
+          "contain": false
         }
       ],
       "portalPublishedAt": "2026-12-11T12:18:31.718Z"
@@ -1379,38 +1460,40 @@
       "dateKind": "published",
       "priority": 0,
       "title": {
-        "tr": "Grand Theft Auto VI, Kasım Ayında Asya’da PS5 İndirme Listesinde Zirveye Çıktı",
-        "en": "Grand Theft Auto VI Tops PS5 Downloads in Asia for November"
+        "tr": "GTA VI, kasımda Asya’da PS5 indirmelerinde zirvede",
+        "en": "GTA VI leads November PS5 downloads in Asia"
       },
       "summary": {
-        "tr": "Kasım ayında Grand Theft Auto VI, Asya genelinde PS5 indirme listelerinde birinci oldu; ardından Phantom Blade Zero geldi.",
-        "en": "In November, Grand Theft Auto VI led PS5 download charts across Asia, followed by Phantom Blade Zero."
+        "tr": "PlayStation Store’un kasım listesinde Grand Theft Auto VI’yı Asya’da Phantom Blade Zero izledi.",
+        "en": "Phantom Blade Zero placed second in Asia on the PlayStation Store chart."
       },
       "body": {
         "tr": [
-          "PlayStation Store verileri, Kasım 2026’da Asya’da Grand Theft Auto VI’nın en çok indirilen PS5 başlığı olduğunu, Phantom Blade Zero’nun ise ikinci sırada yer aldığını gösteriyor.",
-          "PlayStation Store’un indirme analitiği, PS5, PS4, PS VR2 ve ücretsiz oyunlardaki kullanıcı etkinliğini izleyerek aylık sıralamalar oluşturdu.",
-          "Sıralama, PS5 platformundaki büyük başlıkların sürdürülebilir popülaritesini gösteriyor."
+          "Sony’nin aylık sıralamasında GTA VI, ABD ve Kanada’nın ortak PS5 listesinde de ilk sırada yer aldı.",
+          "Listeler platforma ve bölgeye göre indirme sırasını gösteriyor. Sony bu tabloda oyunların kaç kez indirildiğini açıklamadı."
         ],
         "en": [
-          "PlayStation Store data shows Grand Theft Auto VI was the most downloaded PS5 title in Asia during November 2026, with Phantom Blade Zero ranking second.",
-          "The PlayStation Store’s download analytics tracked user activity across PS5, PS4, PS VR2, and free-to-play games, compiling monthly rankings.",
-          "The ranking highlights the sustained popularity of blockbuster titles on the PS5 platform."
+          "Grand Theft Auto VI also led the combined US and Canada PS5 chart for November.",
+          "Sony lists rankings by region and platform without disclosing individual download counts."
         ]
       },
       "media": [
         {
-          "imageUrl": "/portal/news-d639f4d01bd2fe48-0.svg",
-          "mediaType": "editorial-illustration",
-          "credit": "Erdogan Ozdemir · Original editorial illustration",
-          "sourceUrl": "https://erdoganozdemir.com/news/source-d639f4d01bd2fe48/",
-          "license": "First-party editorial illustration",
-          "licenseVerificationStatus": "verified",
+          "mediaType": "photo",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Playstation_5_base_edition_with_controller_(original).jpg",
+          "credit": "Howardcorn33",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
           "altText": {
-            "tr": "Kaynak kodu penceresi: Grand Theft Auto VI, Kasım Ayında Asya’da PS5 İndirme Listesinde Zirveye Çıktı",
-            "en": "Source code window: Grand Theft Auto VI Tops PS5 Downloads in Asia for November"
+            "tr": "Orijinal PlayStation 5 ve DualSense",
+            "en": "Original PlayStation 5 and DualSense"
           },
-          "approvedLocal": true
+          "imageUrl": "/portal/editorial-playstation-5.webp",
+          "licenseVerificationStatus": "verified",
+          "approvedLocal": true,
+          "resized": true,
+          "representative": true,
+          "contain": true
         }
       ],
       "portalPublishedAt": "2026-12-11T12:18:31.718Z"
@@ -1433,38 +1516,39 @@
       "dateKind": "published",
       "priority": 0,
       "title": {
-        "tr": "Until Dawn 2 Canlı Sunumunda Başlık Parçası Açıklandı",
-        "en": "Until Dawn 2 Live Showcase Unveils Title Track"
+        "tr": "Until Dawn 2’nin tema şarkısı ilk kez dinleyiciyle buluştu",
+        "en": "Until Dawn 2 debuts its theme song at live showcase"
       },
       "summary": {
-        "tr": "Canlı etkinlik, oyunun “Your Eyes” başlık parçasını gösterdi ve Akishima Adası’na yakından bakış sundu.",
-        "en": "The live event revealed the game’s title track “Your Eyes” and offered a closer look at Akishima Island."
+        "tr": "Ella Boh’un seslendirdiği “Your Eyes”, Until Dawn 2 Live etkinliğinin açılışında tanıtıldı.",
+        "en": "The event opened with “Your Eyes”, performed by Ella Boh."
       },
       "body": {
         "tr": [
-          "Alamo Drafthouse canlı yayını sırasında, sunum “Your Eyes” başlık parçasını ilk kez yayınladı ve yeni oyun oynanışı, oyuncu paneli ve Akishima Adası hakkında ek bilgiler sundu.",
-          "Etkinlik, izleyiciler için tam bir yeniden oynatma sunmuş ve müzik canlı olarak sergilenmiştir.",
-          "Sunum, atmosferik müziği vurguladı ve oyunun ortamına olan ilgiyi artırdı"
+          "Alamo Drafthouse’taki sunumda Akishima Adası’ndan yeni oynanış görüntüleri gösterildi. Oyuncu kadrosu da bir panele katıldı.",
+          "PlayStation, oyunun müziklerini Blanck Mass’in bestelediğini açıkladı. Etkinliğin kaydı PlayStation Blog’da izlenebiliyor."
         ],
         "en": [
-          "During the Alamo Drafthouse livestream, the showcase premiered the title track “Your Eyes” and showcased new gameplay, a panel with the cast, and additional details about Akishima Island.",
-          "The event featured a full replay available for viewers, and the music was performed live during the showcase.",
-          "The presentation highlighted the atmospheric soundtrack and deepened interest in the game’s setting."
+          "The Alamo Drafthouse presentation featured new gameplay from Akishima Island and a panel with the cast.",
+          "PlayStation named Blanck Mass as the composer of the score and posted a replay on its blog."
         ]
       },
       "media": [
         {
-          "imageUrl": "/portal/news-878e3f83e46c03b9-0.svg",
-          "mediaType": "editorial-illustration",
-          "credit": "Erdogan Ozdemir · Original editorial illustration",
-          "sourceUrl": "https://erdoganozdemir.com/news/source-878e3f83e46c03b9/",
-          "license": "First-party editorial illustration",
-          "licenseVerificationStatus": "verified",
+          "imageUrl": "/portal/editorial-ps.webp",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Playstation_5_DualSense_controller_in_Midnight_Black,_2026-02-07_(detail_of_joysticks).jpg",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "credit": "Chris Woodrich",
+          "license": "CC BY-SA 4.0",
           "altText": {
-            "tr": "Kaynak kodu penceresi: Until Dawn 2 Canlı Sunumunda Başlık Parçası Açıklandı",
-            "en": "Source code window: Until Dawn 2 Live Showcase Unveils Title Track"
+            "tr": "PlayStation 5 DualSense oyun kumandası",
+            "en": "PlayStation 5 DualSense"
           },
-          "approvedLocal": true
+          "mediaType": "photo",
+          "representative": true,
+          "approvedLocal": true,
+          "resized": true,
+          "licenseVerificationStatus": "verified"
         }
       ],
       "portalPublishedAt": "2026-12-12T06:18:40.675Z"
@@ -1487,38 +1571,40 @@
       "dateKind": "published",
       "priority": 0,
       "title": {
-        "tr": "Bulut İş Yükü Güvenliği, Yanlış Yapılandırmaları Olay Öncesi Engelliyor",
-        "en": "Cloud Workload Security Blocks Misconfigurations Before They Happen"
+        "tr": "Cloudflare, bulut değişikliklerini uygulamadan önce denetleyen aracını açık betaya açtı",
+        "en": "Cloudflare opens beta for checks on cloud configuration changes"
       },
       "summary": {
-        "tr": "Yeni güvenlik araçları, dağıtım sonrası ortaya çıkacak yanlış yapılandırmaları önleyerek, riskli bulut API çağrılarını yürütülmeden önce engelliyor.",
-        "en": "New security tools stop risky cloud API calls before they are executed, preventing misconfigurations that would otherwise appear after deployment."
+        "tr": "Cloud Workload Security, AWS, Google Cloud ve Cloudflare API isteklerini kurumun güvenlik kurallarıyla karşılaştırıyor.",
+        "en": "Cloud Workload Security evaluates AWS, Google Cloud and Cloudflare API requests against an organization’s policies."
       },
       "body": {
         "tr": [
-          "Çoğu bulut güvenlik çözümü, yanlış yapılandırmaları yalnızca canlı olduklarında tespit eder. Bulut İş Yükü Güvenliği, AWS, Google Cloud ve Cloudflare API çağrılarını yürütülmeden önce inceleyip engelleyerek bunu değiştiriyor.",
-          "Bu yaklaşım, politikaları kontrol eden ve API isteklerini engelleyen bir mekanizma üzerine kurulu, yalnızca uyumlu yapılandırmaların bulut ortamına ulaşmasını sağlar.",
-          "Kaynaktan yanlış yapılandırmaları engelleyerek, kuruluşlar güvenlik ihlali riskini ve maliyetli düzeltme çabalarını azaltır."
+          "Araç, yapılandırma değişikliği yapılmadan önce devreye giriyor. Örneğin bir veritabanını herkese açacak bir istek, ilgili kural tanımlıysa engellenebiliyor.",
+          "Cloudflare müşterilerinin açık betayı kullanmak için Cloudflare One hesabı oluşturması ve CWS vekil sunucusunu kurması gerekiyor."
         ],
         "en": [
-          "Most cloud security solutions detect misconfigurations only after they are live. Cloud Workload Security changes this by inspecting and blocking dangerous AWS, Google Cloud, and Cloudflare API calls before they take effect.",
-          "The approach relies on policy checks that intercept API requests, ensuring that only compliant configurations reach the cloud environment.",
-          "By preventing misconfigurations at source, organizations reduce the risk of security breaches and costly remediation efforts."
+          "The check runs before a change takes effect. A policy could, for example, block a request to expose a database to the public.",
+          "Cloudflare customers need a Cloudflare One account and the CWS proxy to try the open beta."
         ]
       },
       "media": [
         {
-          "imageUrl": "/portal/news-87d64e08ad9e1ac6-0.svg",
-          "mediaType": "editorial-illustration",
-          "credit": "Erdogan Ozdemir · Original editorial illustration",
-          "sourceUrl": "https://erdoganozdemir.com/news/source-87d64e08ad9e1ac6/",
-          "license": "First-party editorial illustration",
-          "licenseVerificationStatus": "verified",
+          "mediaType": "brand",
+          "sourceUrl": "https://www.cloudflare.com/press/press-kit/",
+          "credit": "Cloudflare",
+          "license": "Cloudflare press kit · editorial identification",
+          "licenseUrl": "https://www.cloudflare.com/trademark/",
           "altText": {
-            "tr": "Kalkan ve doğrulama işareti: Bulut İş Yükü Güvenliği, Yanlış Yapılandırmaları Olay Öncesi Engelliyor",
-            "en": "Shield and verification mark: Cloud Workload Security Blocks Misconfigurations Before They Happen"
+            "tr": "Cloudflare logosu",
+            "en": "Cloudflare logo"
           },
-          "approvedLocal": true
+          "imageUrl": "/portal/editorial-cloudflare.webp",
+          "licenseVerificationStatus": "verified",
+          "approvedLocal": true,
+          "resized": true,
+          "representative": false,
+          "contain": false
         }
       ],
       "portalPublishedAt": "2026-12-12T12:18:33.187Z"
@@ -1541,38 +1627,39 @@
       "dateKind": "published",
       "priority": 0,
       "title": {
-        "tr": "OpenAI, Avustralyalı Kullanıcılar İçin Ek Gizlilik Bilgisi Yayınladı",
-        "en": "OpenAI Releases Additional Privacy Information for Australian Users"
+        "tr": "OpenAI, Avustralya’da hesap kararlarında hangi verileri kullandığını açıkladı",
+        "en": "OpenAI details how personal information can inform account decisions in Australia"
       },
       "summary": {
-        "tr": "OpenAI, Avustralyalı kullanıcıların hesaplarını yönetmek ve hizmetleri kişiselleştirmek için kişisel verileri nasıl kullanabileceğini açıklayan yeni gizlilik bilgilerini yayınladı.",
-        "en": "OpenAI has published new privacy details explaining how its computer programs may use personal data to manage accounts and personalize services for users in Australia."
+        "tr": "10 Aralık’ta yürürlüğe giren açıklama, otomatik sistemlerin hesap yönetimindeki rolünü anlatıyor.",
+        "en": "A disclosure effective December 10 outlines the role of automated systems in account management."
       },
       "body": {
         "tr": [
-          "Bu duyuru, Avustralya hesaplarına uygulanan özel gizlilik uygulamalarını kullanıcılarla paylaşmak amacıyla yapıldı.",
-          "Bu bilgi, OpenAI’nin gizlilik açıklamalarını bölgesel yasal gerekliliklere uyumlu hale getirme çabalarının bir parçasıdır.",
-          "Kullanıcıların verilerinin nasıl işlendiğini daha iyi anlamalarına ve Avustralya’da OpenAI hizmetlerini kullanma konusunda bilinçli kararlar vermelerine yardımcı olabilir."
+          "OpenAI, dolandırıcılık veya kullanım ihlali şüphesiyle bir hesaba işlem uygulanıp uygulanmayacağını değerlendirirken kişisel bilgilerden yararlanabileceğini belirtiyor.",
+          "Şirkete göre bu değerlendirmeler yaşa uygun korumalar, model erişimi, kullanım sınırları ve iade hakları için de yapılabiliyor."
         ],
         "en": [
-          "The announcement was made to inform users of the specific privacy practices applied to Australian accounts.",
-          "The information is part of OpenAI’s ongoing efforts to align its privacy disclosures with regional legal requirements.",
-          "It may help users better understand how their data is handled and make informed decisions about using OpenAI services in Australia."
+          "OpenAI says its programs may use personal information to help decide whether suspected fraud or misuse warrants action on an account.",
+          "Other examples include age protections, model access, usage limits and refund eligibility."
         ]
       },
       "media": [
         {
-          "imageUrl": "/portal/news-262bf506e3e1dae9-0.svg",
-          "mediaType": "editorial-illustration",
-          "credit": "Erdogan Ozdemir · Original editorial illustration",
-          "sourceUrl": "https://erdoganozdemir.com/news/source-262bf506e3e1dae9/",
-          "license": "First-party editorial illustration",
-          "licenseVerificationStatus": "verified",
+          "imageUrl": "/portal/editorial-au.webp",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hand_holding_smartphone_with_OpenAI_Chat_GPT_against_flag_of_Australia_(52917311980).jpg",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "credit": "Jernej Furman",
+          "license": "CC BY 2.0",
           "altText": {
-            "tr": "Kaynak kodu penceresi: OpenAI, Avustralyalı Kullanıcılar İçin Ek Gizlilik Bilgisi Yayınladı",
-            "en": "Source code window: OpenAI Releases Additional Privacy Information for Australian Users"
+            "tr": "Avustralya bayrağı önünde ChatGPT uygulaması",
+            "en": "OpenAI · ChatGPT · Australia"
           },
-          "approvedLocal": true
+          "mediaType": "photo",
+          "representative": true,
+          "approvedLocal": true,
+          "resized": true,
+          "licenseVerificationStatus": "verified"
         }
       ],
       "portalPublishedAt": "2026-12-12T12:18:33.187Z"
@@ -1595,38 +1682,39 @@
       "dateKind": "published",
       "priority": 0,
       "title": {
-        "tr": "Gran Turismo 7, Spec IV Güncellemesiyle Yeni Arabalar ve Aile Modu Eklendi",
-        "en": "Gran Turismo 7 Receives Spec IV Update with New Cars and Family Mode"
+        "tr": "Gran Turismo 7’ye yedi otomobil ve Aile Modu geldi",
+        "en": "Gran Turismo 7 adds seven cars and Family Mode"
       },
       "summary": {
-        "tr": "Gran Turismo 7 için ücretsiz Spec IV güncellemesi, 10 Aralık'ta yayınlandı; yeni arabalar, klasik bir pist ve yeni Aile Modu ile yeni başlayan sürücülere yardımcı oluyor.",
-        "en": "The free Spec IV update for Gran Turismo 7, released on December 10, adds new car line‑ups, a classic circuit, and a new Family Mode to aid beginner drivers."
+        "tr": "Ücretsiz Spec IV güncellemesinin ikinci bölümüyle klasik Autumn Ring pisti yeni düzenleriyle geri döndü.",
+        "en": "The second part of the free Spec IV update brings back Autumn Ring with new layouts."
       },
       "body": {
         "tr": [
-          "Ücretsiz Gran Turismo 7 Spec IV güncellemesinin 2. bölümü 10 Aralık'ta yayınlandı; yedi yeni araba, yeni düzenlemelerle geri dönen klasik Autumn Ring pist ve oyuncuların sürüş temellerini eğlenceli bir şekilde öğrenmelerine yardımcı olacak Aile Modu eklendi.",
-          "Güncelleme, yedi yeni araba modeli ekliyor ve oyunun mevcut fizik motoru içinde sürüş eğitimleri ve pratik pistleri sunan Aile Modu tanıtıyor.",
-          "Güncelleme, Gran Turismo 7’nin içerik kütüphanesini genişletiyor ve yeni başlayanlar için kullanıcı dostu bir özellik sunarak oyuncu katılımı ve sürdürülmesini artırabilir."
+          "10 Aralık’ta yayımlanan güncellemedeki Aile Modu, sürüşün temellerini öğrenmek isteyen oyuncular için tasarlandı.",
+          "Serinin yapımcısı Kazunori Yamauchi, Tokyo’daki Gran Turismo World Series finallerinde PlayStation Blog’a verdiği röportajda yeni modu ve serinin geleceğini anlattı."
         ],
         "en": [
-          "Part 2 of the free Gran Turismo 7 Spec IV update launched on December 10, bringing seven new cars, the return of the classic Autumn Ring circuit with new layouts, and a Family Mode feature designed to help players learn driving fundamentals while having fun.",
-          "The update adds seven new car models and introduces a Family Mode that provides driving tutorials and practice tracks within the game’s existing physics engine.",
-          "The update expands Gran Turismo 7’s content library and offers a beginner-friendly feature, potentially increasing player engagement and retention."
+          "The December 10 release introduces Family Mode to help players learn the basics of driving.",
+          "Series producer Kazunori Yamauchi discussed the mode and the future of Gran Turismo with PlayStation Blog at the World Series finals in Tokyo."
         ]
       },
       "media": [
         {
-          "imageUrl": "/portal/news-dadef9197da8f982-0.svg",
-          "mediaType": "editorial-illustration",
-          "credit": "Erdogan Ozdemir · Original editorial illustration",
-          "sourceUrl": "https://erdoganozdemir.com/news/source-dadef9197da8f982/",
-          "license": "First-party editorial illustration",
-          "licenseVerificationStatus": "verified",
+          "imageUrl": "/portal/editorial-gt.webp",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gran_Turismo_logo.png",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/File:Gran_Turismo_logo.png",
+          "credit": "Sony Interactive Entertainment, Inc./Polyphony Digital",
+          "license": "Public domain",
           "altText": {
-            "tr": "Kaynak kodu penceresi: Gran Turismo 7, Spec IV Güncellemesiyle Yeni Arabalar ve Aile Modu Eklendi",
-            "en": "Source code window: Gran Turismo 7 Receives Spec IV Update with New Cars and Family Mode"
+            "tr": "Gran Turismo serisinin logosu",
+            "en": "Gran Turismo series logo"
           },
-          "approvedLocal": true
+          "mediaType": "brand",
+          "representative": false,
+          "approvedLocal": true,
+          "resized": true,
+          "licenseVerificationStatus": "verified"
         }
       ],
       "portalPublishedAt": "2026-12-12T18:18:31.442Z"
@@ -1649,38 +1737,40 @@
       "dateKind": "published",
       "priority": 0,
       "title": {
-        "tr": "Samsung Electronics, CES 2027 Öncesinde Genişletilmiş Ürün Yelpazesini Tanıtacak",
-        "en": "Samsung Electronics to Showcase Expanded Product Line at CES 2027 Preview Event"
+        "tr": "Samsung, CES 2027 öncesinde yeni ürünlerini 4 Ocak’ta tanıtacak",
+        "en": "Samsung sets January 4 showcase ahead of CES 2027"
       },
       "summary": {
-        "tr": "Samsung Electronics, CES 2027 öncesinde düzenlenen “The First Look” etkinliğinde genişletilmiş ürün yelpazesini tanıtacak.",
-        "en": "Samsung Electronics will unveil its expanded product lineup during the “The First Look” event held before CES 2027."
+        "tr": "The First Look etkinliğine Las Vegas’taki Wynn ve Encore otelleri ev sahipliği yapacak.",
+        "en": "The Wynn and Encore hotels in Las Vegas will host The First Look."
       },
       "body": {
         "tr": [
-          "Samsung Electronics, dünyanın en büyük tüketici elektroniği ve bilişim teknolojileri fuarı CES® 2027 öncesinde düzenlenen “The First Look” etkinliğinde geniş yeni ürün yelpazesini tanıtacak.",
-          "Etkinlik, Samsung’un tüketici elektroniği ve bilişim çözümlerindeki en son yeniliklerini sergileyecek, şirketin küresel fuara öncülük eden teknolojik gelişmelere olan bağlılığını vurgulayacak.",
-          "Bu duyuru, Samsung’un pazar konumunu güçlendirme ve büyük endüstri etkinliğinden önce öncü ürünleri sergileme stratejisini gösteriyor."
+          "Samsung, televizyonların, ev aletlerinin ve mobil cihazların birlikte nasıl çalıştığını göstereceğini duyurdu.",
+          "Tanıtım 4 Ocak 2027’de yapılacak. Ürün sergileri 7 Ocak’a kadar açık kalacak."
         ],
         "en": [
-          "Samsung Electronics announced that it will present a broad new product range at the “The First Look” event held prior to CES® 2027, the world’s largest consumer electronics and information technology trade show.",
-          "The event will feature Samsung’s latest innovations across consumer electronics and IT solutions, highlighting the company’s commitment to advancing technology ahead of the global trade show.",
-          "The announcement signals Samsung’s strategy to strengthen its market presence and showcase cutting‑edge products before the major industry event."
+          "Samsung plans to demonstrate how its televisions, home appliances and mobile devices work together.",
+          "The presentation is scheduled for January 4, 2027. Product exhibits will continue through January 7."
         ]
       },
       "media": [
         {
-          "imageUrl": "/portal/news-2c97200c636fa2ef-0.svg",
-          "mediaType": "editorial-illustration",
-          "credit": "Erdogan Ozdemir · Original editorial illustration",
-          "sourceUrl": "https://erdoganozdemir.com/news/source-2c97200c636fa2ef/",
-          "license": "First-party editorial illustration",
-          "licenseVerificationStatus": "verified",
+          "imageUrl": "/portal/editorial-samsung.webp",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Samsung_logo_wordmark.svg",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/File:Samsung_logo_wordmark.svg",
+          "credit": "Samsung Group",
+          "license": "Public domain",
           "altText": {
-            "tr": "Kaynak kodu penceresi: Samsung Electronics, CES 2027 Öncesinde Genişletilmiş Ürün Yelpazesini Tanıtacak",
-            "en": "Source code window: Samsung Electronics to Showcase Expanded Product Line at CES 2027 Preview Event"
+            "tr": "Samsung",
+            "en": "Samsung"
           },
-          "approvedLocal": true
+          "mediaType": "brand",
+          "representative": false,
+          "approvedLocal": true,
+          "resized": true,
+          "licenseVerificationStatus": "verified",
+          "darkMat": true
         }
       ],
       "portalPublishedAt": "2026-12-12T18:18:31.442Z"

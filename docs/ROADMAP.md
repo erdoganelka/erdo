@@ -25,3 +25,7 @@
 | 05.5 | Planlandı | Production and Optimization |
 
 Faz 06–12 için mevcut sıralama proje takipçisinde korunur.
+## Gelecek çalışma · SEO ve organik büyüme
+Google Search Console, Google News, Google Discover, Google Images, NewsArticle yapılandırılmış veri, haber site haritası, TR/EN SEO, Bing Webmaster Tools, organik trafik analizi ve haftalık performans raporu. Uygulama başlamadı.
+Editoryal fotoğraf kapsamı, izin ve atıflar, doğal Türkçe, Türkçe kaynak entegrasyonu, koşu bütçesi ve kurtarma, kaynak hataları, güvenlik zamanlayıcısı ve kota izleme dahil önceki açık ve ertelenen maddeler korunuyor.
+Bu yol haritasına teknik SEO, Türkçe ve İngilizce sayfa denetimleri ve haftalık organik trafik raporları dahildir. Bu sürümde uygulanmadı.

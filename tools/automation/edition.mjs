@@ -1,3 +1,5 @@
+import { editorialImageOptions, stockSubjectMatches } from '../editorial-images.mjs';
+import { discoverEditorialImages } from './image-discovery.mjs';
 
 import { execFile } from 'node:child_process';
 import { copyFile, mkdir, readFile, writeFile, rename } from 'node:fs/promises';
@@ -24,10 +26,15 @@ const draftArticle = (item, draft, photo) => ({
   ...(item.severity ? { severity: item.severity } : {}), ...(item.exploited ? { exploited: true } : {}),
   title: { tr: draft.titleTr, en: draft.titleEn }, summary: { tr: draft.summaryTr, en: draft.summaryEn },
   body: { tr: draft.bodyTr, en: draft.bodyEn }, media: [{
-    imageUrl: '/portal/news-' + photo.file, mediaType: 'editorial-illustration',
+    imageUrl: '/portal/news-' + photo.file, mediaType: !photo.approvedLocal ? 'photo' : photo.mediaType ?? 'photo',
     credit: photo.credit, sourceUrl: photo.sourceUrl, license: photo.license, licenseUrl: photo.licenseUrl,
     licenseVerificationStatus: 'verified', altText: photo.altText,
     ...(photo.approvedLocal ? {approvedLocal:true} : {}),
+    ...(photo.resized ? {resized:true} : {}),
+    ...(photo.headlineFree ? {headlineFree:true} : {}),
+    ...(photo.representative ? {representative:true} : {}),
+    ...(photo.darkMat ? {darkMat:true} : {}),
+    ...(photo.contain ? {contain:true} : {}),
     ...(photo.thumbnail ? {thumbnail:'/portal/news-'+photo.thumbnail,width:photo.width} : {})
   }]
 });
@@ -162,24 +169,36 @@ export async function prepareEdition(raw, baseline, { groq, pixabay, pexels, sou
     return id ? [Number(id)] : [];
   });
   const candidates=selected.filter(item=>parsed.has(item.id));
-  const primary = await pexelsMedia(candidates,pexels,{excluded:publishedMedia.map(item=>item.sourceUrl)});
-  const imageResults = await pixabayMedia(candidates.filter(item=>!primary.selected.has(item.id)),pixabay,
+  const matches = new Map(candidates.map(item=>[item.id,editorialImageOptions({...item,title:{en:parsed.get(item.id).titleEn,tr:parsed.get(item.id).titleTr}})]));
+  const needsDiscovery = candidates.filter(item=>!matches.get(item.id).some(image=>image.mediaType==='photo' && !image.representative));
+  const discovery = allowTextOnly ? {selected:new Map(),stats:{requests:0}} :
+    await discoverEditorialImages(needsDiscovery.map(item=>({...item,hasReviewedCover:matches.get(item.id).length>0})),{excluded:publishedMedia.map(item=>item.sourceUrl)})
+      .catch(()=>({selected:new Map(),stats:{failures:1}}));
+  const needsPhoto = candidates.filter(item=>!discovery.selected.has(item.id) && matches.get(item.id).length === 0 && stockSubjectMatches(item));
+  const primary = await pexelsMedia(needsPhoto,pexels,{excluded:publishedMedia.map(item=>item.sourceUrl)});
+  const imageResults = await pixabayMedia(needsPhoto.filter(item=>!primary.selected.has(item.id)),pixabay,
     { requireRelevance:true, excludedIds:usedImages });
   const reusableMedia = await readJson(repo,'content/media-candidates.json',{records:[]});
   const articles = [];
   for (const item of candidates) {
-    let image = primary.selected.get(item.id) ?? imageResults.selected.get(item.id);
+    let image=discovery.selected.get(item.id);
     if (!image && !allowTextOnly) {
-      const local = reusableMedia.records.find(record=>record.articleId===item.id && record.approvedLocal===true &&
+      const matchesForArticle = matches.get(item.id);
+      const local = matchesForArticle.find(record=>record.mediaType==='photo' && !record.representative) ??
+        reusableMedia.records.find(record=>record.articleId===item.id && record.approvedLocal===true &&
         /^\/portal\/[a-z0-9-]+\.webp$/.test(record.imageUrl??'') && record.licenseVerificationStatus==='verified' &&
-        !publishedMedia.some(media=>media.imageUrl===record.imageUrl||media.sourceUrl===record.sourceUrl));
+        !publishedMedia.some(media=>media.imageUrl===record.imageUrl||media.sourceUrl===record.sourceUrl)) ??
+        matchesForArticle[0];
       if (local) {
         const file=item.id+'-0.webp';
         await mkdir(new URL('review-media/',state),{recursive:true});
         await copyFile(new URL(local.imageUrl.slice(1),repo),new URL('review-media/'+file,state));
         image={...local,file,thumbnail:undefined};
       }
-      image ??= await editorialIllustration(item,parsed.get(item.id),new URL('review-media/',state));
+    }
+    image ??= primary.selected.get(item.id) ?? imageResults.selected.get(item.id);
+    if (!image && !allowTextOnly) {
+      image = await editorialIllustration(item,parsed.get(item.id),new URL('review-media/',state));
     }
     if (!image) { reject(item,pexels||pixabay?'image-unavailable-or-irrelevant':'unattended-image-permission-required',true); continue; }
     articles.push(draftArticle(item,parsed.get(item.id),image));
@@ -187,7 +206,7 @@ export async function prepareEdition(raw, baseline, { groq, pixabay, pexels, sou
   }
   await save('editorial-quarantine.json',{records:[...quarantined.values()].slice(-180)});
   const manifest = await stageCatalog(baseline,articles,new URL('review-media/',state),sourceCheckAt);
-  return { ...stats, validatedText:parsed.size, media:imageResults.stats, pexels:primary.stats,
+  return { ...stats, validatedText:parsed.size, media:imageResults.stats, pexels:primary.stats,imageDiscovery:discovery.stats,
     candidates:articles.length, ...(!manifest ? {terminal:operationalFailure || parsed.size ? 'FAILED_WITH_REASON':'NO_ELIGIBLE_NEWS'} : {}),
     reason: manifest ? 'validated-package' : operationalFailure ? 'editorial-infrastructure-or-budget'
       : parsed.size ? 'unavailable-publication-media' : 'editorial-rejections', manifest };
