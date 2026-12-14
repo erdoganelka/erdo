@@ -1995,10 +1995,181 @@
         }
       ],
       "portalPublishedAt": "2026-12-14T00:18:48.695Z"
+    },
+    {
+      "id": "5ef51183e5f1d46c",
+      "slug": "source-5ef51183e5f1d46c",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "cloud",
+      "sourceName": "Cloudflare Blog",
+      "sourceUrl": "https://blog.cloudflare.com/terms-and-privacy-policy-update",
+      "sourceHeadline": "Building for the next era: Updates to Cloudflare’s Privacy Policy and Subscription Agreements",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-14T17:16:25.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Cloudflare, Gizlilik Politikası ve Abonelik Sözleşmelerini AI Tabanlı Gerçek‑Zaman Savunmayı Güçlendirmek İçin Güncelliyor",
+        "en": "Cloudflare Updates Privacy Policy and Subscription Agreements to Strengthen Real‑Time AI Defense"
+      },
+      "summary": {
+        "tr": "Cloudflare, saldırıların artık dakikalar içinde gerçekleştiği AI tabanlı gerçek‑zaman savunmalarını nasıl kullandığını açıklayan gizlilik politikası ve abonelik sözleşmelerini güncelledi ve müşteri gizliliğine olan bağlılığını yeniden teyit etti.",
+        "en": "Cloudflare has revised its privacy policy and subscription contracts to clarify how it deploys real‑time AI defenses against attacks that now occur in minutes, while reaffirming its commitment to customer privacy."
+      },
+      "body": {
+        "tr": [
+          "Şirketin güncellenmiş sözleşmeleri, gerçek‑zaman AI tabanlı savunma mekanizmalarını belirtiyor ve hızlı tehdit azaltımında müşteri veri gizliliğinin korunduğunu doğruluyor.",
+          "Cloudflare’ın politika revizyonları, AI’nın dakikalar içinde ortaya çıkabilen saldırıları tespit edip karşılamada nasıl kullanıldığını detaylandırıyor ve kullanıcı gizliliğini tehlikeye atmadan sürekli koruma sağlıyor.",
+          "Güncellemeler, hızlı AI savunmalarının katı gizlilik önlemleriyle dengelendiğini teyit ederek güveni sürdürürken güvenlik yanıtını güçlendiriyor."
+        ],
+        "en": [
+          "The company’s updated agreements now specify the mechanisms for real‑time AI‑driven defense and confirm that customer data privacy remains protected during rapid threat mitigation.",
+          "Cloudflare’s policy revisions detail how AI is employed to detect and counteract attacks that can unfold within minutes, ensuring continuous protection without compromising user privacy.",
+          "The updates reassure customers that rapid AI defenses are balanced with strict privacy safeguards, maintaining trust while enhancing security responsiveness."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-5ef51183e5f1d46c-0.webp",
+          "mediaType": "brand",
+          "credit": "Cloudflare",
+          "sourceUrl": "https://www.cloudflare.com/press/press-kit/",
+          "license": "Cloudflare press kit · editorial identification",
+          "licenseUrl": "https://www.cloudflare.com/trademark/",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Cloudflare logosu",
+            "en": "Cloudflare logo"
+          },
+          "approvedLocal": true,
+          "resized": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-14T18:18:50.257Z"
+    },
+    {
+      "id": "2fc5fd2fc51af32c",
+      "slug": "source-2fc5fd2fc51af32c",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "gaming",
+      "sourceName": "PlayStation Blog",
+      "sourceUrl": "https://blog.playstation.com/2026/12/14/behind-the-scenes-of-outbounds-meet-the-locals-update-out-today-on-ps5",
+      "sourceHeadline": "Behind the scenes of Outbound’s Meet the Locals update, out today on PS5",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-14T15:00:47.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Outbound, PS5 için 'Meet the Locals' Güncellemesini Yayınladı",
+        "en": "Outbound Releases 'Meet the Locals' Update for PS5"
+      },
+      "summary": {
+        "tr": "Outbound ekibi, Mayıs ayından bu yana oyuncuların geri bildirimlerine teşekkür ederek PS5 için 'Meet the Locals' güncellemesini duyurdu.",
+        "en": "The Outbound team announced the release of the 'Meet the Locals' update for PS5, thanking players for their feedback since May."
+      },
+      "body": {
+        "tr": [
+          "Outbound'un 'Meet the Locals' güncellemesi PS5 üzerinde artık mevcut. Takım, Mayıs ayından bu yana elde edilen oyuncu yorumları, incelemeleri ve geri bildirimleri için teşekkür ederek topluluk etkileşimini vurguladı.",
+          "Güncelleme, PS5'e özel bir sürüm olup oyuncu geri bildirimlerine dayalı içerik ve geliştirmeleri içeriyor.",
+          "Güncelleme, oyunun açık yol deneyimini genişletiyor, yeni yerel etkileşimler ekleyerek topluluk geri bildirimlerine dayalı oyun deneyimini iyileştiriyor."
+        ],
+        "en": [
+          "The 'Meet the Locals' update for Outbound is now available on PS5. The team expressed gratitude for player comments, reviews, and feedback received since the game's return in May, highlighting community engagement.",
+          "The update is a PS5-exclusive release, incorporating community-sourced content and enhancements based on player input.",
+          "The update expands the game's open-road experience, adding new local interactions and refining gameplay based on community feedback."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-2fc5fd2fc51af32c-0.webp",
+          "mediaType": "photo",
+          "credit": "Howardcorn33",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Playstation_5_base_edition_with_controller_(original).jpg",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Orijinal PlayStation 5 ve DualSense",
+            "en": "Original PlayStation 5 and DualSense"
+          },
+          "approvedLocal": true,
+          "resized": true,
+          "representative": true,
+          "contain": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-14T18:18:50.257Z"
+    },
+    {
+      "id": "5663e9de71cca49c",
+      "slug": "source-5663e9de71cca49c",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "cloud",
+      "sourceName": "AWS News Blog",
+      "sourceUrl": "https://aws.amazon.com/blogs/aws/aws-ops-agent-for-finops-preview-analyze-costs-across-your-organization-in-aws-organizations-and-ask-cost-questions-from-aws-ops-agent",
+      "sourceHeadline": "AWS Ops Agent for FinOps (preview): Analyze costs across your organization in AWS Organizations and ask cost questions from AWS Ops Agent",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-14T16:30:02.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "AWS, FinOps için Ops Agent Önizlemesini Duyurdu",
+        "en": "AWS Announces Preview of Ops Agent for FinOps"
+      },
+      "summary": {
+        "tr": "AWS, Ops Agent for FinOps önizlemesini yayınlayarak, AWS Organizations genelinde maliyet analizi ve doğal dilde maliyet sorgulamalarını doğrudan ajan üzerinden yapma imkanı sundu.",
+        "en": "AWS released a preview of its Ops Agent for FinOps, enabling cost analysis across AWS Organizations and natural‑language cost queries directly from the agent."
+      },
+      "body": {
+        "tr": [
+          "Önizleme sürümünde AWS, Ops Agent for FinOps’u tanıttı; bu özellik, kullanıcıların bir AWS Organizasyonu içindeki tüm hesaplar için maliyetleri analiz etmelerine ve Faturalama ve Maliyet Yönetimi Veri Hub’inde depolanan kaynak‑seviye maliyet verileri hakkında doğal dilde sorular sormalarına olanak tanıyor. Özellik, önizleme aşamasında kullanıcılar için sunulmakta ve Veri Hub’in çalıştığı bölgelerle sınırlıdır.",
+          "Ops Agent for FinOps, Faturalama ve Maliyet Yönetimi Veri Hub’inden maliyet verilerini Ops Agent’e entegre eden bir önizleme özelliğidir; bu sayede doğal dilde maliyet sorgulamaları ve organizasyon içinde çapraz hesap maliyet görünürlüğü sağlanır.",
+          "Önizleme, mühendislik ekiplerinin maliyet verilerini doğrudan Ops Agent üzerinden sorgulayarak maliyetleri daha verimli izlemelerine ve optimize etmelerine olanak tanır, bu da birden çok hesapta manuel raporlama çabalarını azaltabilir."
+        ],
+        "en": [
+          "In a preview release, AWS introduced the Ops Agent for FinOps, which lets users analyze costs across all accounts in an AWS Organization and ask natural‑language questions about resource‑level cost data stored in the Billing and Cost Management Data Hub. The feature is available to users in the preview phase and is limited to the regions where the Data Hub is operational.",
+          "The Ops Agent for FinOps is a preview feature that integrates cost data from the Billing and Cost Management Data Hub into the Ops Agent, allowing cost queries in natural language and cross‑account cost visibility within an organization.",
+          "The preview enables engineering teams to monitor and optimize costs more efficiently by querying cost data directly from the Ops Agent, potentially reducing manual reporting efforts across multiple accounts."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-5663e9de71cca49c-0.webp",
+          "mediaType": "photo",
+          "credit": "Tony Webster",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:AWS_-_Amazon_Web_Services_Office_in_Houston,_Texas_(46600198075).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Amazon Web Services · Houston",
+            "en": "Amazon Web Services · Houston"
+          },
+          "approvedLocal": true,
+          "resized": true,
+          "representative": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-14T18:18:50.257Z"
     }
   ],
   "editorialFreshness": {
-    "sourceCheckAt": "2026-12-14T00:18:20.455Z",
-    "publishedAt": "2026-12-14T00:18:48.695Z"
+    "sourceCheckAt": "2026-12-14T18:18:22.885Z",
+    "publishedAt": "2026-12-14T18:18:50.257Z"
   }
 }
