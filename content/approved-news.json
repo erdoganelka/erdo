@@ -1829,10 +1829,176 @@
         }
       ],
       "portalPublishedAt": "2026-12-13T18:18:40.789Z"
+    },
+    {
+      "id": "8822a347b120b1eb",
+      "slug": "source-8822a347b120b1eb",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "science",
+      "sourceName": "NASA",
+      "sourceUrl": "https://www.nasa.gov/news-release/kazakhstan-joins-artemis-accords-as-nasa-reaches-record-signing-year",
+      "sourceHeadline": "Kazakhstan Joins Artemis Accords as NASA Reaches Record Signing Year",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-13T16:59:26.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Kazakistan Artemis Anlaşmalarına Katıldı, 2026 için Rekor Kırdı",
+        "en": "Kazakhstan Joins Artemis Accords, Setting Record for 2026"
+      },
+      "summary": {
+        "tr": "Kazakistan, Artemis Anlaşmalarına 79. ülke olarak katıldı ve 2026'yı tek yıl içinde en fazla yeni imza atan yıl yaptı.",
+        "en": "Kazakhstan became the 79th country to sign the Artemis Accords, making 2026 the year with the most new signatories in a single year."
+      },
+      "body": {
+        "tr": [
+          "Kazahistan Cumhuriyeti, Pazar günü Artemis Anlaşmalarını imzalayarak, güvenli ve şeffaf uzay keşfini teşvik eden Amerika Birleşik Devletleri ile birlikte çalışan ülkeler koalisyonuna 79. ülke olarak katıldı.",
+          "İmza, 2026 yılında 20 yeni imza atan ülke ile Anlaşmalar için tek yıl içinde en yüksek ekleme sayısını oluşturdu.",
+          "Eklemeyle koalisyonun erişimi genişledi ve uzay faaliyetlerinde uluslararası işbirliği güçlendi."
+        ],
+        "en": [
+          "The Republic of Kazakhstan signed the Artemis Accords on Sunday, becoming the 79th nation to join the coalition of countries working with the United States to promote safe and transparent space exploration.",
+          "The signing marked a record 20 new signatories in 2026, the highest number of additions in a single year for the Accords.",
+          "The addition expands the coalition’s reach and reinforces international cooperation in space activities."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-8822a347b120b1eb-0.svg",
+          "mediaType": "editorial-illustration",
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/news/source-8822a347b120b1eb/",
+          "license": "First-party editorial illustration",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Soyut dalga deseni",
+            "en": "Abstract wave pattern"
+          },
+          "approvedLocal": true,
+          "headlineFree": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-14T00:18:48.695Z"
+    },
+    {
+      "id": "965607b760f5598d",
+      "slug": "source-965607b760f5598d",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "cloud",
+      "sourceName": "Cloudflare Blog",
+      "sourceUrl": "https://blog.cloudflare.com/pq-your-domain",
+      "sourceHeadline": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-11T15:59:41.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Cloudflare, Mart 2027 Öncesinde Alan Adı Şifrelemesini Acil Geliştiriyor",
+        "en": "Cloudflare Urgently Upgrades Domain Cryptography Ahead of March 2027"
+      },
+      "summary": {
+        "tr": "Cloudflare, tarayıcıların P‑256 anahtarlarını 2027 Mart’ta reddetmesine karşılık, alan adı şifrelemesini güncelleyerek kullanıcıları son kuantum önlemlerini benimsemeye yönlendiriyor.",
+        "en": "Cloudflare is proactively updating domain cryptography to meet upcoming browser restrictions on P‑256 keys, advising users to adopt post‑quantum measures."
+      },
+      "body": {
+        "tr": [
+          "Cloudflare, yeni ortaya çıkan şifreleme zayıflıklarının son kuantum şifrelemeye acil geçişi tetiklediğini açıkladı. Tarayıcılar Mart 2027’te P‑256 CA anahtarlarını reddetmeye başlayacak. Şirket, alan adlarını bugün koruyor ve kullanıcıların güvenliği artırmak için atabilecekleri adımları belirtiyor.",
+          "Son kuantum şifreleme, P‑256 anahtar reddi, alan adı koruma önlemleri",
+          "Değişiklik, P‑256 anahtarları kullanan tüm alan adlarını etkileyecek, Mart 2027 son tarihinden önce güncellemeler gerekecek."
+        ],
+        "en": [
+          "Cloudflare announced that newly discovered cryptographic weaknesses are prompting an urgent migration to post‑quantum cryptography. Browsers will begin rejecting P‑256 CA keys in March 2027. The company is protecting domains today and outlining steps users can take for enhanced security.",
+          "Post‑quantum cryptography, P‑256 key rejection, domain protection measures",
+          "The change will affect all domains using P‑256 keys, requiring updates before the March 2027 deadline."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-965607b760f5598d-0.webp",
+          "mediaType": "brand",
+          "credit": "Cloudflare",
+          "sourceUrl": "https://www.cloudflare.com/press/press-kit/",
+          "license": "Cloudflare press kit · editorial identification",
+          "licenseUrl": "https://www.cloudflare.com/trademark/",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Cloudflare logosu",
+            "en": "Cloudflare logo"
+          },
+          "approvedLocal": true,
+          "resized": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-14T00:18:48.695Z"
+    },
+    {
+      "id": "1f5ab55015dc35ce",
+      "slug": "source-1f5ab55015dc35ce",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "gaming",
+      "sourceName": "PlayStation Blog",
+      "sourceUrl": "https://blog.playstation.com/2026/12/10/the-game-awards-2026-highlights-27-games-coming-to-playstation",
+      "sourceHeadline": "The Game Awards 2026 highlights: 32 games coming to PlayStation",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-11T05:08:13.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "The Game Awards 2026’da 32 Yeni PlayStation Oyunu Duyuruldu",
+        "en": "32 New PlayStation Games Announced at The Game Awards 2026"
+      },
+      "summary": {
+        "tr": "The Game Awards 2026’da 32 yeni PlayStation oyunu duyuruldu, platformun genişleyen kütüphanesini öne çıkardı.",
+        "en": "The Game Awards 2026 revealed 32 upcoming PlayStation titles, highlighting the platform’s expanding library."
+      },
+      "body": {
+        "tr": [
+          "2026 Los Angeles etkinliğinde, en iyi oyunları ve yaratıcılarını kutlamak için kırmızı halı serildi. Etkinlik, yeni PlayStation çıkışlarına odaklanan duyurular, fragmanlar ve güncellemeler sundu.",
+          "Duyurular, farklı türleri ve geliştiricileri içeren bir karışım sunarak PlayStation’ın çeşitli oyun deneyimlerine bağlılığını gösterdi. Etkinlik, hem yaklaşan çıkışları hem de mevcut oyunlardaki güncellemeleri vurguladı.",
+          "Duyuru, PlayStation’ı geniş bir kitle çekmeye teşvik ederek lider konsol platformu olarak konumunu güçlendiriyor."
+        ],
+        "en": [
+          "During the 2026 ceremony in Los Angeles, the red carpet was rolled out to honor the year’s best games and their creators. The event featured a lineup of announcements, trailers, and updates, with a focus on new PlayStation releases.",
+          "The announcements included a mix of genres and developers, showcasing PlayStation’s commitment to diverse gaming experiences. The event highlighted both upcoming releases and updates to existing titles.",
+          "The announcement positions PlayStation to attract a broad audience, reinforcing its status as a leading console platform."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-1f5ab55015dc35ce-0.svg",
+          "mediaType": "editorial-illustration",
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/news/source-1f5ab55015dc35ce/",
+          "license": "First-party editorial illustration",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Soyut dalga deseni",
+            "en": "Abstract wave pattern"
+          },
+          "approvedLocal": true,
+          "headlineFree": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-14T00:18:48.695Z"
     }
   ],
   "editorialFreshness": {
-    "sourceCheckAt": "2026-12-13T18:18:18.542Z",
-    "publishedAt": "2026-12-13T18:18:40.789Z"
+    "sourceCheckAt": "2026-12-14T00:18:20.455Z",
+    "publishedAt": "2026-12-14T00:18:48.695Z"
   }
 }
