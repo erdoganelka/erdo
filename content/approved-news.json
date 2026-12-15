@@ -2674,10 +2674,179 @@
         }
       ],
       "portalPublishedAt": "2026-12-15T12:19:14.632Z"
+    },
+    {
+      "id": "4e15380ee7ce05b5",
+      "slug": "source-4e15380ee7ce05b5",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "ai",
+      "sourceName": "OpenAI",
+      "sourceUrl": "https://openai.com/index/the-judgement-bubble",
+      "sourceHeadline": "The judgement bubble",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-15T18:00:00.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Yargı Balonu: Süper Zeki Yapay Zekada İnsan İçgörüsü Hâlâ Var",
+        "en": "The Judgment Bubble: Human Insight Persists Amid Superintelligent AI"
+      },
+      "summary": {
+        "tr": "Bir araştırma, süper zeki yapay zeka tavsiyelerinin maliyeti, hâlâ insan yargısına yer bıraktığını ortaya koyuyor.",
+        "en": "A study reveals that the cost of consulting AI advice still leaves space for human judgment."
+      },
+      "body": {
+        "tr": [
+          "Araştırmacılar Hemanth Asirvatham ve Elliott Mokski, süper zeki yapay zeka tavsiyelerinin maliyetinin, AI hâlâ süper olsa bile insan yargısına bir tampon oluşturduğunu inceledi.",
+          "Analiz, AI danışmanlık hizmetlerinin ekonomik yönlerine ve karar alma süreçleri üzerindeki etkisine odaklanıyor.",
+          "Bulgular, insan yargısının AI destekli karar bağlamlarında kritik bir bileşen olarak kaldığını gösteriyor."
+        ],
+        "en": [
+          "Researchers Hemanth Asirvatham and Elliott Mokski examined how the expense of seeking AI advice creates a buffer for human judgment, even when the AI is superintelligent.",
+          "The analysis focuses on the economic aspects of AI advisory services and their impact on decision-making processes.",
+          "The findings suggest that human judgment remains a critical component in AI-assisted decision contexts."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-4e15380ee7ce05b5-0.webp",
+          "mediaType": "photo",
+          "credit": "Jernej Furman",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:OpenAI_logo_with_magnifying_glass_(52916339167).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "OpenAI",
+            "en": "OpenAI"
+          },
+          "approvedLocal": true,
+          "resized": true,
+          "representative": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-15T18:19:22.906Z"
+    },
+    {
+      "id": "d3973ea1541dd53b",
+      "slug": "source-d3973ea1541dd53b",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "gaming",
+      "sourceName": "PlayStation Blog",
+      "sourceUrl": "https://blog.playstation.com/2026/12/15/seasons-greetings-2026-from-playstation-blog-and-friends",
+      "sourceHeadline": "Seasons greetings 2026 from PlayStation Blog and friends",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-15T17:00:24.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "PlayStation Blog ve Arkadaşlarından 2026 Yazlık Selamlar",
+        "en": "Season’s Greetings 2026 from PlayStation Blog and Friends"
+      },
+      "summary": {
+        "tr": "PlayStation Blog, unutulmaz bir yıl için topluluğuna teşekkür ediyor ve herkese mutlu tatiller diliyor.",
+        "en": "PlayStation Blog thanks its community for a memorable year and wishes everyone happy holidays."
+      },
+      "body": {
+        "tr": [
+          "PlayStation Blog, geçen yıl için destekçilerine teşekkür ederek ve tatiller için sıcak dileklerde bulunarak bir tatil mesajı duyurdu.",
+          "Duyuru, PlayStation Blog platformu üzerinden kısa bir editöryel not ve görsel selamla yapıldı.",
+          "Mesaj, topluluk bağlarını güçlendirmeyi ve yılın oyun başarılarını kutlamayı amaçlıyor."
+        ],
+        "en": [
+          "PlayStation Blog announced a holiday message, expressing gratitude to its supporters for the past year and extending warm wishes for the holidays.",
+          "The announcement was made via the PlayStation Blog platform, featuring a brief editorial note and a visual greeting.",
+          "The message serves to strengthen community bonds and celebrate the year’s gaming achievements."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-d3973ea1541dd53b-0.svg",
+          "mediaType": "editorial-illustration",
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/news/source-d3973ea1541dd53b/",
+          "license": "First-party editorial illustration",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Soyut dalga deseni",
+            "en": "Abstract wave pattern"
+          },
+          "approvedLocal": true,
+          "headlineFree": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-15T18:19:22.906Z"
+    },
+    {
+      "id": "e86aae62215a24bc",
+      "slug": "source-e86aae62215a24bc",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "ai",
+      "sourceName": "OpenAI",
+      "sourceUrl": "https://openai.com/index/dynamic-weird-machine-programming",
+      "sourceHeadline": "Dynamic Weird Machine Programming",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-15T18:00:00.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "OpenAI, GPT‑6 Cyber ile NGINX HTTP/2 Açığını Test Etti",
+        "en": "OpenAI Tests NGINX HTTP/2 Vulnerability with GPT‑6 Cyber"
+      },
+      "summary": {
+        "tr": "OpenAI, GPT‑6 Cyber’ı kullanarak NGINX HTTP/2 açığını değerlendirdi ve bazı kusurların önceki varsayımlardan daha kolay sömürülmesi mümkün olduğunu buldu.",
+        "en": "OpenAI used GPT‑6 Cyber to evaluate an NGINX HTTP/2 vulnerability, finding that some flaws may be more easily exploitable than previously believed."
+      },
+      "body": {
+        "tr": [
+          "OpenAI, GPT‑6 Cyber ve dinamik garip makine programlamasını kullanarak bir NGINX HTTP/2 açığını değerlendirdi. Analiz, bazı kusurların önceki varsayımlardan daha güvenilir şekilde sömürülme potansiyeline sahip olabileceğini gösteriyor.",
+          "GPT‑6 Cyber, bir dil modeli varyantı, dinamik garip makine programlama teknikleriyle birlikte NGINX HTTP/2 davranışını incelemek için kullanıldı. Yaklaşım, protokol uygulamasındaki sömürülür nitelikteki zayıflıkları belirlemeye odaklanıyor.",
+          "Bulgular, NGINX HTTP/2’nin önceki değerlendirilenlerden daha savunmasız olabileceğini gösteriyor; bu da güvenli iletişim için bu protokole dayanan kurulumları etkileyebilir."
+        ],
+        "en": [
+          "OpenAI employed GPT‑6 Cyber and dynamic weird machine programming to assess an NGINX HTTP/2 vulnerability. The analysis suggests that certain flaws could be more reliably exploitable than previously thought.",
+          "GPT‑6 Cyber, a language model variant, was used in conjunction with dynamic weird machine programming techniques to probe NGINX HTTP/2 behavior. The approach focuses on identifying exploitable weaknesses in the protocol implementation.",
+          "The findings imply that NGINX HTTP/2 may be more vulnerable than previously assessed, potentially affecting deployments that rely on this protocol for secure communication."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-e86aae62215a24bc-0.webp",
+          "mediaType": "photo",
+          "credit": "Jernej Furman",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:OpenAI_logo_with_magnifying_glass_(52916339167).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "OpenAI",
+            "en": "OpenAI"
+          },
+          "approvedLocal": true,
+          "resized": true,
+          "representative": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-15T18:19:22.906Z"
     }
   ],
   "editorialFreshness": {
-    "sourceCheckAt": "2026-12-15T12:18:43.463Z",
-    "publishedAt": "2026-12-15T12:19:14.632Z"
+    "sourceCheckAt": "2026-12-15T18:18:53.061Z",
+    "publishedAt": "2026-12-15T18:19:22.906Z"
   }
 }
