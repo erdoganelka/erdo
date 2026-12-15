@@ -2166,10 +2166,181 @@
         }
       ],
       "portalPublishedAt": "2026-12-14T18:18:50.257Z"
+    },
+    {
+      "id": "d8b684ee4280b213",
+      "slug": "source-d8b684ee4280b213",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "science",
+      "sourceName": "NASA",
+      "sourceUrl": "https://www.nasa.gov/news-release/nasa-invites-media-to-boeings-starliner-launch",
+      "sourceHeadline": "NASA Invites Media to Boeing’s Starliner Launch",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-14T21:57:22.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "NASA, Boeing Starliner Fırlatması İçin Medya Akreditasyonu Açtı",
+        "en": "NASA Opens Media Accreditation for Boeing Starliner Launch"
+      },
+      "summary": {
+        "tr": "NASA ve Boeing, 2027 Ocak ayında planlanan insanlı olmayan Starliner-1 görevi için medya akreditasyonunun artık açıldığını duyurdu.",
+        "en": "NASA and Boeing have announced that media accreditation is now available for the upcoming uncrewed Starliner-1 mission, scheduled for launch in January 2027."
+      },
+      "body": {
+        "tr": [
+          "NASA, Uluslararası Uzay İstasyonu'na yönelik Boeing Starliner-1 görevi fırlatması için medya akreditasyonunu açtı. İnsanlı olmayan CST‑100 Starliner uzay aracı, Ocak 2027'de en erken fırlatılacak mühendislik görevi kapsamında teknik performansını değerlendirecek ve gelecekteki yeniden tasarımları yönlendirecek.",
+          "Starliner-1 görevi, mürettebat taşıma için tasarlanmış insanlı olmayan CST‑100 Starliner uzay aracını kullanacak. Görevin ana hedefi, uzay aracının sistemlerini değerlendirmek ve sonraki insanlı uçuşlar için gerekli yeniden tasarımları yönlendirmektir.",
+          "Görevin bulguları, gelecekteki Starliner uzay aracı tasarımlarını ve NASA’nın insanlı uzay uçuş planlarını etkileyecek."
+        ],
+        "en": [
+          "NASA has opened media accreditation for the launch of its Boeing Starliner-1 mission to the International Space Station. The uncrewed CST‑100 Starliner spacecraft is slated to launch as early as January 2027 on an engineering mission that will assess its technical performance and guide future redesigns.",
+          "The Starliner-1 mission will use the CST‑100 Starliner spacecraft, an uncrewed vehicle designed for crew transport. The mission’s primary objective is to evaluate the spacecraft’s systems and inform necessary redesigns for subsequent crewed flights.",
+          "The mission’s findings will influence future Starliner spacecraft designs and NASA’s crewed spaceflight plans."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-d8b684ee4280b213-0.webp",
+          "mediaType": "photo",
+          "credit": "NASA/Isaac Watson",
+          "sourceUrl": "https://www.nasa.gov/news-release/nasa-invites-media-to-boeings-starliner-launch/",
+          "license": "NASA media usage guidelines",
+          "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Boeing’s Starliner spacecraft atop the United Launch Alliance Atlas V rocket is seen on the launch pad of Space Launch Complex-41 at Cape Canaveral Space Force Station in Florida on Thursday, May 30, 2024, ahead of NASA’s Boeing Crew Flight Test.",
+            "en": "Boeing’s Starliner spacecraft atop the United Launch Alliance Atlas V rocket is seen on the launch pad of Space Launch Complex-41 at Cape Canaveral Space Force Station in Florida on Thursday, May 30, 2024, ahead of NASA’s Boeing Crew Flight Test."
+          },
+          "approvedLocal": true,
+          "resized": true,
+          "representative": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-15T00:19:08.446Z"
+    },
+    {
+      "id": "974ad9b2839a5e5f",
+      "slug": "source-974ad9b2839a5e5f",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "ai",
+      "sourceName": "OpenAI",
+      "sourceUrl": "https://openai.com/index/norad-tracks-santa-2026",
+      "sourceHeadline": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-14T20:00:00.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "OpenAI ve NORAD, Noel Takipine Eğlenceli Aktiviteler Eklendi",
+        "en": "OpenAI and NORAD Add Holiday Fun to Santa Tracking"
+      },
+      "summary": {
+        "tr": "OpenAI ve NORAD, Noel Atölyesi'nde elf giydirme, oyuncak tasarlama ve klasik hikayeleri yeniden anlatma gibi etkileşimli Noel aktiviteleri sundu.",
+        "en": "OpenAI and NORAD introduced interactive holiday activities in the Holiday Workshop, letting users dress up elves, design toys, and retell classic stories."
+      },
+      "body": {
+        "tr": [
+          "OpenAI ve NORAD, Noel Atölyesi'nde kullanıcıların elf giydirilebileceği, kendi oyuncaklarını tasarlayabileceği ve klasik bir Noel hikayesine yeni bir bakış açısı katılabileceği üç Noel aktivitesi başlattı.",
+          "Aktiviteler, mevcut Noel Atölyesi platformuna entegre edilerek kullanıcılar için etkileşimli tasarım araçları ve hikaye anlatımı seçenekleri sunuyor.",
+          "Bu eklemeler, Noel sezonunda kullanıcı etkileşimini artırarak yaratıcı çıkışlar ve interaktif eğlence sunuyor."
+        ],
+        "en": [
+          "OpenAI and NORAD launched three holiday activities in the Holiday Workshop: users can dress up an elf, design their own toy, or give a new twist to a classic holiday story.",
+          "The activities are integrated into the existing Holiday Workshop platform, offering interactive design tools and storytelling options for users.",
+          "These additions enhance user engagement during the holiday season, providing creative outlets and interactive entertainment."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-974ad9b2839a5e5f-0.webp",
+          "mediaType": "photo",
+          "credit": "Jernej Furman",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:OpenAI_logo_with_magnifying_glass_(52916339167).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "OpenAI",
+            "en": "OpenAI"
+          },
+          "approvedLocal": true,
+          "resized": true,
+          "representative": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-15T00:19:08.446Z"
+    },
+    {
+      "id": "673378722d8de013",
+      "slug": "source-673378722d8de013",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "security",
+      "sourceName": "Microsoft Security Blog",
+      "sourceUrl": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds",
+      "sourceHeadline": "Agentic offensive framework used in software supply chain attack affecting hundreds",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-14T18:45:07.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Agentik Saldırı Çerçevesi, Yüzlerce Kişiyi Etkileyen Yazılım Tedarik Zinciri Saldırısında Kullanıldı",
+        "en": "Agentic Offensive Framework Used in Software Supply Chain Attack Affecting Hundreds"
+      },
+      "summary": {
+        "tr": "Stealer adlı kimlik bilgisi çalan araç, güvenilir bir tanılama yazılımı güncelleyici aracılığıyla dağıtıldı ve AI‑agent operasyonu izleri taşıyor; yüzlerce kullanıcı etkilenmiştir.",
+        "en": "A credential‑stealing tool named Stealer, delivered via a trusted diagnostic software updater, shows signs of an AI‑agent operation and has impacted hundreds of users."
+      },
+      "body": {
+        "tr": [
+          "Microsoft Security Blog, güvenilir bir tanılama yazılımı güncelleyici aracılığıyla dağıtılan Stealer kimlik çalıcı aracının AI‑agent operasyonu izleri taşıdığını bildirdi. Saldırı yüzlerce kullanıcıyı etkiledi ve saldırı zincirinde agentik adlandırma kalıplarını gösterdi. Microsoft Defender, olayı tespit, sınırlama ve kurtarma konusunda rehberlik sundu.",
+          "Stealer, bir tanılama yazılımı güncelleyicide gömülü bir kimlik çalıcıdır. Araç, AI‑agent operasyonunun özelliklerini taşır ve tedarik zinciri saldırısında agentik adlandırma konvansiyonlarını takip eder.",
+          "Yüzlerce kullanıcı kimlik bilgisi hırsızlığıyla karşı karşıya kaldı; giriş kimlik bilgileri ve hassas verilerin maruz kalma riski oluştu."
+        ],
+        "en": [
+          "Microsoft Security Blog reported that the Stealer credential stealer, distributed through a trusted diagnostic software updater, displays evidence of an AI‑agent operation. The attack affected hundreds of users and highlighted agentic naming patterns across the attack chain. Microsoft Defender guidance was provided to detect, contain, and recover from the incident.",
+          "Stealer is a credential stealer that was embedded in a diagnostic software updater. The tool exhibits characteristics of an AI‑agent operation and follows agentic naming conventions throughout the supply chain attack.",
+          "Hundreds of users were affected by the credential theft, with potential exposure of login credentials and sensitive data."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-673378722d8de013-0.webp",
+          "mediaType": "photo",
+          "credit": "Runner1928",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Microsoft_campus_from_building_36.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Microsoft Redmond kampüsü",
+            "en": "Microsoft · Redmond"
+          },
+          "approvedLocal": true,
+          "resized": true,
+          "representative": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-15T00:19:08.446Z"
     }
   ],
   "editorialFreshness": {
-    "sourceCheckAt": "2026-12-14T18:18:22.885Z",
-    "publishedAt": "2026-12-14T18:18:50.257Z"
+    "sourceCheckAt": "2026-12-15T00:18:30.926Z",
+    "publishedAt": "2026-12-15T00:19:08.446Z"
   }
 }
