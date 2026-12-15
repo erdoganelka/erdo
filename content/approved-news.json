@@ -2337,10 +2337,179 @@
         }
       ],
       "portalPublishedAt": "2026-12-15T00:19:08.446Z"
+    },
+    {
+      "id": "db0dc8bb8f489155",
+      "slug": "source-db0dc8bb8f489155",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "ai",
+      "sourceName": "OpenAI",
+      "sourceUrl": "https://openai.com/index/meet-skydive",
+      "sourceHeadline": "Meet Skydive",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-14T18:00:00.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Skydive Tanışın: ChatGPT ile Gerçek Zamanlı Mac Kontrolü",
+        "en": "Meet Skydive: Real‑Time Mac Control with ChatGPT"
+      },
+      "summary": {
+        "tr": "Skydive, ChatGPT’nin Mac’inizi gerçek zamanlı olarak görmesini ve çalıştırmasını sağlar; yazılı veya sesli komutlarla kontrol edebilirsiniz.",
+        "en": "Skydive lets ChatGPT see and operate your Mac in real time, responding to typed or voice instructions."
+      },
+      "body": {
+        "tr": [
+          "Duyuru: Skydive, Mac kullanıcıları için ChatGPT beta sürümünde tanıtıldı; henüz genel bir sürüm tarihi açıklanmadı.",
+          "Sürüm: Skydive hâlâ beta aşamasında, beta programına katılan kullanıcılara sunuluyor. Bölgesel sınırlama belirtilmemiş.",
+          "Özellik şu anda beta testçilerine sınırlı, daha geniş bir dağıtım henüz duyurulmadı."
+        ],
+        "en": [
+          "Announcement: Skydive was introduced in the ChatGPT beta for Mac users, with no public release date yet announced.",
+          "Release: Skydive remains in beta, available only to users who opt into the beta program. No regional restrictions are specified.",
+          "The feature is currently limited to beta testers, with no broader rollout announced."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-db0dc8bb8f489155-0.webp",
+          "mediaType": "photo",
+          "credit": "Jernej Furman",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Smartphone_with_ChatGPT_app_(52917381673).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Telefonda ChatGPT uygulaması (temsili)",
+            "en": "ChatGPT app on a phone (representative)"
+          },
+          "approvedLocal": true,
+          "resized": true,
+          "representative": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-15T06:18:45.912Z"
+    },
+    {
+      "id": "146855f49da7543d",
+      "slug": "source-146855f49da7543d",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "cloud",
+      "sourceName": "Azure Blog",
+      "sourceUrl": "https://azure.microsoft.com/en-us/blog/the-path-from-ai-spend-to-ai-value-runs-through-your-infrastructure",
+      "sourceHeadline": "The path from AI spend to AI value runs through your infrastructure",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-14T17:00:00.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Microsoft, Ignite'da Yapay Zeka Altyapısı Yetkinliklerini Tanıttı",
+        "en": "Microsoft Unveils AI Infrastructure Capabilities at Ignite"
+      },
+      "summary": {
+        "tr": "Microsoft, Ignite’da organizasyonların Yapay Zeka harcamalarını değere dönüştürmelerine yardımcı olacak yeni Yapay Zeka altyapısı özelliklerini tanıttı.",
+        "en": "Microsoft showcased new AI infrastructure features at Ignite to help organizations convert AI spending into value."
+      },
+      "body": {
+        "tr": [
+          "Ignite etkinliği sırasında Microsoft, tüm yığını kapsayan ve Yapay Zeka yatırım yönetimini kolaylaştırarak değer elde etmeyi hızlandırmayı amaçlayan bir dizi yetenek sundu.",
+          "Duyurulan özellikler, altyapı, platform hizmetleri ve Yapay Zeka araçlarını kapsayarak AI iş yüklerinin dağıtımı, izlenmesi ve ölçeklenmesi için entegre destek sunuyor.",
+          "Bu yetenekler, karmaşıklığı ve maliyeti azaltarak organizasyonların Yapay Zeka girişimlerinden elde ettikleri yatırım getirisini maksimize etmeyi hedefliyor."
+        ],
+        "en": [
+          "During the Ignite event, Microsoft presented a suite of capabilities spanning the entire stack, designed to streamline AI investment management and accelerate value realization.",
+          "The announced features cover infrastructure, platform services, and AI tools, providing integrated support for deploying, monitoring, and scaling AI workloads.",
+          "These capabilities aim to reduce complexity and cost, enabling organizations to maximize ROI from AI initiatives."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-146855f49da7543d-0.webp",
+          "mediaType": "photo",
+          "credit": "Runner1928",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Microsoft_campus_from_building_36.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Microsoft Redmond kampüsü",
+            "en": "Microsoft · Redmond"
+          },
+          "approvedLocal": true,
+          "resized": true,
+          "representative": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-15T06:18:45.912Z"
+    },
+    {
+      "id": "46eb907b47c94858",
+      "slug": "source-46eb907b47c94858",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "gaming",
+      "sourceName": "PlayStation Blog",
+      "sourceUrl": "https://blog.playstation.com/2026/12/14/7-independent-games-from-2026-that-delighted-the-playstation-indies-team",
+      "sourceHeadline": "7 independent games from 2026 that delighted the PlayStation Indies team",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-14T14:01:03.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "2026’dan 7 Bağımsız Oyun: PlayStation Indies Takımını Mutlu Eden Başarılar",
+        "en": "7 Independent Games from 2026 That Delighted the PlayStation Indies Team"
+      },
+      "summary": {
+        "tr": "PlayStation Indies ekibi, 2026’da yayımlanan yedi öne çıkan bağımsız oyunu, unutulmaz hikayeleri, benzersiz dünyaları, yeni oyun deneyimleri ve beklenmedik sürprizleriyle övgüyle karşıladı.",
+        "en": "The PlayStation Indies team praised seven standout indie titles released in 2026 for their unforgettable stories, unique worlds, fresh gameplay, and unexpected surprises."
+      },
+      "body": {
+        "tr": [
+          "PlayStation Indies ekibi, 2026’da yayımlanan yedi bağımsız oyunu, olağanüstü yaratıcılıklarıyla öne çıkarak oyunculara unutulmaz anlatılar, benzersiz ortamlar, yenilikçi oyun mekanikleri ve sürprizli dönüşler sundu.",
+          "Bu oyunlar, farklı türleri ve platformları kapsayarak, indie sahnesinde öne çıkan benzersiz sanatsal stiller ve tasarım tercihleriyle dikkat çekiyor.",
+          "PlayStation Indies’ın takdirleri, bağımsız geliştiricilerin çeşitli oyun deneyimlerini şekillendirmedeki artan etkisini ve gelecekteki yenilikleri ilham vermesini vurguluyor."
+        ],
+        "en": [
+          "The PlayStation Indies team highlighted seven independent games from 2026 that showcased remarkable creativity, offering players unforgettable narratives, distinctive environments, innovative gameplay mechanics, and surprising twists.",
+          "These titles span a range of genres and platforms, each employing unique artistic styles and design choices that set them apart within the indie scene.",
+          "The recognition from PlayStation Indies underscores the growing influence of indie developers in shaping diverse gaming experiences and inspiring future innovation."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-46eb907b47c94858-0.svg",
+          "mediaType": "editorial-illustration",
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/news/source-46eb907b47c94858/",
+          "license": "First-party editorial illustration",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Soyut dalga deseni",
+            "en": "Abstract wave pattern"
+          },
+          "approvedLocal": true,
+          "headlineFree": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-15T06:18:45.912Z"
     }
   ],
   "editorialFreshness": {
-    "sourceCheckAt": "2026-12-15T00:18:30.926Z",
-    "publishedAt": "2026-12-15T00:19:08.446Z"
+    "sourceCheckAt": "2026-12-15T06:18:19.751Z",
+    "publishedAt": "2026-12-15T06:18:45.912Z"
   }
 }
