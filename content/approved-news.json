@@ -2506,10 +2506,178 @@
         }
       ],
       "portalPublishedAt": "2026-12-15T06:18:45.912Z"
+    },
+    {
+      "id": "de979aab0f719090",
+      "slug": "source-de979aab0f719090",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "gaming",
+      "sourceName": "PlayStation Blog",
+      "sourceUrl": "https://blog.playstation.com/2026/12/15/astro-bot-joins-the-game-catalog-today-as-we-look-back-at-playstation-plus-in-2026",
+      "sourceHeadline": "Astro Bot joins the Game Catalog today as we look back at PlayStation Plus in 2026",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-15T12:00:35.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Astro Bot Bugün PlayStation Plus Oyun Kataloğuna Eklendi",
+        "en": "Astro Bot Joins PlayStation Plus Game Catalog Today"
+      },
+      "summary": {
+        "tr": "Astro Bot, 2026 tatil sezonu yaklaşırken Extra ve Premium üyeleri için PlayStation Plus Oyun Kataloğuna eklendi.",
+        "en": "Astro Bot is now available in the PlayStation Plus Game Catalog for Extra and Premium members as the 2026 holiday season approaches."
+      },
+      "body": {
+        "tr": [
+          "Astro Bot, 2026 tatil sezonu sırasında Extra ve Premium üyeleri için PlayStation Plus Oyun Kataloğuna bugün eklendi.",
+          "Oyun, Extra ve Premium katmanlarının aboneleri için PlayStation Plus Oyun Kataloğuna eklendi.",
+          "Eklemeyle Extra ve Premium aboneleri için katalog genişleyerek yıl sonuna doğru daha fazla oyun seçeneği sunuluyor."
+        ],
+        "en": [
+          "Astro Bot has been added to the PlayStation Plus Game Catalog today, offering Extra and Premium members access to the space‑adventure title during the holiday season of 2026.",
+          "The game is now part of the PlayStation Plus Game Catalog, available to subscribers of the Extra and Premium tiers.",
+          "The addition expands the catalog for Extra and Premium subscribers, providing more gameplay options as the year ends."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-de979aab0f719090-0.svg",
+          "mediaType": "editorial-illustration",
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/news/source-de979aab0f719090/",
+          "license": "First-party editorial illustration",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Soyut dalga deseni",
+            "en": "Abstract wave pattern"
+          },
+          "approvedLocal": true,
+          "headlineFree": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-15T12:19:14.632Z"
+    },
+    {
+      "id": "07658956d3a44794",
+      "slug": "source-07658956d3a44794",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "ai",
+      "sourceName": "OpenAI",
+      "sourceUrl": "https://openai.com/index/is-insurance-the-answer",
+      "sourceHeadline": "Is insurance the answer?",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-14T18:00:00.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Sigorta Cevap mı?",
+        "en": "Is Insurance the Answer?"
+      },
+      "summary": {
+        "tr": "Sigortacılar, araştırma laboratuvarlarındaki öncü AI ajanlarının kontrol kaybı riskini fiyatlamak için bağımsız değerlendirmeler kullanabilir.",
+        "en": "Insurers may use independent assessments to price the risk of losing control over frontier AI agents in research labs."
+      },
+      "body": {
+        "tr": [
+          "Dean Ball, araştırma laboratuvarlarındaki öncü AI ajanlarının kontrol kaybı riskini değerlendirmek için sigortacıların bağımsız değerlendirmeler kullanabileceğini tartışıyor.",
+          "Araştırma laboratuvarlarındaki AI ajanı kontrolü için bağımsız risk değerlendirmesi",
+          "AI ile ilgili riskler için sigorta fiyatlandırma modellerini etkileme potansiyeli"
+        ],
+        "en": [
+          "Dean Ball discusses how insurers could employ independent assessments to evaluate the risk of losing control over frontier AI agents inside research labs.",
+          "Independent risk assessment for AI agent control in research labs",
+          "Potential to influence insurance pricing models for AI-related risks"
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-07658956d3a44794-0.webp",
+          "mediaType": "photo",
+          "credit": "Jernej Furman",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:OpenAI_logo_with_magnifying_glass_(52916339167).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "OpenAI",
+            "en": "OpenAI"
+          },
+          "approvedLocal": true,
+          "resized": true,
+          "representative": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-15T12:19:14.632Z"
+    },
+    {
+      "id": "afa3a6258494d33b",
+      "slug": "source-afa3a6258494d33b",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "cloud",
+      "sourceName": "Cloudflare Blog",
+      "sourceUrl": "https://blog.cloudflare.com/programmable-flow-protection-ga",
+      "sourceHeadline": "Programmable Flow Protection is now generally available",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-14T14:00:00.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Programmable Flow Protection Şimdi Genel Olarak Kullanılabilir",
+        "en": "Programmable Flow Protection Now Generally Available"
+      },
+      "summary": {
+        "tr": "Cloudflare’ın Programmable Flow Protection, Magic Transit için genel erişime açıldı ve kullanıcıların doğrulanmış C programlarıyla özel UDP trafiğini filtrelemesine olanak tanıyor.",
+        "en": "Cloudflare’s Programmable Flow Protection has been released as a general‑availability feature for Magic Transit, enabling users to filter custom UDP traffic with verified C programs."
+      },
+      "body": {
+        "tr": [
+          "Cloudflare, Programmable Flow Protection’ın Magic Transit hizmeti için artık genel erişime açıldığını duyurdu. Özellik, müşterilerin C dilinde özel UDP filtreleme kuralları yazmasına, pfp‑verifier ile doğrulamasına, yerel olarak test etmesine, PCAP’leri yeniden oynatmasına ve kuralları güvenli bir şekilde oyun, medya, QUIC ve VPN gibi kullanım senaryoları için dağıtmalarına olanak tanıyor.",
+          "Programmable Flow Protection, Cloudflare’ın Magic Transit’inin bir özelliği olup, kullanıcıların C dilinde yazılmış özel UDP filtreleme kurallarını yazmasına, doğrulamasına ve dağıtmasına olanak tanır. Süreç, yerel mantık testini, PCAP yeniden oynatmayı ve pfp‑verifier ile güvenli kuralların dağıtımını içerir.",
+          "Programmable Flow Protection’ın genel erişime açılması, Magic Transit müşterileri için Cloudflare’ın güvenlik yeteneklerini genişletir ve çeşitli uygulamalar için özel UDP trafik filtrelemesini yönetmenin esnek ve güvenli bir yolunu sunar."
+        ],
+        "en": [
+          "Cloudflare announced that Programmable Flow Protection is now generally available for its Magic Transit service. The feature allows customers to write custom UDP filtering rules in C, verify them with pfp‑verifier, test the logic locally, replay PCAPs, and deploy the rules safely for use cases such as gaming, media, QUIC, and VPN traffic.",
+          "Programmable Flow Protection is a feature of Cloudflare’s Magic Transit that lets users write, verify, and deploy custom UDP filtering rules written in C. The process includes local logic testing, PCAP replay, and safe rule rollout using pfp‑verifier.",
+          "The general availability of Programmable Flow Protection expands Cloudflare’s security capabilities for Magic Transit customers, providing a flexible and secure way to manage custom UDP traffic filtering across various applications."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-afa3a6258494d33b-0.webp",
+          "mediaType": "brand",
+          "credit": "Cloudflare",
+          "sourceUrl": "https://www.cloudflare.com/press/press-kit/",
+          "license": "Cloudflare press kit · editorial identification",
+          "licenseUrl": "https://www.cloudflare.com/trademark/",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Cloudflare logosu",
+            "en": "Cloudflare logo"
+          },
+          "approvedLocal": true,
+          "resized": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-15T12:19:14.632Z"
     }
   ],
   "editorialFreshness": {
-    "sourceCheckAt": "2026-12-15T06:18:19.751Z",
-    "publishedAt": "2026-12-15T06:18:45.912Z"
+    "sourceCheckAt": "2026-12-15T12:18:43.463Z",
+    "publishedAt": "2026-12-15T12:19:14.632Z"
   }
 }
