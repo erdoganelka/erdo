@@ -2900,10 +2900,122 @@
         }
       ],
       "portalPublishedAt": "2026-12-16T00:19:13.787Z"
+    },
+    {
+      "id": "8eab68caa2e1ab4e",
+      "slug": "source-8eab68caa2e1ab4e",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "science",
+      "sourceName": "NASA",
+      "sourceUrl": "https://www.nasa.gov/news-release/nasa-sets-coverage-for-crew-13-dragon-space-station-relocation",
+      "sourceHeadline": "NASA Sets Coverage for Crew-13 Dragon Space Station Relocation",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-15T18:21:41.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "NASA, Crew-13 Dragon Uzay İstasyonu Taşınması İçin Kapsam Belirledi",
+        "en": "NASA Sets Coverage for Crew-13 Dragon Space Station Relocation"
+      },
+      "summary": {
+        "tr": "NASA, 21 Aralık 2026’da dört Crew-13 Dragon uzay aracını yeni bir bağlanma noktasına taşıyarak Harmony modülünün ön bağlantı noktasını gelecekteki operasyonlar için serbest bıraktığını duyurdu.",
+        "en": "NASA announced the relocation of four Crew-13 Dragon spacecraft to a new docking port on December 21, 2026, to free the Harmony module’s forward port for future operations."
+      },
+      "body": {
+        "tr": [
+          "NASA, 15 Aralık 2026’da, Uluslararası Uzay İstasyonu’nda bulunan dört Crew-13 Dragon uzay aracının 21 Aralık 2026 Pazartesi günü farklı bir bağlanma noktasına taşınacağını ve Harmony modülünün ön bağlantı noktasının yaklaşan uzay aracı operasyonları için serbest bırakılacağını duyurdu.",
+          "Taşıma, Dragon uzay aracının mevcut bağlanma noktasından Uluslararası Uzay İstasyonu’ndaki alternatif bir bağlantı noktasına taşınmasını içerir; bu, bağlanma alanını yönetmek ve gelecek uzay aracı gelişlerini kolaylaştırmak için standart bir prosedürdür.",
+          "Bu manevra, Harmony modülünün ön bağlantı noktasını serbest bırakarak NASA’nın ek uzay aracı operasyonlarını engel olmadan planlamasına olanak tanıyacak."
+        ],
+        "en": [
+          "NASA announced on December 15, 2026, that four Crew-13 Dragon spacecraft aboard the International Space Station will relocate to a different docking port on Monday, December 21, 2026, clearing the Harmony module’s forward port for upcoming spacecraft operations.",
+          "The relocation involves moving the Dragon spacecraft from their current docking port to an alternate port on the International Space Station, a standard procedure to manage docking space and facilitate future spacecraft arrivals.",
+          "This maneuver will free the Harmony module’s forward port, allowing NASA to schedule additional spacecraft operations without interference."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-8eab68caa2e1ab4e-0.svg",
+          "mediaType": "editorial-illustration",
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/news/source-8eab68caa2e1ab4e/",
+          "license": "First-party editorial illustration",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Soyut dalga deseni",
+            "en": "Abstract wave pattern"
+          },
+          "approvedLocal": true,
+          "headlineFree": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-16T06:19:00.880Z"
+    },
+    {
+      "id": "4e8d7ac29fe69b03",
+      "slug": "source-4e8d7ac29fe69b03",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "ai",
+      "sourceName": "OpenAI",
+      "sourceUrl": "https://openai.com/business/customer-stories/meesho-code-review-codex",
+      "sourceHeadline": "How Meesho lets AI clear low-risk pull requests",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-15T08:00:00.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Meesho, Yüksek Riskli Pull Request’leri İşaretlemek İçin AI Kullanıyor",
+        "en": "Meesho Deploys AI to Flag High‑Risk Pull Requests"
+      },
+      "summary": {
+        "tr": "Meesho’nun GPT‑6.1 Sol ve Codex SDK ile geliştirilen yeni AI destekli inceleme sistemi, kanıtlanmış hataları otomatik olarak tespit eder ve yüksek riskli değişiklikleri insan incelemesi için işaretler.",
+        "en": "Meesho’s new AI‑powered review system, built with GPT‑6.1 Sol and the Codex SDK, automatically detects proven bugs and flags higher‑risk changes for human review."
+      },
+      "body": {
+        "tr": [
+          "Meesho, bilinen hataları tarayan ve yüksek risk taşıyan değişiklikleri insan incelemesi için işaretleyen AI destekli kod inceleme aracının sürümünü duyurdu. Sistem, GPT‑6.1 Sol ve Codex SDK kullanır ve seçili bölgelerde beta olarak sunulmaktadır.",
+          "Araç, GPT‑6.1 Sol dil modeli varyantı üzerine kurulmuş ve kod analizi için Codex SDK’yi entegre etmektedir. Kanıtlanmış hataları otomatik olarak işaretler ve yüksek riskli pull request’leri insan inceleyicilere yönlendirir.",
+          "Düşük riskli hataların otomatik tespitiyle, Meesho geliştiricilerin iş yükünü azaltır ve inceleme sürecini hızlandırır, aynı zamanda potansiyel sorunlu değişikliklerin insan gözetimi almasını sağlar."
+        ],
+        "en": [
+          "Meesho announced the release of an AI‑enhanced code review tool that scans pull requests for known bugs and highlights changes that may pose higher risks, directing them to human reviewers. The system uses GPT‑6.1 Sol and the Codex SDK and is available in beta across selected regions.",
+          "The tool is built on GPT‑6.1 Sol, a language model variant, and integrates the Codex SDK for code analysis. It automatically flags proven bugs and routes higher‑risk pull requests to human reviewers.",
+          "By automating the detection of low‑risk bugs, Meesho reduces the workload on developers and accelerates the review process, while still ensuring that potentially problematic changes receive human oversight."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-4e8d7ac29fe69b03-0.webp",
+          "mediaType": "photo",
+          "credit": "Jernej Furman",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:OpenAI_logo_with_magnifying_glass_(52916339167).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "OpenAI",
+            "en": "OpenAI"
+          },
+          "approvedLocal": true,
+          "resized": true,
+          "representative": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-16T06:19:00.880Z"
     }
   ],
   "editorialFreshness": {
-    "sourceCheckAt": "2026-12-16T00:18:27.371Z",
-    "publishedAt": "2026-12-16T00:19:13.787Z"
+    "sourceCheckAt": "2026-12-16T06:18:28.441Z",
+    "publishedAt": "2026-12-16T06:19:00.880Z"
   }
 }
