@@ -2843,10 +2843,67 @@
         }
       ],
       "portalPublishedAt": "2026-12-15T18:19:22.906Z"
+    },
+    {
+      "id": "8232e4fb9c89ba9e",
+      "slug": "source-8232e4fb9c89ba9e",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "security",
+      "sourceName": "Microsoft Security Blog",
+      "sourceUrl": "https://www.microsoft.com/en-us/security/blog/2026/12/15/microsoft-named-an-overall-leader-in-the-kuppingercole-analysts-leadership-compass-ai-spm-2026",
+      "sourceHeadline": "Microsoft named an Overall Leader in the KuppingerCole Analysts Leadership Compass AI-SPM 2026",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-15T19:15:00.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Microsoft, KuppingerCole AI‑SPM 2026 Liderlik Compass’ında Genel Lider Olarak Belirleniyor",
+        "en": "Microsoft Named Overall Leader in KuppingerCole AI‑SPM 2026 Leadership Compass"
+      },
+      "summary": {
+        "tr": "Microsoft, KuppingerCole 2026 Liderlik Compass’ında Yapay Zeka Güvenlik ve Gizlilik Yönetimi için Genel Lider olarak tanındı.",
+        "en": "Microsoft has been recognized as an Overall Leader for AI security and privacy management in the KuppingerCole 2026 Leadership Compass."
+      },
+      "body": {
+        "tr": [
+          "Microsoft, KuppingerCole Analistleri Liderlik Compass’ında AI‑SPM 2026 için Genel Lider olarak duyuruldu; bu, ajanslar, kimlikler, hassas veriler ve bulut ortamları üzerinden AI güvenlik risklerini yönetmedeki rolünü vurguluyor.",
+          "Bu tanıma, Microsoft’un ajans, kimlik, veri ve bulut risk kontrollerini kapsayan AI güvenlik ve gizlilik yönetimi yeteneklerine odaklanıyor.",
+          "Ödül, Microsoft’un AI güvenlik konusundaki liderliğini pekiştirerek, sağlam AI risk yönetimi çözümleri arayan kuruluşlar için güvenilir bir ortak konumunu güçlendiriyor."
+        ],
+        "en": [
+          "Microsoft was announced as an Overall Leader in the KuppingerCole Analysts Leadership Compass for AI‑SPM 2026, highlighting its role in helping organizations manage AI security risks across agents, identities, sensitive data, and cloud environments.",
+          "The recognition focuses on Microsoft’s capabilities in AI security and privacy management, encompassing agent, identity, data, and cloud risk controls.",
+          "The award underscores Microsoft’s leadership in AI security, reinforcing its position as a trusted partner for organizations seeking robust AI risk management solutions."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-8232e4fb9c89ba9e-0.webp",
+          "mediaType": "photo",
+          "credit": "Runner1928",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Microsoft_campus_from_building_36.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Microsoft Redmond kampüsü",
+            "en": "Microsoft · Redmond"
+          },
+          "approvedLocal": true,
+          "resized": true,
+          "representative": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-16T00:19:13.787Z"
     }
   ],
   "editorialFreshness": {
-    "sourceCheckAt": "2026-12-15T18:18:53.061Z",
-    "publishedAt": "2026-12-15T18:19:22.906Z"
+    "sourceCheckAt": "2026-12-16T00:18:27.371Z",
+    "publishedAt": "2026-12-16T00:19:13.787Z"
   }
 }
