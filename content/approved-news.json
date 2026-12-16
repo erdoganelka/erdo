@@ -3127,10 +3127,67 @@
         }
       ],
       "portalPublishedAt": "2026-12-16T12:19:17.042Z"
+    },
+    {
+      "id": "620dd4cd8a62a45f",
+      "slug": "source-620dd4cd8a62a45f",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "ai",
+      "sourceName": "OpenAI",
+      "sourceUrl": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
+      "sourceHeadline": "How Brex is testing Daybreak to speed up security reviews",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-16T00:00:00.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Brex, Güvenlik İncelemelerini Hızlandırmak İçin Daybreak’ı Test Ediyor",
+        "en": "Brex Tests Daybreak to Accelerate Security Reviews"
+      },
+      "summary": {
+        "tr": "Brex, erken incelemelerde uyarı önceliklendirmesini geliştirmek için uygulama güvenliğinde Daybreak’ı test ediyor.",
+        "en": "Brex is piloting Daybreak in application security to improve alert prioritization during early reviews."
+      },
+      "body": {
+        "tr": [
+          "Brex, erken güvenlik incelemelerinde uyarı önceliklendirmesini geliştirmek için Daybreak’ı test ediyor.",
+          "Daybreak, Brex’in güvenlik yığınına yeni eklenen bir araçtır ve uygulama güvenliği değerlendirmelerinin erken aşamalarında uyarı sıralamasını hızlandırma yeteneği için değerlendiriliyor.",
+          "Pilot, mühendislerin uyarıları sıralamak için harcadığı süreyi azaltmayı hedefleyerek, genel güvenlik inceleme sürecini hızlandırabilir."
+        ],
+        "en": [
+          "Brex announced it is testing Daybreak in its application security workflow. The company’s Head of Trust explained that engineers are learning how to prioritize alerts more effectively during initial security reviews.",
+          "Daybreak, a new tool in Brex’s security stack, is being evaluated for its ability to streamline alert triage during the early stages of application security assessments.",
+          "The pilot aims to reduce the time engineers spend on sorting alerts, potentially speeding up the overall security review process."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-620dd4cd8a62a45f-0.webp",
+          "mediaType": "photo",
+          "credit": "Jernej Furman",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:OpenAI_logo_with_magnifying_glass_(52916339167).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "OpenAI",
+            "en": "OpenAI"
+          },
+          "approvedLocal": true,
+          "resized": true,
+          "representative": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-16T18:19:03.569Z"
     }
   ],
   "editorialFreshness": {
-    "sourceCheckAt": "2026-12-16T12:18:45.207Z",
-    "publishedAt": "2026-12-16T12:19:17.042Z"
+    "sourceCheckAt": "2026-12-16T18:18:31.960Z",
+    "publishedAt": "2026-12-16T18:19:03.569Z"
   }
 }
