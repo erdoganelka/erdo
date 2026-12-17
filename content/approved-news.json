@@ -3240,10 +3240,122 @@
         }
       ],
       "portalPublishedAt": "2026-12-17T00:19:14.809Z"
+    },
+    {
+      "id": "87588e29dd0215bb",
+      "slug": "source-87588e29dd0215bb",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "ai",
+      "sourceName": "OpenAI",
+      "sourceUrl": "https://openai.com/index/global-post-election-report",
+      "sourceHeadline": "Global post-election report",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-17T17:00:00.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "OpenAI’nin ChatGPT’sı 2026’da Seçmen Bilgisine Destek Oluyor",
+        "en": "OpenAI’s ChatGPT Supports Voter Information in 2026"
+      },
+      "summary": {
+        "tr": "OpenAI’nin incelemesi, ChatGPT’nin 2026 seçimleri sırasında seçmenlerin güvenilir bilgi bulmasına yardımcı olduğunu gösterirken, AI kötüye kullanımının önlenmesi çabalarını da ele alıyor.",
+        "en": "OpenAI’s review shows ChatGPT helped voters find reliable information during the 2026 elections, while efforts to curb AI misuse were also examined."
+      },
+      "body": {
+        "tr": [
+          "OpenAI, 2026’da seçmenlerin güvenilir bilgi bulmasına yardımcı olan ChatGPT’nin rolünü ve AI kötüye kullanımını azaltmak ve seçim sistemlerini korumak için alınan önlemleri açıklayan küresel bir seçim sonrası rapor yayınladı.",
+          "Rapor, seçmen bilgilendirme dağıtımında ChatGPT’nin kullanımına odaklanıyor ve seçim dönemi boyunca güvenilir içerik sağlamadaki rolünü vurguluyor.",
+          "Çıkarımlar, AI araçlarının seçmenlerin güvenilir bilgilere erişimini artırmadaki önemini ve seçim bağlamında AI kötüye kullanımına karşı sürekli önlemlere ihtiyaç duyulduğunu vurguluyor."
+        ],
+        "en": [
+          "OpenAI released a global post‑election report detailing how ChatGPT assisted voters in locating reliable information in 2026 and outlining measures to mitigate AI misuse and safeguard election systems.",
+          "The report focuses on the application of ChatGPT in voter information dissemination, highlighting its role in providing trustworthy content during the election period.",
+          "The findings emphasize the importance of AI tools in enhancing voter access to reliable information and the need for continued safeguards against AI misuse in electoral contexts."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-87588e29dd0215bb-0.webp",
+          "mediaType": "photo",
+          "credit": "Jernej Furman",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Smartphone_with_ChatGPT_app_(52917381673).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Telefonda ChatGPT uygulaması (temsili)",
+            "en": "ChatGPT app on a phone (representative)"
+          },
+          "approvedLocal": true,
+          "resized": true,
+          "representative": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-17T18:19:32.796Z"
+    },
+    {
+      "id": "4f6110f5febdd28a",
+      "slug": "source-4f6110f5febdd28a",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "gaming",
+      "sourceName": "PlayStation Blog",
+      "sourceUrl": "https://blog.playstation.com/2026/12/17/escape-the-backrooms-invites-you-to-the-afterparty-update-live-today",
+      "sourceHeadline": "Escape the Backrooms invites you to the Afterparty Update, live today",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-17T12:00:55.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Escape the Backrooms Bugün Afterparty Güncellemesini Yayınladı",
+        "en": "Escape the Backrooms Releases Afterparty Update Today"
+      },
+      "summary": {
+        "tr": "Blackbird Interactive, Escape the Backrooms için Afterparty Güncellemesini yayınlayarak üç yeni seviyeyi ekledi.",
+        "en": "Blackbird Interactive launched the Afterparty Update, adding three new levels to Escape the Backrooms."
+      },
+      "body": {
+        "tr": [
+          "Bugün, Escape the Backrooms, Afterparty Güncellemesini yayınlayarak, ko‑oyuncu korku oyununa üç yeni ürkütücü seviyeyi ekledi. Güncelleme, Blackbird Interactive tarafından yayınlandı ve dünya çapındaki oyunculara sunuldu.",
+          "Güncelleme, oyunun seviyesini genişleterek üç yeni aşama ekleyerek serinin karakteristik atmosferik korkusunu sürdürür. Yeni bir motor veya platform değişikliği duyurulmadı.",
+          "Afterparty Güncellemesi, kooperatif deneyimi genişleterek mevcut oyunculara yeni içerik sunar ve genişleyen korku serisine yeni hayranlar çeker."
+        ],
+        "en": [
+          "Today, Escape the Backrooms launched the Afterparty Update, introducing three new terrifying levels to the co‑op horror game. The update was released by Blackbird Interactive and is available to players worldwide.",
+          "The update expands the game’s level design, adding three new stages that maintain the series’ signature atmospheric horror. No new engine or platform changes were announced.",
+          "The Afterparty Update broadens the cooperative experience, providing fresh content for existing players and attracting new fans to the expanding horror franchise."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-4f6110f5febdd28a-0.svg",
+          "mediaType": "editorial-illustration",
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/news/source-4f6110f5febdd28a/",
+          "license": "First-party editorial illustration",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Soyut dalga deseni",
+            "en": "Abstract wave pattern"
+          },
+          "approvedLocal": true,
+          "headlineFree": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-17T18:19:32.796Z"
     }
   ],
   "editorialFreshness": {
-    "sourceCheckAt": "2026-12-17T00:18:31.551Z",
-    "publishedAt": "2026-12-17T00:19:14.809Z"
+    "sourceCheckAt": "2026-12-17T18:18:55.610Z",
+    "publishedAt": "2026-12-17T18:19:32.796Z"
   }
 }
