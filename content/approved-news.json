@@ -3184,10 +3184,66 @@
         }
       ],
       "portalPublishedAt": "2026-12-16T18:19:03.569Z"
+    },
+    {
+      "id": "e0b820f12fcf6e8d",
+      "slug": "source-e0b820f12fcf6e8d",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "cloud",
+      "sourceName": "Cloudflare Blog",
+      "sourceUrl": "https://blog.cloudflare.com/oidc-workers-bindings",
+      "sourceHeadline": "You can't leak an OIDC token your Worker never sees: OIDC bindings for Workers",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-16T14:00:00.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Çalışanlar, Önemli Bulut Sağlayıcıları İçin Güvenli OIDC Bağlantıları Kazandı",
+        "en": "Workers Gain Secure OIDC Bindings for Major Cloud Providers"
+      },
+      "summary": {
+        "tr": "Çalışanlar artık OIDC jetonlarını veya statik anahtarları açığa çıkarmadan AWS, Google Cloud, Anthropic ve OpenAI ile kimlik doğrulaması yapabiliyor.",
+        "en": "Workers can now authenticate with AWS, Google Cloud, Anthropic, and OpenAI without exposing OIDC tokens or static keys."
+      },
+      "body": {
+        "tr": [
+          "Çalışanlar artık OIDC bağlamalarını destekliyor ve bu sayede OIDC JWT’leri ile kısa ömürlü erişim jetonları kod, günlükler ve bağımlılıklar içinde açığa çıkmadan AWS, Google Cloud, Anthropic ve OpenAI ile kimlik doğrulaması yapılabiliyor. Özellik, statik anahtar ihtiyacını ortadan kaldırıyor ve jeton sızıntısını engelliyor.",
+          "Uygulama, Çalışanlar çalışma zamanına entegre edilen OIDC bağlamalarını kullanır ve jetonların çalışanın kodu veya harici günlükler içinde açığa çıkmasını önler. Bu yaklaşım, sıfır statik anahtar kullanımını sürdürür ve istemsiz jeton sızıntısına karşı korur.",
+          "Bu değişiklik, geliştiricilerin Çalışanları birden fazla bulut platformunda dağıtırken jeton maruziyeti riskini ortadan kaldırarak ve anahtar yönetimini basitleştirerek güvenliği artırır."
+        ],
+        "en": [
+          "Workers now support OIDC bindings that allow authentication to AWS, Google Cloud, Anthropic, and OpenAI while keeping OIDC JWTs and short‑lived access tokens hidden from code, logs, and dependencies. The feature eliminates the need for static keys and prevents token leakage.",
+          "The implementation uses OIDC bindings that integrate with the Workers runtime, ensuring that tokens are never exposed to the worker’s code or external logs. This approach maintains zero static key usage and protects against accidental token leakage.",
+          "This change enhances security for developers deploying Workers across multiple cloud platforms by removing the risk of token exposure and simplifying key management."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-e0b820f12fcf6e8d-0.webp",
+          "mediaType": "brand",
+          "credit": "Cloudflare",
+          "sourceUrl": "https://www.cloudflare.com/press/press-kit/",
+          "license": "Cloudflare press kit · editorial identification",
+          "licenseUrl": "https://www.cloudflare.com/trademark/",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Cloudflare logosu",
+            "en": "Cloudflare logo"
+          },
+          "approvedLocal": true,
+          "resized": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-17T00:19:14.809Z"
     }
   ],
   "editorialFreshness": {
-    "sourceCheckAt": "2026-12-16T18:18:31.960Z",
-    "publishedAt": "2026-12-16T18:19:03.569Z"
+    "sourceCheckAt": "2026-12-17T00:18:31.551Z",
+    "publishedAt": "2026-12-17T00:19:14.809Z"
   }
 }
