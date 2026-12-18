@@ -3580,10 +3580,178 @@
         }
       ],
       "portalPublishedAt": "2026-12-18T06:18:52.590Z"
+    },
+    {
+      "id": "66548703fbeb2366",
+      "slug": "source-66548703fbeb2366",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "gaming",
+      "sourceName": "PlayStation Blog",
+      "sourceUrl": "https://blog.playstation.com/2026/12/18/share-of-the-week-grand-theft-auto-vi-jason-and-lucia",
+      "sourceHeadline": "Share of the Week: Grand Theft Auto VI – Jason and Lucia",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-18T18:00:35.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Grand Theft Auto VI Portre Yarışması Öne Çıktı",
+        "en": "Grand Theft Auto VI Portrait Contest Highlights"
+      },
+      "summary": {
+        "tr": "Geçen haftaki #PSshare #PSBlog yarışması, GTA VI’den Jason ve Lucia’nın fan portrelerini sergiledi ve en iyi girişler öne çıkarıldı.",
+        "en": "Last week’s #PSshare #PSBlog contest showcased fan portraits of Jason and Lucia from GTA VI, with top entries highlighted."
+      },
+      "body": {
+        "tr": [
+          "Geçen hafta, oyunculara Grand Theft Auto VI’dan Jason ve Lucia’nın portrelerini #PSshare ve #PSBlog hashtag’leriyle göndererek öne çıkma şansı sunuldu. Yarışma, BelieveInFate’ın Leonida günbatımı sırasında ikilinin portresini, NicoIsHereDude’ın bir kulübede dans edenlerini, PhotoModeColin’in ise Lucia ve Jason’ı birlikte gösteren görüntüsünü içeren bir dizi giriş aldı.",
+          "Yarışma, kullanıcıların gönderilerini belirlenen hashtag’lerle etiketlemesine olanak tanıyan PlayStation’ın sosyal medya entegrasyonunu kullandı; topluluk tarafından keşif ve seçme için standart hashtag işlevselliği dışında yeni bir platform özelliği eklenmedi.",
+          "Yarışma, GTA VI hayran topluluğunu etkileşimde tutarak hashtag kullanımını artırdı ve oyunun karakterleri etrafında yaratıcı ifade teşvik etti. Ayrıca PlayStation’a gelecekteki tanıtım amaçlı kullanılabilecek kullanıcı oluşturulmuş içerik sağladı."
+        ],
+        "en": [
+          "Fans were invited last week to submit portraits of Jason and Lucia from Grand Theft Auto VI using the hashtags #PSshare and #PSBlog for a chance to be featured. The contest received several entries, including BelieveInFate’s portrait of the duo enjoying a Leonida sunset, NicoIsHereDude’s depiction of them dancing in a club, and PhotoModeColin’s image of Lucia and Jason together.",
+          "The contest leveraged PlayStation’s social media integration, allowing users to tag their submissions with the specified hashtags for easy discovery and curation by the community. No new platform features were introduced beyond the standard hashtag functionality.",
+          "The contest engaged the GTA VI fan community, increasing hashtag usage and encouraging creative expression around the game’s characters. It also provided PlayStation with user-generated content for potential future promotional use."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-66548703fbeb2366-0.svg",
+          "mediaType": "editorial-illustration",
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/news/source-66548703fbeb2366/",
+          "license": "First-party editorial illustration",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Soyut dalga deseni",
+            "en": "Abstract wave pattern"
+          },
+          "approvedLocal": true,
+          "headlineFree": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-18T18:19:21.363Z"
+    },
+    {
+      "id": "703fbbb2e439f90c",
+      "slug": "source-703fbbb2e439f90c",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "security",
+      "sourceName": "Microsoft Security Blog",
+      "sourceUrl": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography",
+      "sourceHeadline": "Accelerating the transition to stronger cryptography",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-18T17:00:00.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Daha Güçlü Şifrelemeye Geçişi Hızlandırma",
+        "en": "Accelerating the Transition to Stronger Cryptography"
+      },
+      "summary": {
+        "tr": "Microsoft, sektör çapında post‑kuantum şifrelemeye geçişi hızlandırıyor, kritik bir güvenlik dönüşümü.",
+        "en": "Microsoft is expediting the industry-wide shift to post‑quantum cryptography, a pivotal security transition."
+      },
+      "body": {
+        "tr": [
+          "Microsoft, daha güçlü şifrelemeye geçişi hızlandırdığını duyurdu, post‑kuantum yöntemlerine odaklanıyor.",
+          "İnisiyatif, mevcut standartları değiştirmek için post‑kuantum şifreleme algoritmalarının benimsenmesine odaklanıyor.",
+          "Bu geçiş, sektörün karşılaştığı en önemli güvenlik değişikliklerinden biri olarak tanımlanıyor."
+        ],
+        "en": [
+          "Microsoft has announced that it is accelerating the transition to stronger cryptography, focusing on post‑quantum methods.",
+          "The initiative centers on adopting post‑quantum cryptographic algorithms to replace current standards.",
+          "This transition is described as one of the most consequential security changes the industry has faced."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-703fbbb2e439f90c-0.webp",
+          "mediaType": "photo",
+          "credit": "Runner1928",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Microsoft_campus_from_building_36.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Microsoft Redmond kampüsü",
+            "en": "Microsoft · Redmond"
+          },
+          "approvedLocal": true,
+          "resized": true,
+          "representative": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-18T18:19:21.363Z"
+    },
+    {
+      "id": "fbdbf84a44f17930",
+      "slug": "source-fbdbf84a44f17930",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "cloud",
+      "sourceName": "Cloudflare Blog",
+      "sourceUrl": "https://blog.cloudflare.com/bgp-during-rpki-outage",
+      "sourceHeadline": "Observing BGP during an RPKI outage",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-18T16:45:08.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "RIPE NCC RPKI Trust Anchor Güncellemesi BGP Kesintisine Yol Açtı",
+        "en": "RIPE NCC RPKI Trust Anchor Update Causes BGP Disruption"
+      },
+      "summary": {
+        "tr": "18 Kasım 2026'da RIPE NCC Trust Anchor yenilenmesi, RPKI kesintisine yol açarak etkilenen ağlarda BGP'yi bozdu.",
+        "en": "On November 18, 2026, a RIPE NCC Trust Anchor renewal triggered an RPKI outage that disrupted BGP for affected networks."
+      },
+      "body": {
+        "tr": [
+          "RIPE NCC, 18 Kasım 2026'da yenilenmiş bir RPKI Trust Anchor sertifikası yayınladı. Güncelleme, bazı ağlarda RPKI kesintisine yol açtı ve bu bölgelerde BGP yönlendirme istikrarını bozdu.",
+          "RPKI Trust Anchor yenilenmesi, mevcut Route Origin Authorization'ları geçersiz kıldı ve BGP doğrulama süreçlerini bozdu. Güncellenmiş sertifikaya sahip olmayan ağlar, yönlendirme kökenlerini doğrulayamadı, bu da yönlendirme çekilmesine ve istikrarsızlığa yol açtı.",
+          "Kesinti, güncellenmiş Trust Anchor'ı almadığı ağlar için BGP yönlendirmesini etkiledi, geçici yönlendirme kaybına ve bu bölgelerde potansiyel bağlantı sorunlarına yol açtı."
+        ],
+        "en": [
+          "RIPE NCC released a renewed RPKI Trust Anchor certificate on November 18, 2026. The update caused an RPKI outage for some networks, leading to BGP routing instability in those regions.",
+          "The RPKI Trust Anchor renewal invalidated existing Route Origin Authorizations, breaking BGP validation processes. Networks lacking the updated certificate could not verify route origins, causing route withdrawals and instability.",
+          "The outage affected BGP routing for networks that did not receive the updated Trust Anchor, leading to temporary route loss and potential connectivity issues in those areas."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-fbdbf84a44f17930-0.webp",
+          "mediaType": "brand",
+          "credit": "Cloudflare",
+          "sourceUrl": "https://www.cloudflare.com/press/press-kit/",
+          "license": "Cloudflare press kit · editorial identification",
+          "licenseUrl": "https://www.cloudflare.com/trademark/",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Cloudflare logosu",
+            "en": "Cloudflare logo"
+          },
+          "approvedLocal": true,
+          "resized": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-18T18:19:21.363Z"
     }
   ],
   "editorialFreshness": {
-    "sourceCheckAt": "2026-12-18T06:18:26.374Z",
-    "publishedAt": "2026-12-18T06:18:52.590Z"
+    "sourceCheckAt": "2026-12-18T18:18:47.768Z",
+    "publishedAt": "2026-12-18T18:19:21.363Z"
   }
 }
