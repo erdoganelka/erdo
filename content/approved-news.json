@@ -3352,10 +3352,67 @@
         }
       ],
       "portalPublishedAt": "2026-12-17T18:19:32.796Z"
+    },
+    {
+      "id": "ef1792c35e2db76e",
+      "slug": "source-ef1792c35e2db76e",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "security",
+      "sourceName": "Microsoft Security Blog",
+      "sourceUrl": "https://www.microsoft.com/en-us/security/blog/2026/12/17/hyenas-found-missing-reference-ksmbd",
+      "sourceHeadline": "How Project Hyenas found a missing reference in ksmbd",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-17T21:07:16.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Microsoft Araştırmacıları Linux SMB Sunucusunda Use-After-Free Açığını Buldu",
+        "en": "Microsoft Researchers Spot Use-After-Free Vulnerability in Linux SMB Server"
+      },
+      "summary": {
+        "tr": "Microsoft güvenlik araştırmacıları, Project Hyenas aracılığıyla Linux çekirdeğinin SMB sunucusu ksmbd’de use‑after‑free hatasını tespit etti.",
+        "en": "Microsoft security researchers used Project Hyenas to detect a use‑after‑free bug in the Linux kernel’s SMB server, ksmbd."
+      },
+      "body": {
+        "tr": [
+          "Microsoft’un güvenlik blogu, Project Hyenas’ın ksmbd’de eksik bir referans bulmasına yardımcı olduğunu ve Linux çekirdeğinin SMB sunucusunda use‑after‑free açığını doğruladığını bildirdi.",
+          "Microsoft araştırma aracı Project Hyenas, Linux çekirdeğinin SMB sunucusu bileşeni ksmbd’de use‑after‑free sorununun tespit edilmesi ve doğrulanmasında kullanıldı.",
+          "Açık, saldırganların SMB protokolü üzerinden isteğe bağlı kod çalıştırmasına izin vererek etkili Linux sistemlerini tehlikeye atabilir."
+        ],
+        "en": [
+          "Microsoft’s security blog reported that Project Hyenas helped locate a missing reference in ksmbd, confirming a use‑after‑free vulnerability in the Linux kernel’s SMB server.",
+          "Project Hyenas, a Microsoft research tool, was employed to identify and validate the use‑after‑free issue in ksmbd, the Linux kernel’s SMB server component.",
+          "The vulnerability could allow attackers to execute arbitrary code via the SMB protocol, potentially compromising affected Linux systems."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-ef1792c35e2db76e-0.webp",
+          "mediaType": "photo",
+          "credit": "Runner1928",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Microsoft_campus_from_building_36.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Microsoft Redmond kampüsü",
+            "en": "Microsoft · Redmond"
+          },
+          "approvedLocal": true,
+          "resized": true,
+          "representative": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-18T00:19:01.999Z"
     }
   ],
   "editorialFreshness": {
-    "sourceCheckAt": "2026-12-17T18:18:55.610Z",
-    "publishedAt": "2026-12-17T18:19:32.796Z"
+    "sourceCheckAt": "2026-12-18T00:18:27.026Z",
+    "publishedAt": "2026-12-18T00:19:01.999Z"
   }
 }
