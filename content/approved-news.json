@@ -3409,10 +3409,181 @@
         }
       ],
       "portalPublishedAt": "2026-12-18T00:19:01.999Z"
+    },
+    {
+      "id": "4bd5d71d018c38a6",
+      "slug": "source-4bd5d71d018c38a6",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "guides",
+      "sourceName": "AWS Architecture Blog",
+      "sourceUrl": "https://aws.amazon.com/blogs/architecture/how-we-built-a-composable-clinical-data-layer-at-merck-co-inc",
+      "sourceHeadline": "How we built a composable clinical data layer at Merck & Co., Inc.",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-17T18:37:53.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Merck ve AWS, Sunucusuz Klinik Veri Katmanı Üretir",
+        "en": "Merck and AWS Build Serverless Clinical Data Layer"
+      },
+      "summary": {
+        "tr": "Merck ve AWS Professional Services, yeniden kullanılabilir klinik veri işleme işlevlerini tüketen iş akışlarından ayıran sunucusuz bir platform geliştirdi ve standartlaştırılmış veri seti üretimini sağladı.",
+        "en": "Merck and AWS Professional Services have created a serverless platform that decouples reusable clinical data‑processing functions from the workflows that consume them, enabling standardized dataset generation."
+      },
+      "body": {
+        "tr": [
+          "Merck ve AWS Professional Services, yeniden kullanılabilir klinik veri işleme yeteneklerini kullanan iş akışlarından ayıran sunucusuz bir Klinik Veri Katmanı inşa etti. Platform, belirleme‑dayalı bileşimle veritabanı kilidi içinde standartlaştırılmış sunum veri setleri oluşturur.",
+          "Sunucusuz mimari; belirleme‑dayalı bileşim; yeniden kullanılabilir klinik veri işleme yetenekleri; standartlaştırılmış veri seti üretimi için veritabanı kilidi.",
+          "Platform, standartlaştırılmış sunum veri setleri sağlayarak klinik araştırmalarda veri tutarlılığını ve iş akışı verimliliğini artırır."
+        ],
+        "en": [
+          "Merck and AWS Professional Services collaborated to construct a Clinical Data Layer, a serverless architecture that separates reusable clinical data‑processing capabilities from the workflows that use them. The platform uses specification‑driven composition to generate standardized submission datasets within a database lock.",
+          "Serverless architecture; specification‑driven composition; reusable clinical data‑processing capabilities; database lock for standardized dataset generation.",
+          "The platform enables standardized submission datasets, improving data consistency and workflow efficiency in clinical research."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-4bd5d71d018c38a6-0.webp",
+          "mediaType": "photo",
+          "credit": "Tony Webster",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:AWS_-_Amazon_Web_Services_Office_in_Houston,_Texas_(46600198075).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Amazon Web Services · Houston",
+            "en": "Amazon Web Services · Houston"
+          },
+          "approvedLocal": true,
+          "resized": true,
+          "representative": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-18T06:18:52.590Z"
+    },
+    {
+      "id": "2c10b9dd47dbac31",
+      "slug": "source-2c10b9dd47dbac31",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "cloud",
+      "sourceName": "Azure Blog",
+      "sourceUrl": "https://azure.microsoft.com/en-us/blog/inside-the-ai-datacenter-how-microsoft-and-nvidia-engineer-for-scale",
+      "sourceHeadline": "Inside the AI datacenter: How Microsoft and NVIDIA engineer for scale",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-17T17:00:00.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "AI Veri Merkezi İçinde: Microsoft ve NVIDIA Ölçek İçin Nasıl Mühendislik Yapıyor",
+        "en": "Inside the AI Datacenter: How Microsoft and NVIDIA Engineer for Scale"
+      },
+      "summary": {
+        "tr": "Microsoft ve NVIDIA, büyük ölçekli AI iş yüklerini desteklemek için özel olarak tasarlanmış hesaplama, ağ ve veri merkezi tasarımları üzerinde işbirliği yapıyor.",
+        "en": "Microsoft and NVIDIA collaborate on purpose‑built compute, networking, and datacenter designs to support large‑scale AI workloads."
+      },
+      "body": {
+        "tr": [
+          "Microsoft, AI için özel olarak tasarlanmış altyapı geliştirmek üzere NVIDIA ile işbirliği yaptığını duyurdu; odak noktası hesaplama, ağ ve veri merkezi mimarisidir.",
+          "İşbirliği, AI iş yükleri için özel olarak tasarlanmış hesaplama düğümleri, yüksek hızlı ağ bileşenleri ve optimize edilmiş veri merkezi düzenleri tasarlamaya ve inşa etmeye odaklanıyor.",
+          "Bu girişim, Microsoft'un bulut hizmetlerinde ölçeklenebilir AI dağıtımlarını mümkün kılmayı hedefliyor."
+        ],
+        "en": [
+          "Microsoft announced a partnership with NVIDIA to develop purpose‑built infrastructure for AI, focusing on compute, networking, and datacenter architecture.",
+          "The collaboration centers on designing and building custom compute nodes, high‑speed networking components, and optimized datacenter layouts tailored for AI workloads.",
+          "This initiative aims to enable scalable AI deployments across Microsoft’s cloud services."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-2c10b9dd47dbac31-0.webp",
+          "mediaType": "photo",
+          "credit": "Runner1928",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Microsoft_campus_from_building_36.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Microsoft Redmond kampüsü",
+            "en": "Microsoft · Redmond"
+          },
+          "approvedLocal": true,
+          "resized": true,
+          "representative": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-18T06:18:52.590Z"
+    },
+    {
+      "id": "a9e79e8ade0e8634",
+      "slug": "source-a9e79e8ade0e8634",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "ai",
+      "sourceName": "OpenAI",
+      "sourceUrl": "https://openai.com/business/customer-stories/perfectted",
+      "sourceHeadline": "PerfectTed is making AI everyone’s advantage",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-17T00:00:00.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "PerfectTed AI ile Küresel Matcha Başarısını Yakalıyor",
+        "en": "PerfectTed Turns AI Into a Global Matcha Success"
+      },
+      "summary": {
+        "tr": "PerfectTed, ChatGPT, Codex ve OpenAI API'sini kullanarak yaratıcılığı artırıyor, iş akışlarını otomatikleştiriyor ve matcha markasını dünya çapında büyütüyor.",
+        "en": "PerfectTed harnesses ChatGPT, Codex and the OpenAI API to boost creativity, automate workflows and scale its matcha brand worldwide."
+      },
+      "body": {
+        "tr": [
+          "PerfectTed, OpenAI’nin ChatGPT, Codex ve API'sini yaratıcılığı açığa çıkarmak, operasyonları kolaylaştırmak ve ekibini küresel bir matcha markasını ölçeklendirmek için kullanıyor.",
+          "Şirket, içerik üretimi için ChatGPT, kod otomasyonu için Codex ve iş süreçlerinde ölçeklenebilir AI hizmetleri için OpenAI API'sini entegre ediyor.",
+          "Yaratıcı ve operasyonel görevleri otomatikleştirerek, PerfectTed kaynaklarını ürün inovasyonuna ve pazar genişlemesine odaklayarak küresel büyüme yolculuğunu hızlandırıyor."
+        ],
+        "en": [
+          "PerfectTed is leveraging OpenAI’s ChatGPT, Codex and API to unlock creative potential, streamline operations, and empower its team to scale a global matcha brand.",
+          "The company integrates ChatGPT for content generation, Codex for code automation, and the OpenAI API for scalable AI services across its business processes.",
+          "By automating creative and operational tasks, PerfectTed can focus resources on product innovation and market expansion, accelerating its global growth trajectory."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-a9e79e8ade0e8634-0.webp",
+          "mediaType": "photo",
+          "credit": "Jernej Furman",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:OpenAI_logo_with_magnifying_glass_(52916339167).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "OpenAI",
+            "en": "OpenAI"
+          },
+          "approvedLocal": true,
+          "resized": true,
+          "representative": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-18T06:18:52.590Z"
     }
   ],
   "editorialFreshness": {
-    "sourceCheckAt": "2026-12-18T00:18:27.026Z",
-    "publishedAt": "2026-12-18T00:19:01.999Z"
+    "sourceCheckAt": "2026-12-18T06:18:26.374Z",
+    "publishedAt": "2026-12-18T06:18:52.590Z"
   }
 }
