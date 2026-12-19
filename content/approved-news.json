@@ -4031,10 +4031,122 @@
         }
       ],
       "portalPublishedAt": "2026-12-19T06:19:07.362Z"
+    },
+    {
+      "id": "035ecd4e8c22114b",
+      "slug": "source-035ecd4e8c22114b",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "gaming",
+      "sourceName": "PlayStation Blog",
+      "sourceUrl": "https://blog.playstation.com/2026/12/18/ps-blog-game-of-the-year-2026-the-winners",
+      "sourceHeadline": "PS Blog Game of the Year 2026: The Winners",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-18T13:01:49.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "PlayStation Blog, 2026 Oyun Yılının En İyi Oyunlarını Açıklıyor",
+        "en": "PlayStation Blog Announces Game of the Year 2026 Winners"
+      },
+      "summary": {
+        "tr": "PlayStation Blog, 1 Aralık'tan başlayan oyuncu oylamasıyla 2026 Oyun Yılının En İyi Oyunlarını açıkladı ve yılı şekillendiren başlıkları ödüllendirdi.",
+        "en": "PlayStation Blog unveiled the 2026 Game of the Year winners after players voted from December 1, honoring titles that defined the year."
+      },
+      "body": {
+        "tr": [
+          "PlayStation Blog Oyun Yılının En İyi Oyunları ödülleri, kolektif oyun yılını tanımlayan PlayStation başlıklarını ve yaratıcılarını kutladı. Anketler 1 Aralık'ta açıldı ve 19 kategori için adaylar açıklandı; oyuncular, kazananları belirlemek için oy kullanabildi.",
+          "Ödüller, PlayStation ekosistemi içinde oyun geliştirme ve yaratıcı katkıların çeşitli yönlerini kapsayan 19 farklı kategori içeriyor.",
+          "Bu duyuru, topluluk katılımını ve PlayStation platformunda mükemmeliyetin tanınmasında oyuncu girdisinin önemini vurguluyor."
+        ],
+        "en": [
+          "The PlayStation Blog Game of the Year awards celebrated PlayStation titles and creatives that helped define the collective gaming year. When polls opened on December 1 and nominees across 19 categories were revealed, players could cast votes to determine the winners.",
+          "The awards feature 19 distinct categories covering various aspects of game development and creative contributions within the PlayStation ecosystem.",
+          "The announcement highlights community engagement and the importance of player input in recognizing excellence across the PlayStation platform."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-035ecd4e8c22114b-0.svg",
+          "mediaType": "editorial-illustration",
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/news/source-035ecd4e8c22114b/",
+          "license": "First-party editorial illustration",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Soyut dalga deseni",
+            "en": "Abstract wave pattern"
+          },
+          "approvedLocal": true,
+          "headlineFree": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-19T12:19:19.634Z"
+    },
+    {
+      "id": "59a3bc9939b05d6b",
+      "slug": "source-59a3bc9939b05d6b",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "ai",
+      "sourceName": "OpenAI",
+      "sourceUrl": "https://openai.com/index/introducing-gpt-live-1-2",
+      "sourceHeadline": "Introducing GPT-Live-1.2 with full-duplex video",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-18T08:00:00.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "GPT‑Live‑1.2 Tam İkili Video Özelliğiyle Tanıtıldı",
+        "en": "Introducing GPT‑Live‑1.2 with Full‑Duplex Video"
+      },
+      "summary": {
+        "tr": "OpenAI’nin GPT‑Live‑1.2, ChatGPT ve API'sine gerçek‑zamanlı, iki yönlü video özelliği ekleyerek modelin paylaşılan içeriği görürken dinlemesini ve yanıt vermesini sağlar.",
+        "en": "OpenAI’s GPT‑Live‑1.2 adds real‑time, two‑way video to ChatGPT and its API, allowing the model to view shared content while it listens and replies."
+      },
+      "body": {
+        "tr": [
+          "OpenAI, GPT‑Live platformunun tam ikili video desteği sunan GPT‑Live‑1.2 sürümünü duyurdu. Bu güncelleme, modelin kullanıcı tarafından paylaşılan medyayı aynı anda görmesini ve gerçek zamanlı olarak yanıt vermesini sağlayarak ChatGPT ve OpenAI API’sinde etkileşimi artırıyor.",
+          "GPT‑Live‑1.2, GPT‑Live platformunu tam ikili video yeteneği ekleyerek genişletir. Model, görsel girişi işleyerek aynı anda sesli ve metinli yanıtlar üretebilir, mevcut API uç noktalarıyla sorunsuz entegrasyon sağlar.",
+          "Gerçek‑zamanlı video eklemesi, geliştiricilerin OpenAI API’si üzerinden canlı öğretim, uzaktan destek ve etkileşimli medya incelemeleri gibi daha sürükleyici sohbet deneyimleri oluşturmasını sağlar."
+        ],
+        "en": [
+          "OpenAI announced GPT‑Live‑1.2, a new version of its GPT‑Live platform that supports full‑duplex video. The update enables the model to simultaneously see the user’s shared media and respond in real time, enhancing interactivity in ChatGPT and the OpenAI API.",
+          "GPT‑Live‑1.2 extends the GPT‑Live platform by adding full‑duplex video capability. The model can process visual input while simultaneously generating audio and textual responses, integrating seamlessly with the existing API endpoints.",
+          "The addition of real‑time video allows developers to build more immersive conversational experiences, such as live tutoring, remote assistance, and interactive media reviews, directly through the OpenAI API."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-59a3bc9939b05d6b-0.webp",
+          "mediaType": "photo",
+          "credit": "Jernej Furman",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:OpenAI_logo_with_magnifying_glass_(52916339167).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "OpenAI",
+            "en": "OpenAI"
+          },
+          "approvedLocal": true,
+          "resized": true,
+          "representative": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-19T12:19:19.634Z"
     }
   ],
   "editorialFreshness": {
-    "sourceCheckAt": "2026-12-19T06:18:31.575Z",
-    "publishedAt": "2026-12-19T06:19:07.362Z"
+    "sourceCheckAt": "2026-12-19T12:18:23.587Z",
+    "publishedAt": "2026-12-19T12:19:19.634Z"
   }
 }
