@@ -3748,10 +3748,179 @@
         }
       ],
       "portalPublishedAt": "2026-12-18T18:19:21.363Z"
+    },
+    {
+      "id": "3dd44181d93d781e",
+      "slug": "source-3dd44181d93d781e",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "gaming",
+      "sourceName": "PlayStation Blog",
+      "sourceUrl": "https://blog.playstation.com/2026/12/18/official-playstation-podcast-episode-555-goty-and-holiday-cheer",
+      "sourceHeadline": "Official PlayStation Podcast Episode 555: GOTY and Holiday Cheer",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-18T19:32:21.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "PlayStation Podcast 2026'ı GOTY Vurgularıyla Kapanıyor",
+        "en": "PlayStation Podcast Wraps 2026 with GOTY Highlights"
+      },
+      "summary": {
+        "tr": "PlayStation Podcast'in 2026'nın son bölümü, favori oyunları gözden geçiriyor ve 2026 Game of the Year kazananlarını duyuruyor.",
+        "en": "The final 2026 episode of the PlayStation Podcast reviews favorite games and announces the 2026 Game of the Year winners."
+      },
+      "body": {
+        "tr": [
+          "2026'nın son bölümünde, Sid, Brett, Tim ve anlatıcı, yılın favori oyun anılarını tartıştı ve PlayStation Blog'daki yaklaşan Game of the Year ödüllerini önceden gösterdi.",
+          "Podcast, Apple Podcasts, Spotify ve doğrudan indirme bağlantısı üzerinden dağıtıldı; dinleyici geri bildirimi için e-posta iletişim sağlandı.",
+          "Bölüm, yıl sonu özeti olarak hizmet ediyor ve gelecekteki oyun tartışmaları ve ödül duyuruları için zemin hazırlıyor."
+        ],
+        "en": [
+          "In the last episode of 2026, hosts Sid, Brett, Tim, and the narrator discussed their favorite gaming moments of the year and previewed the upcoming Game of the Year awards on the PlayStation Blog.",
+          "The podcast was distributed via Apple Podcasts, Spotify, and a direct download link, with an email contact for listener feedback.",
+          "The episode serves as a year-end recap and sets the stage for future gaming discussions and award announcements."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-3dd44181d93d781e-0.svg",
+          "mediaType": "editorial-illustration",
+          "credit": "Erdogan Ozdemir · Original editorial illustration",
+          "sourceUrl": "https://erdoganozdemir.com/news/source-3dd44181d93d781e/",
+          "license": "First-party editorial illustration",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Soyut dalga deseni",
+            "en": "Abstract wave pattern"
+          },
+          "approvedLocal": true,
+          "headlineFree": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-19T00:19:29.472Z"
+    },
+    {
+      "id": "3b662af7d6cdae3d",
+      "slug": "source-3b662af7d6cdae3d",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "security",
+      "sourceName": "Microsoft Security Blog",
+      "sourceUrl": "https://www.microsoft.com/en-us/security/blog/2026/12/18/mdash-helps-teams-strengthen-cryptography-in-source-code",
+      "sourceHeadline": "MDASH helps teams strengthen cryptography in source code",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-18T17:00:00.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "MDASH, Kaynak Kodunda Şifreleme Gücünü Artırıyor",
+        "en": "MDASH Enhances Cryptography in Source Code"
+      },
+      "summary": {
+        "tr": "MDASH, ekiplerin kodlarını güçlendirmesine, güvenlik etkisini değerlendirmesine ve kuantum sonrası şifreleme planlamasına yardımcı olan şifreleme tespit araçları sunar.",
+        "en": "MDASH provides teams with cryptographic detection tools to strengthen code, assess security impact, and plan for post‑quantum cryptography."
+      },
+      "body": {
+        "tr": [
+          "MDASH, ekiplerin kaynak kodundaki şifreleme uygulamalarını tanımlamasına ve güçlendirmesine yardımcı olacak yeni şifreleme tespit yetenekleri tanıttı. Araç, mevcut şifreleme seçimlerinin güvenlik etkisi hakkında içgörü sağlar ve kuantum sonrası şifrelemeye geçiş planlamasını destekler.",
+          "MDASH’in şifreleme tespit özelliği, kaynak kodunu analiz ederek şifreleme desenlerini tanımlar, güvenlik etkilerini değerlendirir ve ekipleri kuantum sonrası şifreleme çözümlerine yönlendirir.",
+          "MDASH, kaynak kodundaki şifreleme uygulamalarını güçlendirerek ekiplerin güvenlik açıklarını azaltmasına, mevcut şifreleme seçimlerinin etkilerini anlamasına ve gelecekteki kuantum sonrası güvenlik gereksinimlerine hazırlanmasına yardımcı olur."
+        ],
+        "en": [
+          "MDASH introduces new cryptographic detection capabilities that help teams identify and strengthen cryptographic implementations in source code. The tool also offers insights into the security impact of existing cryptographic choices and supports planning for a transition to post‑quantum cryptography.",
+          "MDASH’s cryptographic detection feature analyzes source code to identify cryptographic patterns, assess their security impact, and guide teams toward post‑quantum cryptographic solutions.",
+          "By strengthening cryptographic practices in source code, MDASH helps teams reduce vulnerabilities, understand the implications of current cryptographic choices, and prepare for future post‑quantum security requirements."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-3b662af7d6cdae3d-0.webp",
+          "mediaType": "photo",
+          "credit": "Runner1928",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Microsoft_campus_from_building_36.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Microsoft Redmond kampüsü",
+            "en": "Microsoft · Redmond"
+          },
+          "approvedLocal": true,
+          "resized": true,
+          "representative": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-19T00:19:29.472Z"
+    },
+    {
+      "id": "88f5bfc0a828ea1a",
+      "slug": "source-88f5bfc0a828ea1a",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "ai",
+      "sourceName": "OpenAI",
+      "sourceUrl": "https://openai.com/index/human-oversight-of-ai-research",
+      "sourceHeadline": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-18T11:30:00.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "OpenAI, Yapay Zeka Araştırmalarında İnsan Gözetimini Takip Eder",
+        "en": "OpenAI Tracks Human Oversight in AI Research"
+      },
+      "summary": {
+        "tr": "OpenAI, araştırmacıların Codex’in deney tasarımı kararlarını ne sıklıkta tanımladığını izleyerek insan gözetimini ölçüyor.",
+        "en": "OpenAI monitors how often Codex’s decisions in experiment design are identified by researchers to gauge human oversight."
+      },
+      "body": {
+        "tr": [
+          "OpenAI, yapay zeka araştırmalarında insan gözetimini ölçmek için bir sistem uygulamıştır. Sistem, Codex’in deney tasarımı sırasında yaptığı kararları izler ve araştırmacıların bu kararları ne sıklıkta tanımlayabildiğini kaydeder. Bu yaklaşım, araştırma sürecindeki gözetimi nicel bir şekilde ortaya koyar.",
+          "Gözetim ölçüm aracı, Codex’in deney tasarımı kararlarını yakalar ve araştırmacı tanıma oranlarını kaydeder. Bu, yapay zeka geliştirme sürecinde ne kadar insan müdahalesi olduğunu değerlendirmek için veri‑dayanlı bir yöntem sunar.",
+          "İnsan gözetimini nicel olarak ölçerek, OpenAI insan izleme eksikliklerini belirleyebilir ve yapay zeka araştırmalarında güvenlik protokollerini geliştirebilir."
+        ],
+        "en": [
+          "OpenAI has implemented a system to measure human oversight in its AI research. The system tracks the decisions that Codex makes when designing experiments and records how frequently researchers can identify those decisions. This approach provides a quantitative view of oversight within the research process.",
+          "The oversight measurement tool captures Codex’s experiment‑design decisions and logs researcher recognition rates. It offers a data‑driven method to assess how much human intervention is present during AI development.",
+          "By quantifying oversight, OpenAI can identify gaps in human monitoring and improve safety protocols in AI research."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-88f5bfc0a828ea1a-0.webp",
+          "mediaType": "photo",
+          "credit": "Jernej Furman",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:OpenAI_logo_with_magnifying_glass_(52916339167).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "OpenAI",
+            "en": "OpenAI"
+          },
+          "approvedLocal": true,
+          "resized": true,
+          "representative": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-19T00:19:29.472Z"
     }
   ],
   "editorialFreshness": {
-    "sourceCheckAt": "2026-12-18T18:18:47.768Z",
-    "publishedAt": "2026-12-18T18:19:21.363Z"
+    "sourceCheckAt": "2026-12-19T00:18:27.606Z",
+    "publishedAt": "2026-12-19T00:19:29.472Z"
   }
 }
