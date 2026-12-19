@@ -3917,10 +3917,124 @@
         }
       ],
       "portalPublishedAt": "2026-12-19T00:19:29.472Z"
+    },
+    {
+      "id": "10bfcaffad070300",
+      "slug": "source-10bfcaffad070300",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "cloud",
+      "sourceName": "Azure Blog",
+      "sourceUrl": "https://azure.microsoft.com/en-us/blog/strengthening-security-through-modernization",
+      "sourceHeadline": "Strengthening security through modernization",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-18T17:00:25.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "Microsoft Post-Quantum Şifreleme Uygulamasını Hızlandırıyor",
+        "en": "Microsoft Accelerates Post-Quantum Cryptography Adoption"
+      },
+      "summary": {
+        "tr": "Microsoft, ürün ve hizmetlerinde post‑quantum şifreleme geçişini hızlandırıyor, güvenliği artırmak için endüstri standartları üzerinde iş birliği yapıyor.",
+        "en": "Microsoft is speeding up the transition to post‑quantum cryptography across its products and services, collaborating on industry standards to enhance security."
+      },
+      "body": {
+        "tr": [
+          "Microsoft, ürün ve hizmetlerinde post‑quantum şifreleme (PQC) geçişini hızlandırdığını duyurdu. Şirket, ortaya çıkan kuantum tehditlerine karşı kullanıcıları ve sistemleri koruyacak standartları geliştirmek için endüstriyle iş birliği yapıyor.",
+          "Post‑quantum şifreleme (PQC), kuantum bilgisayarlarından gelen saldırılara karşı veriyi korumak için tasarlanmış algoritma setidir. Microsoft, PQC'yi Azure hizmetleri ve diğer ürünlerinde uyguluyor ve bu algoritmalar için endüstri çapında standartların oluşturulmasına aktif olarak katılıyor.",
+          "PQC'ye geçiş, Microsoft’un güvenlik konumunu güçlendirerek hizmetlerinin gelecekteki kuantum tabanlı saldırılara karşı dayanıklı kalmasını ve müşterilere daha güvenli bir ortam sunmasını sağlayacak."
+        ],
+        "en": [
+          "Microsoft announced that it is accelerating the transition to post‑quantum cryptography (PQC) across its products and services. The company is working with the industry to develop standards that will protect users and systems from emerging quantum threats.",
+          "Post‑quantum cryptography (PQC) is a set of algorithms designed to secure data against attacks from quantum computers. Microsoft is implementing PQC across its Azure services and other products, and is actively participating in the creation of industry‑wide standards for these algorithms.",
+          "The shift to PQC will strengthen Microsoft’s security posture, ensuring that its services remain resilient against future quantum-based attacks and providing a safer environment for customers."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-10bfcaffad070300-0.webp",
+          "mediaType": "photo",
+          "credit": "Runner1928",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Microsoft_campus_from_building_36.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Microsoft Redmond kampüsü",
+            "en": "Microsoft · Redmond"
+          },
+          "approvedLocal": true,
+          "resized": true,
+          "representative": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-19T06:19:07.362Z"
+    },
+    {
+      "id": "88243b2551bd3a7b",
+      "slug": "source-88243b2551bd3a7b",
+      "status": "source-verified",
+      "reviewStatus": "approved",
+      "editorialApproval": {
+        "type": "AUTOMATED_VALIDATION",
+        "version": 1
+      },
+      "category": "ai",
+      "sourceName": "OpenAI",
+      "sourceUrl": "https://openai.com/index/how-we-built-intelligent-ui",
+      "sourceHeadline": "How we built Intelligent UI in ChatGPT",
+      "sourceLanguage": "en",
+      "publishedAt": "2026-12-18T08:00:00.000Z",
+      "dateKind": "published",
+      "priority": 0,
+      "title": {
+        "tr": "OpenAI, ChatGPT İçin Akıllı UI Tasarladı",
+        "en": "OpenAI Builds Intelligent UI for ChatGPT"
+      },
+      "summary": {
+        "tr": "OpenAI, ChatGPT için yeni bir yanıt formatı, sunucu tarafı derleyici, istemci çalışma zamanı ve platform‑yerel renderleyicileri kullanarak Akıllı UI geliştirdi.",
+        "en": "OpenAI introduced an Intelligent UI for ChatGPT, leveraging a new response format, server‑side compiler, client runtime, and platform‑native renderers."
+      },
+      "body": {
+        "tr": [
+          "OpenAI, yeni bir yanıt formatı, sunucu tarafı derleyici, istemci çalışma zamanı ve platform‑yerel renderleyicileri içeren Akıllı UI’yi ChatGPT için yayınladı.",
+          "Akıllı UI, yeni yanıt formatlarını işlemek için sunucu tarafı derleyici, onları yürütmek için istemci çalışma zamanı ve içeriği göstermek için platform‑yerel renderleyicileri kullanır.",
+          "Yeni UI, ChatGPT içinde daha zengin, dinamik yanıtlar sağlayarak kullanıcı etkileşimini artırır."
+        ],
+        "en": [
+          "OpenAI released an Intelligent UI for ChatGPT that incorporates a new response format, a server‑side compiler, a client runtime, and platform‑native renderers.",
+          "The Intelligent UI uses a server‑side compiler to process new response formats, a client runtime to execute them, and platform‑native renderers to display the content.",
+          "The new UI enhances user interaction by enabling richer, more dynamic responses within ChatGPT."
+        ]
+      },
+      "media": [
+        {
+          "imageUrl": "/portal/news-88243b2551bd3a7b-0.webp",
+          "mediaType": "photo",
+          "credit": "Jernej Furman",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Smartphone_with_ChatGPT_app_(52917381673).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "licenseVerificationStatus": "verified",
+          "altText": {
+            "tr": "Telefonda ChatGPT uygulaması (temsili)",
+            "en": "ChatGPT app on a phone (representative)"
+          },
+          "approvedLocal": true,
+          "resized": true,
+          "representative": true
+        }
+      ],
+      "portalPublishedAt": "2026-12-19T06:19:07.362Z"
     }
   ],
   "editorialFreshness": {
-    "sourceCheckAt": "2026-12-19T00:18:27.606Z",
-    "publishedAt": "2026-12-19T00:19:29.472Z"
+    "sourceCheckAt": "2026-12-19T06:18:31.575Z",
+    "publishedAt": "2026-12-19T06:19:07.362Z"
   }
 }
